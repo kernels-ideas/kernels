@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bite-sized ideas from books and research. Swipe through short reads, stash what sticks, keep a daily streak.">
+<meta name="theme-color" content="#f1f3f6">
+<title>Kernels</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd166'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23111418'/%3E%3C/svg%3E">
+<style>html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a phone-shaped app column with a bottom tab bar; each "read" is a stack of colour-coded idea cards you swipe through like stories */
+:root {
+  --bg: #f1f3f6;
+  --surface: #ffffff;
+  --ink: #14191f;
+  --muted: #5d6773;
+  --line: #dde2e8;
+  --accent: #14191f;
+  --accent-ink: #ffffff;
+  --mark: rgba(255,255,255,.75);
+  --good: #1d8a5b;
+  --danger: #b23a3a;
+  --shadow: 0 1px 2px rgba(20,25,31,.06), 0 8px 24px rgba(20,25,31,.07);
+  --card-ink: #111418;
+  --t-productivity: #ffd166; --t-mindset: #9dc3ff; --t-thinking: #c9b6f2; --t-communication: #ffa8a0;
+  --t-health: #a8e6b8; --t-money: #7fdcd0; --t-creativity: #d4e77a; --t-leadership: #f4a261;
+  --t-relationships: #f2b5d4; --t-habits: #b5d0d9; --t-yours: #e9e4d8;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1116; --surface: #171d25; --ink: #e8edf2; --muted: #95a0ad; --line: #27303b;
+  --accent: #e8edf2; --accent-ink: #0d1116; --good: #4cc38f; --danger: #f07a7a;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1116; --surface: #171d25; --ink: #e8edf2; --muted: #95a0ad; --line: #27303b;
+  --accent: #e8edf2; --accent-ink: #0d1116; --good: #4cc38f; --danger: #f07a7a;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.app { max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px calc(96px + env(safe-area-inset-bottom, 0px)); }
+.view[hidden] { display: none; }
+
+/* Bottom tab bar */
+nav.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+nav.bar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+nav.bar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 0 8px; text-decoration: none; color: var(--muted); font-size: .72rem; font-weight: 600; }
+nav.bar a[aria-current="page"] { color: var(--ink); }
+nav.bar a.create svg { background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 3px; width: 30px; height: 26px; }
+
+/* Shared bits */
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.top h1 { font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; margin: 0; margin-right: auto; line-height: 1.1; }
+.pill { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); box-shadow: var(--shadow); border-radius: 999px; padding: 5px 11px 5px 8px; font-weight: 600; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.pill svg { width: 18px; height: 18px; color: #f08a24; }
+h2.sec { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; margin: 26px 0 10px; display: flex; align-items: baseline; gap: 8px; }
+h2.sec small { font-family: var(--f-body); font-weight: 500; color: var(--muted); font-size: .85rem; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 16px; font-weight: 600; font-size: .92rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.small { padding: 6px 12px; font-size: .85rem; border-radius: 10px; }
+.btn.danger { color: var(--danger); }
+.btn:disabled { opacity: .4; cursor: default; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 13px; font-size: .88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.chip .sw { width: 10px; height: 10px; border-radius: 50%; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.empty { text-align: center; color: var(--muted); padding: 32px 16px; border: 1.5px dashed var(--line); border-radius: 16px; }
+.empty strong { display: block; color: var(--ink); font-family: var(--f-display); font-size: 1.1rem; margin-bottom: 4px; }
+
+/* Goal bar */
+.goalbox { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: grid; gap: 8px; }
+.goalbox .row { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 600; }
+.goalbox .row span:last-child { font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--good); border-radius: 99px; transition: width .3s; }
+
+/* Idea of the day */
+.iod { border-radius: 22px; padding: 22px 22px 16px; color: var(--card-ink); display: grid; gap: 10px; position: relative; }
+.eyebrow { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.iod h3 { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; line-height: 1.12; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.iod p { margin: 0; }
+.iod .foot { display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(17,20,24,.15); padding-top: 10px; margin-top: 4px; }
+.iod .foot .src { font-size: .85rem; opacity: .75; margin-right: auto; min-width: 0; }
+.ib { border: 0; background: rgba(255,255,255,.55); color: var(--card-ink); width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; }
+.ib[aria-pressed="true"] { background: var(--card-ink); color: #fff; }
+.ib svg.i { width: 19px; height: 19px; }
+.ib[aria-pressed="true"] svg.i { fill: currentColor; }
+mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Read covers */
+.reads { display: grid; gap: 12px; }
+.read { text-align: left; border: 0; border-radius: 20px; padding: 0; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); display: grid; grid-template-columns: 104px 1fr; min-height: 128px; }
+.read .cover { color: var(--card-ink); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.read .cover b { font-family: var(--f-display); font-weight: 800; font-size: 2.2rem; line-height: 1; }
+.read .cover span { font-family: var(--f-mono); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
+.read .cover::after { content: ""; position: absolute; width: 90px; height: 90px; border-radius: 50%; right: -36px; top: -30px; background: rgba(255,255,255,.35); }
+.read .info { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.read .info .t { font-family: var(--f-display); font-weight: 700; font-size: 1.08rem; line-height: 1.2; letter-spacing: -.01em; }
+.read .info .a { font-size: .85rem; color: var(--muted); }
+.read .info .m { margin-top: auto; font-family: var(--f-mono); font-size: .72rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.read .info .m .track { flex: 1; height: 5px; }
+.read .info .m .fin { color: var(--good); }
+
+/* Explore */
+.search { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 0 14px; margin-bottom: 16px; }
+.search input { border: 0; background: transparent; padding: 12px 0; width: 100%; outline: none; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tile { border: 0; border-radius: 16px; padding: 14px; text-align: left; color: var(--card-ink); min-height: 86px; display: flex; flex-direction: column; justify-content: space-between; outline-offset: 3px; }
+.tile b { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; }
+.tile span { font-family: var(--f-mono); font-size: .7rem; opacity: .7; }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.irow { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 10px 12px; text-align: left; border: 0; width: 100%; }
+.irow .sq { width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; color: var(--card-ink); }
+.irow .tx { min-width: 0; flex: 1; }
+.irow .tx b { display: block; font-weight: 600; line-height: 1.25; }
+.irow .tx span { font-size: .82rem; color: var(--muted); }
+.list { display: grid; gap: 8px; }
+
+/* Library */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 12px; }
+.stat .v { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .k { font-size: .78rem; color: var(--muted); }
+.settings { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: grid; gap: 12px; }
+.settings .line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 10px; font-family: var(--f-mono); }
+.stepper button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); padding: 0; }
+.rowbtns { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+.inline { display: flex; gap: 8px; margin: 8px 0; align-items: center; flex-wrap: wrap; }
+.inline input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+
+/* Create */
+form.write { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 14px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-weight: 600; font-size: .9rem; }
+.field .hint { font-size: .8rem; color: var(--muted); }
+.field input, .field select, .field textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+.field textarea { min-height: 120px; resize: vertical; }
+.counter { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); text-align: right; }
+.counter.over { color: var(--danger); }
+
+/* Reader */
+.reader { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+.reader[hidden] { display: none; }
+.reader .rin { max-width: 520px; width: 100%; margin: 0 auto; flex: 1; display: flex; flex-direction: column; min-height: 0; padding-block: 10px 12px; gap: 10px; }
+.segs { display: flex; gap: 4px; }
+.segs i { flex: 1; height: 4px; border-radius: 9px; background: var(--line); }
+.segs i.on { background: var(--ink); }
+.rhead { display: flex; align-items: center; gap: 10px; }
+.rhead .rt { flex: 1; min-width: 0; }
+.rhead .rt b { display: block; font-family: var(--f-display); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rhead .rt span { font-size: .8rem; color: var(--muted); }
+.x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow); display: grid; place-items: center; }
+.stage { flex: 1; min-height: 0; position: relative; touch-action: pan-y; user-select: none; }
+.icard { position: absolute; inset: 0; border-radius: 26px; color: var(--card-ink); padding: 26px 24px 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; transition: transform .25s ease, opacity .25s; }
+.icard.drag { transition: none; }
+.icard .num { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; display: flex; justify-content: space-between; }
+.icard h3 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.6rem, 6.5vw, 2.1rem); line-height: 1.08; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.icard p { font-size: 1.1rem; line-height: 1.55; margin: 0; }
+.icard .src { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(17,20,24,.15); font-size: .88rem; opacity: .8; }
+.icard.end { align-items: flex-start; justify-content: center; }
+.icard.end .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.icard.end .btn { border-color: transparent; }
+.icard.end .btn.primary { background: var(--card-ink); color: #fff; }
+.icard.end .btn:not(.primary) { background: rgba(255,255,255,.6); color: var(--card-ink); }
+.rfoot { display: flex; align-items: center; gap: 8px; }
+.rfoot .nav { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+.rfoot .nav:disabled { opacity: .35; cursor: default; }
+.rfoot .mid { flex: 1; display: flex; justify-content: center; gap: 8px; }
+.act { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 10px 16px; font-weight: 600; font-size: .9rem; }
+.act[aria-pressed="true"] svg.i { fill: currentColor; }
+.hint-swipe { text-align: center; font-size: .78rem; color: var(--muted); }
+
+/* Onboarding */
+.onboard { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.onboard[hidden] { display: none; }
+.onboard .in { max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 32px; display: grid; gap: 18px; }
+.onboard h1 { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.08; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.onboard p { color: var(--muted); margin: 0; }
+.onboard .foot { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+
+/* Dialog */
+dialog { border: 0; border-radius: 20px; padding: 0; width: min(420px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(10,15,22,.5); }
+.dlg { padding: 20px; display: grid; gap: 12px; }
+.dlg h2 { font-family: var(--f-display); margin: 0; font-size: 1.25rem; }
+.dlg .sub { color: var(--muted); font-size: .9rem; margin-top: -6px; }
+.pick { display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.pick label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg); cursor: pointer; font-weight: 500; }
+.pick label span.c { margin-left: auto; font-family: var(--f-mono); font-size: .75rem; color: var(--muted); }
+.pick input { accent-color: var(--ink); width: 18px; height: 18px; }
+.newrow { display: flex; gap: 8px; }
+.newrow input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(16px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 500; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 380px) { .read { grid-template-columns: 84px 1fr; } .act .t { display: none; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-stash" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.3-5.6-3.6-7.6-.5 2-1.6 3.1-2.6 3.4.3-3.3-1-6.6-3.8-9 .2 3.4-1.8 5.6-3.4 7.6A8.4 8.4 0 0 0 5 15.2C5 19.3 8 22 12 22z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="top">
+      <h1 id="greet">Good morning</h1>
+      <span class="pill" title="Days in a row with at least one idea read"><svg class="i"><use href="#i-flame"/></svg><span id="streakTxt">0</span></span>
+    </div>
+    <div class="goalbox">
+      <div class="row"><span>Today's ideas</span><span id="goalTxt">0 / 5</span></div>
+      <div class="track"><i id="goalBar" style="width:0"></i></div>
+    </div>
+    <h2 class="sec">Idea of the day</h2>
+    <div id="iod"></div>
+    <div id="newWrap" hidden><h2 class="sec">New this week <small id="newSub"></small></h2><div class="reads" id="newReads"></div></div>
+    <h2 class="sec">For you <small id="forYouSub"></small></h2>
+    <div class="reads" id="forYou"></div>
+    <h2 class="sec">Keep exploring</h2>
+    <div class="reads" id="more"></div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="view" id="v-explore" hidden>
+    <div class="top"><h1>Explore</h1></div>
+    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ideas, books, authors" aria-label="Search ideas"></label>
+    <div id="exploreBody"></div>
+  </section>
+
+  <!-- CREATE -->
+  <section class="view" id="v-create" hidden>
+    <div class="top"><h1>Create an idea</h1></div>
+    <form class="write" id="writeForm" autocomplete="off">
+      <div class="field"><label for="wTitle">Title</label><input id="wTitle" maxlength="90" required placeholder="e.g. Ship the small version first"></div>
+      <div class="field"><label for="wBody">The idea</label><textarea id="wBody" required maxlength="500" placeholder="Explain it in two to four sentences."></textarea><div class="counter" id="wCount">0 / 400 suggested</div></div>
+      <div class="field"><label for="wTopic">Topic</label><select id="wTopic"></select></div>
+      <div class="field"><label for="wSource">Source</label><input id="wSource" maxlength="90" placeholder="Book, author, or leave blank"></div>
+      <div class="field"><label for="wKey">Highlight</label><input id="wKey" maxlength="120" placeholder="Copy a phrase from the idea"><span class="hint">Optional. Must match words in the idea exactly.</span></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="reset">Clear</button><button class="btn primary" type="submit">Publish to My ideas</button></div>
+    </form>
+    <h2 class="sec">Preview</h2>
+    <div id="wPreview"></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="v-library" hidden>
+    <div class="top"><h1>Library</h1></div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="sStreak">0</div><div class="k">day streak</div></div>
+      <div class="stat"><div class="v" id="sRead">0</div><div class="k">ideas read</div></div>
+      <div class="stat"><div class="v" id="sStashed">0</div><div class="k">ideas stashed</div></div>
+    </div>
+    <h2 class="sec">Stashes</h2>
+    <div class="chips" id="stashChips"></div>
+    <div class="rowbtns" id="stashTools">
+      <button class="btn small" id="renameStash" type="button">Rename</button>
+      <button class="btn small danger" id="deleteStash" type="button">Delete</button>
+    </div>
+    <div class="inline" id="renameRow" hidden><input id="renameInput" maxlength="40" aria-label="Stash name"><button class="btn small primary" id="renameSave" type="button">Save</button><button class="btn small" id="renameCancel" type="button">Cancel</button></div>
+    <div class="inline" id="confirmDel" hidden><span style="flex:1">Delete this stash? The ideas stay in the app.</span><button class="btn small danger" id="delYes" type="button">Delete</button><button class="btn small" id="delNo" type="button">Keep</button></div>
+    <div class="list" id="stashList"></div>
+    <h2 class="sec">Settings</h2>
+    <div class="settings">
+      <div class="line"><span>Daily goal</span><div class="stepper"><button type="button" id="gMinus" aria-label="Lower daily goal">−</button><span id="gVal">5</span><button type="button" id="gPlus" aria-label="Raise daily goal">+</button></div></div>
+      <div class="line"><span>Your topics</span><button class="btn small" id="editTopics" type="button">Edit</button></div>
+    </div>
+  </section>
+</div>
+
+<nav class="bar" aria-label="Main">
+  <div class="in">
+    <a href="#home" data-view="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="#explore" data-view="explore"><svg class="i"><use href="#i-explore"/></svg>Explore</a>
+    <a href="#create" data-view="create" class="create"><svg class="i"><use href="#i-plus"/></svg>Create</a>
+    <a href="#library" data-view="library"><svg class="i"><use href="#i-lib"/></svg>Library</a>
+  </div>
+</nav>
+
+<!-- READER -->
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="rin">
+    <div class="segs" id="segs"></div>
+    <div class="rhead">
+      <div class="rt"><b id="rTitle"></b><span id="rAuthor"></span></div>
+      <button class="x" id="rClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="rfoot">
+      <button class="nav" id="rPrev" type="button" aria-label="Previous idea"><svg class="i"><use href="#i-left"/></svg></button>
+      <div class="mid" id="rActs">
+        <button class="act" id="rStash" type="button" aria-pressed="false"><svg class="i"><use href="#i-stash"/></svg><span class="t">Stash</span></button>
+        <button class="act" id="rLike" type="button" aria-pressed="false"><svg class="i"><use href="#i-heart"/></svg><span class="t">Like</span></button>
+        <button class="act" id="rCopy" type="button"><svg class="i"><use href="#i-copy"/></svg><span class="t">Copy</span></button>
+      </div>
+      <button class="nav" id="rNext" type="button" aria-label="Next idea"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="hint-swipe">Swipe or use the arrow keys</div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="onboard" id="onboard" hidden>
+  <div class="in">
+    <div class="eyebrow">Welcome to Kernels</div>
+    <h1>What do you want to get better at?</h1>
+    <p>Pick a few topics. Your home feed puts these first. You can change them later in Library.</p>
+    <div class="chips" id="obChips"></div>
+    <div class="foot"><button class="btn" id="obSkip" type="button">Skip</button><button class="btn primary" id="obGo" type="button">Continue</button></div>
+  </div>
+</div>
+
+<dialog id="stashDlg">
+  <form class="dlg" method="dialog">
+    <h2>Stash this idea</h2>
+    <div class="sub" id="dlgSub"></div>
+    <div class="pick" id="pick"></div>
+    <div class="newrow"><input id="newStash" placeholder="New stash name" maxlength="40" aria-label="New stash name"><button class="btn" id="addStash" type="button">Create</button></div>
+    <div style="display:flex;justify-content:flex-end"><button class="btn primary" value="done">Done</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TOPICS = ["Productivity","Mindset","Thinking","Communication","Health","Money","Creativity","Leadership","Relationships","Habits"];
+const tcolor = t => TOPICS.includes(t) ? `var(--t-${t.toLowerCase()})` : "var(--t-yours)";
+let DBREADS = [];
+
+const READS = [
+ {id:"stoic", topic:"Mindset", title:"Stoicism for busy days", author:"Epictetus, Seneca and Marcus Aurelius", ideas:[
+  {id:"m1",title:"Sort what you control from what you don't",body:"Your judgments, effort and responses are yours. Other people's opinions, the weather and outcomes are not. Spend energy only on the first list and most needless worry falls away.",key:"Spend energy only on the first list",source:"Enchiridion, Epictetus"},
+  {id:"m2",title:"We suffer more in imagination",body:"Most of what we dread never happens, and what does happen is rarely as bad as the rehearsal. Ask whether you are reacting to the event or to the story you built around it.",key:"the event or to the story you built around it",source:"Letters to Lucilius, Seneca (Letter 13)"},
+  {id:"m4",title:"Begin each day expecting friction",body:"Expect that today you will meet people who are rude, careless or ungrateful. Remembering this in advance turns surprise into patience, and lets you respond rather than react.",key:"turns surprise into patience",source:"Meditations, Marcus Aurelius (Book II)"},
+  {id:"m5",title:"Life is long if you use it",body:"We are careful with money but hand out our hours to anyone who asks. Life is not short; we waste much of it. Guard your time the way you guard your wallet.",key:"Guard your time the way you guard your wallet",source:"On the Shortness of Life, Seneca"}]},
+ {id:"atomic", topic:"Habits", title:"Atomic Habits", author:"James Clear", ideas:[
+  {id:"b4",title:"Every action is a vote for who you are",body:"Each time you go for a run you cast a vote for being a runner. You don't need a unanimous vote, just a majority. Small wins add up to a new identity.",key:"You don't need a unanimous vote, just a majority",source:"Atomic Habits, James Clear"},
+  {id:"b1",title:"Stack new habits on old ones",body:"Attach a new habit to something you already do every day: after I pour my coffee, I will write one line in my journal. The old habit becomes the reminder.",key:"The old habit becomes the reminder",source:"Atomic Habits, James Clear; Tiny Habits, BJ Fogg"},
+  {id:"b2",title:"Design the room, not your willpower",body:"Put the guitar on a stand in the living room and the phone charger in the kitchen. Make good habits the easy default and bad habits take extra steps.",key:"Make good habits the easy default",source:"Atomic Habits, James Clear"},
+  {id:"b3",title:"Never miss twice",body:"Missing one day barely matters. Missing two starts a new pattern. When you slip, make the next repetition small and do it anyway.",key:"Missing two starts a new pattern",source:"Atomic Habits, James Clear"}]},
+ {id:"priorities", topic:"Productivity", title:"Get the right things done", author:"Classic productivity principles", ideas:[
+  {id:"p2",title:"Urgent is not the same as important",body:"Sort tasks on two axes: urgent or not, important or not. Most days get eaten by urgent-but-unimportant work. Schedule the important things first, because nothing will ever force you to do them.",key:"nothing will ever force you to do them",source:"The Eisenhower matrix, popularised by Stephen Covey"},
+  {id:"p4",title:"A few inputs drive most results",body:"In many systems a small share of causes produces most of the effect: a few customers bring most revenue, a few bugs cause most crashes. Find your vital few before optimising the rest.",key:"Find your vital few",source:"The Pareto principle, after Vilfredo Pareto"},
+  {id:"p1",title:"Work expands to fill the time you give it",body:"Give a task a week and it tends to take a week. Set a tighter, honest deadline and the scope often shrinks to what matters.",key:"the scope often shrinks to what matters",source:"Parkinson's law, C. Northcote Parkinson (1955)"},
+  {id:"p3",title:"The two-minute rule",body:"If the next step on something takes less than two minutes, do it now. Writing it down, tracking it and remembering it costs more than just finishing it.",key:"costs more than just finishing it",source:"Getting Things Done, David Allen"}]},
+ {id:"focus", topic:"Productivity", title:"Protect your focus", author:"Cal Newport and attention research", ideas:[
+  {id:"p5",title:"Switching tasks leaves residue",body:"When you jump from one task to another, part of your attention stays stuck on the first. Batch email and messages into set windows so hard work gets your whole mind.",key:"part of your attention stays stuck on the first",source:"Attention residue research, Sophie Leroy (2009)"},
+  {id:"p6",title:"Schedule deep work like a meeting",body:"Focused, uninterrupted work rarely happens by accident. Put it in the calendar as a fixed block and defend it as firmly as you would a meeting with your boss.",key:"defend it as firmly as you would a meeting",source:"Deep Work, Cal Newport"},
+  {id:"p7",title:"Practise being bored",body:"If you reach for your phone every time you wait in a queue, your brain learns that it never has to sit with one thing. Tolerating small moments of boredom trains longer concentration.",key:"Tolerating small moments of boredom",source:"Deep Work, Cal Newport"}]},
+ {id:"models", topic:"Thinking", title:"Mental models that travel well", author:"Munger, Marks, Chesterton and others", ideas:[
+  {id:"t2",title:"Invert the problem",body:"Instead of asking how to succeed, ask what would guarantee failure, then avoid those things. Many problems are easier to solve backwards.",key:"ask what would guarantee failure",source:"Carl Jacobi, a favourite of Charlie Munger"},
+  {id:"t4",title:"Ask: and then what?",body:"First-order thinking stops at the immediate result. Second-order thinking follows the consequences a few steps further, where the real costs and benefits usually sit.",key:"follows the consequences a few steps further",source:"The Most Important Thing, Howard Marks"},
+  {id:"t3",title:"The map is not the territory",body:"Every model, plan and spreadsheet leaves things out. Use it, but go and look at the real thing regularly, because the gaps are where surprises live.",key:"the gaps are where surprises live",source:"Alfred Korzybski"},
+  {id:"t5",title:"Don't tear down a fence you don't understand",body:"If a rule or process seems pointless, find out why it was put there before removing it. Sometimes the reason is gone. Sometimes it is load-bearing.",key:"find out why it was put there",source:"The Thing, G. K. Chesterton (1929)"},
+  {id:"t1",title:"Run the premortem",body:"Before a project starts, imagine it has failed badly a year from now and ask everyone to write down why. People raise risks they would never mention while the plan still feels exciting.",key:"imagine it has failed badly",source:"Gary Klein, Harvard Business Review (2007)"}]},
+ {id:"talk", topic:"Communication", title:"Talk so people listen", author:"Covey, Franklin and communication research", ideas:[
+  {id:"c1",title:"Understand before being understood",body:"Most people listen while preparing their reply. Try restating the other person's point to their satisfaction before giving your own. Conversations get shorter and calmer.",key:"restating the other person's point to their satisfaction",source:"The 7 Habits of Highly Effective People, Stephen Covey"},
+  {id:"c2",title:"Bottom line up front",body:"Put the conclusion or the request in the first sentence, then the reasons. Busy readers may never reach paragraph three.",key:"Put the conclusion or the request in the first sentence",source:"Military writing convention (BLUF)"},
+  {id:"c3",title:"Name the feeling",body:"Putting a feeling into words, yours or someone else's, measurably reduces its intensity. 'You sound frustrated about the delay' often does more than any solution.",key:"measurably reduces its intensity",source:"Affect labeling research, Matthew Lieberman, UCLA"},
+  {id:"c4",title:"Ask for a small favour",body:"Someone who has done you a favour tends to like you more afterwards. Asking to borrow a book can warm a cold relationship faster than doing favours for them.",key:"tends to like you more afterwards",source:"The Autobiography of Benjamin Franklin"}]},
+ {id:"gottman", topic:"Relationships", title:"What makes love last", author:"John Gottman", ideas:[
+  {id:"r1",title:"Five good moments for every bad one",body:"Stable couples have about five positive interactions for each negative one during conflict. The aim is not zero arguments but a healthy surplus of warmth.",key:"a healthy surplus of warmth",source:"John Gottman's research on couples"},
+  {id:"r2",title:"Turn toward small bids",body:"'Look at that bird' is a bid for connection. Responding, even briefly, builds trust. Ignoring small bids does more damage over time than big fights.",key:"Ignoring small bids does more damage",source:"The Relationship Cure, John Gottman"},
+  {id:"r3",title:"Watch for the four warning signs",body:"Criticism, contempt, defensiveness and stonewalling predict breakups better than how often a couple argues. Contempt, the eye-roll and the sneer, is the most damaging of the four.",key:"Contempt, the eye-roll and the sneer, is the most damaging",source:"The Seven Principles for Making Marriage Work, John Gottman"},
+  {id:"r4",title:"Repair early",body:"A joke, a touch or 'let me try that again' mid-argument can stop a fight from escalating. Successful couples make and accept these repair attempts quickly.",key:"make and accept these repair attempts quickly",source:"John Gottman's research on couples"}]},
+ {id:"money", topic:"Money", title:"Money basics that compound", author:"Clason and behavioural finance", ideas:[
+  {id:"$1",title:"Pay yourself first",body:"Set aside a fixed share of every paycheque before you spend anything. Saving what is left at the end of the month rarely works, because there is rarely anything left.",key:"before you spend anything",source:"The Richest Man in Babylon, George S. Clason"},
+  {id:"$4",title:"Build a cushion before you invest",body:"Keep a few months of essential expenses in cash. It turns emergencies into inconveniences and stops you selling investments at the worst moment.",key:"turns emergencies into inconveniences",source:"Common personal finance guidance"},
+  {id:"$2",title:"Time matters more than timing",body:"Compounding rewards money that stays invested for a long time. Starting ten years earlier usually beats picking the perfect moment to buy.",key:"Starting ten years earlier",source:"The arithmetic of compound interest"},
+  {id:"$3",title:"The hedonic treadmill",body:"After a raise or a new purchase, happiness drifts back to its usual level within months. Spend on experiences and time, which fade more slowly than things.",key:"drifts back to its usual level",source:"Brickman and Campbell (1971)"}]},
+ {id:"create", topic:"Creativity", title:"Make more, make better", author:"Kleon, Hemingway, Dweck and others", ideas:[
+  {id:"k1",title:"Quantity leads to quality",body:"A ceramics class was split in two: one half graded on a single perfect pot, the other on sheer volume. The volume group made the best pots, because they had practised the most.",key:"The volume group made the best pots",source:"Art & Fear, David Bayles and Ted Orland"},
+  {id:"m3",title:"Ability is built, not fixed",body:"People who treat skill as something that grows with practice take on harder problems and recover faster from failure. Praise the process and the strategy, not the talent.",key:"Praise the process and the strategy",source:"Mindset, Carol Dweck"},
+  {id:"k2",title:"Stop while you know what comes next",body:"End each writing session mid-flow, when you know exactly what the next sentence is. Starting tomorrow becomes easy instead of facing a blank page.",key:"when you know exactly what the next sentence is",source:"A Moveable Feast, Ernest Hemingway"},
+  {id:"k3",title:"Collect what you admire",body:"Nothing is entirely original. Keep a file of work you love, study why it works, and remix influences from several sources until something new appears.",key:"remix influences from several sources",source:"Steal Like an Artist, Austin Kleon"}]},
+ {id:"lead", topic:"Leadership", title:"Lead with clarity", author:"Willink, Babin and military doctrine", ideas:[
+  {id:"l1",title:"Give the intent, not just the order",body:"Tell people what the goal is and why it matters, not only the steps. When plans break, and they will, people who know the intent can improvise in the right direction.",key:"people who know the intent can improvise",source:"Commander's intent, military doctrine"},
+  {id:"l2",title:"Own everything in your world",body:"When something goes wrong on your team, start by asking what you could have done differently. Leaders who take ownership get teams that do the same.",key:"what you could have done differently",source:"Extreme Ownership, Jocko Willink and Leif Babin"},
+  {id:"l3",title:"Praise in public, correct in private",body:"Recognition in front of others multiplies its effect. Criticism in front of others makes people defend themselves instead of listening.",key:"makes people defend themselves instead of listening",source:"Classic management maxim"}]},
+ {id:"health", topic:"Health", title:"Small health wins", author:"Sleep and metabolism research", ideas:[
+  {id:"h1",title:"Anchor your wake-up time",body:"A fixed wake time, weekends included, steadies your body clock more than a fixed bedtime. Get daylight in your eyes soon after waking to lock it in.",key:"A fixed wake time, weekends included",source:"Common guidance from sleep research"},
+  {id:"h2",title:"Take a short walk after meals",body:"Ten to fifteen minutes of easy walking after eating helps your muscles absorb blood sugar. It is one of the cheapest health habits there is.",key:"one of the cheapest health habits",source:"Studies on post-meal activity and glucose"},
+  {id:"h3",title:"Find the minimum effective dose",body:"Past a certain point, more training, more supplements or more rules add cost without adding results. Find the smallest dose that produces the effect and stop there.",key:"the smallest dose that produces the effect",source:"The 4-Hour Body, Tim Ferriss"}]}
+];
+READS.forEach(r => r.ideas.forEach(i => i.topic = r.topic));
+
+const KEY = "kernels.v2";
+const dayKey = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today = () => dayKey(new Date());
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ico = (n, cls = "i") => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+
+function defaults() { return { onboarded: false, topics: [], stashes: [{id:"s-saved",name:"Saved",ids:["t2","b3"]},{id:"s-later",name:"Read later",ids:[]}], seen: {}, liked: [], mine: [], goal: 5 }; }
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { S = defaults(); }
+S = Object.assign(defaults(), S);
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function allReads() {
+  const ids = new Set(READS.map(x => x.id));
+  const r = DBREADS.filter(x => !ids.has(x.id)).concat(READS);
+  if (S.mine.length) r.unshift({ id: "mine", topic: "Yours", title: "My ideas", author: "Written by you", ideas: S.mine });
+  return r;
+}
+function findIdea(id) { for (const r of allReads()) { const k = r.ideas.findIndex(i => i.id === id); if (k > -1) return { read: r, idea: r.ideas[k], index: k }; } return null; }
+const allIdeas = () => allReads().flatMap(r => r.ideas);
+const seenToday = () => S.seen[today()] || [];
+const isSeen = id => Object.values(S.seen).some(l => l.includes(id));
+const isStashed = id => S.stashes.some(s => s.ids.includes(id));
+const totalSeen = () => new Set(Object.values(S.seen).flat()).size;
+function streak() {
+  let n = 0; const d = new Date();
+  if (!seenToday().length) d.setDate(d.getDate() - 1);
+  while ((S.seen[dayKey(d)] || []).length) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function markSeen(id) {
+  if (isSeen(id)) return;
+  const t = today(); (S.seen[t] = S.seen[t] || []).push(id); save();
+  if (S.seen[t].length === S.goal) toast("Daily goal reached. Nice work.");
+}
+function bodyHtml(i) { const b = esc(i.body), k = i.key ? esc(i.key) : ""; return k && b.includes(k) ? b.replace(k, "<mark>" + k + "</mark>") : b; }
+const mins = r => Math.max(1, Math.round(r.ideas.reduce((n, i) => n + i.body.split(/\s+/).length + 8, 0) / 200));
+const progress = r => r.ideas.filter(i => isSeen(i.id)).length;
+
+/* ---------- Components ---------- */
+function readCard(r) {
+  const p = progress(r), n = r.ideas.length;
+  const status = p === n ? `<span class="fin">Finished</span>` : p ? `<span class="track"><i style="width:${p / n * 100}%"></i></span><span>${p}/${n}</span>` : `<span>${mins(r)} min read</span>`;
+  return `<button class="read" type="button" data-open="${esc(r.id)}">
+    <div class="cover" style="background:${tcolor(r.topic)}"><span>${esc(r.topic)}</span><b>${n}</b><span>ideas</span></div>
+    <div class="info"><span class="t">${esc(r.title)}</span><span class="a">${esc(r.author)}</span><span class="m">${status}</span></div>
+  </button>`;
+}
+function ideaRow(i, extra = "") {
+  const f = findIdea(i.id);
+  return `<div style="display:flex;gap:6px;align-items:center"><button class="irow" type="button" data-idea="${esc(i.id)}">
+    <span class="sq" style="background:${tcolor(i.topic)}">${esc(i.topic[0])}</span>
+    <span class="tx"><b>${esc(i.title)}</b><span>${esc(f ? f.read.title : "")}</span></span></button>${extra}</div>`;
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  const h = new Date().getHours();
+  document.getElementById("greet").textContent = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  document.getElementById("streakTxt").textContent = streak();
+  const n = seenToday().length;
+  document.getElementById("goalTxt").textContent = n + " / " + S.goal;
+  document.getElementById("goalBar").style.width = Math.min(100, n / S.goal * 100) + "%";
+
+  const ideas = READS.flatMap(r => r.ideas);
+  const dayNum = Math.floor(Date.now() / 864e5);
+  const i = ideas[dayNum % ideas.length];
+  document.getElementById("iod").innerHTML = `<div class="iod" style="background:${tcolor(i.topic)}">
+    <div class="eyebrow">${esc(i.topic)}</div><h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p>
+    <div class="foot"><span class="src">${esc(i.source)}</span>
+      <button class="ib" type="button" data-stash="${i.id}" aria-pressed="${isStashed(i.id)}" aria-label="Stash">${ico("stash")}</button>
+      <button class="ib" type="button" data-idea="${i.id}" aria-label="Open in read">${ico("right")}</button></div></div>`;
+
+  const weekAgo = dayKey(new Date(Date.now() - 7 * 864e5));
+  const fresh = DBREADS.filter(r => r.added >= weekAgo);
+  document.getElementById("newWrap").hidden = !fresh.length;
+  document.getElementById("newSub").textContent = fresh.length ? fresh.length + " fresh read" + (fresh.length === 1 ? "" : "s") : "";
+  document.getElementById("newReads").innerHTML = fresh.map(readCard).join("");
+  const freshIds = new Set(fresh.map(r => r.id));
+  const reads = allReads().filter(r => !freshIds.has(r.id));
+  const mineFirst = r => S.topics.includes(r.topic) || r.id === "mine";
+  const order = (a, b) => (progress(a) === a.ideas.length) - (progress(b) === b.ideas.length);
+  let fy = reads.filter(mineFirst).sort(order), more = reads.filter(r => !mineFirst(r)).sort(order);
+  if (!S.topics.length) { fy = reads.slice(0, 4); more = reads.slice(4); }
+  document.getElementById("forYouSub").textContent = S.topics.length ? "from your topics" : "popular reads";
+  document.getElementById("forYou").innerHTML = fy.map(readCard).join("") || `<div class="empty"><strong>No reads yet</strong>Pick topics in Library.</div>`;
+  document.getElementById("more").innerHTML = more.map(readCard).join("");
+}
+
+/* ---------- Explore ---------- */
+let exTopic = null;
+function renderExplore() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const el = document.getElementById("exploreBody");
+  if (q) {
+    const hits = allIdeas().filter(i => (i.title + " " + i.body + " " + (i.source || "") + " " + i.topic).toLowerCase().includes(q));
+    const rh = allReads().filter(r => (r.title + " " + r.author).toLowerCase().includes(q));
+    el.innerHTML = (rh.length ? `<h2 class="sec">Reads</h2><div class="reads">${rh.map(readCard).join("")}</div>` : "") +
+      `<h2 class="sec">Ideas <small>${hits.length}</small></h2>` +
+      (hits.length ? `<div class="list">${hits.map(i => ideaRow(i)).join("")}</div>` : `<div class="empty"><strong>No matches</strong>Try a different word, a topic or an author.</div>`);
+    return;
+  }
+  const counts = t => READS.filter(r => r.topic === t).reduce((n, r) => n + r.ideas.length, 0);
+  el.innerHTML = `<div class="tiles">${TOPICS.map(t => `<button class="tile" type="button" data-topic="${t}" aria-pressed="${exTopic === t}" style="background:${tcolor(t)}"><b>${t}</b><span>${counts(t)} ideas</span></button>`).join("")}</div>` +
+    (exTopic ? `<h2 class="sec">${exTopic}</h2><div class="reads">${READS.filter(r => r.topic === exTopic).map(readCard).join("")}</div>
+      <h2 class="sec">All ${exTopic.toLowerCase()} ideas</h2><div class="list">${READS.filter(r => r.topic === exTopic).flatMap(r => r.ideas).map(i => ideaRow(i)).join("")}</div>`
+      : `<h2 class="sec">All reads</h2><div class="reads">${READS.map(readCard).join("")}</div>`);
+}
+
+/* ---------- Library ---------- */
+let activeStash = S.stashes[0] ? S.stashes[0].id : null;
+function renderLibrary() {
+  document.getElementById("sStreak").textContent = streak();
+  document.getElementById("sRead").textContent = totalSeen();
+  document.getElementById("sStashed").textContent = new Set(S.stashes.flatMap(s => s.ids)).size;
+  document.getElementById("gVal").textContent = S.goal;
+  if (!S.stashes.find(s => s.id === activeStash)) activeStash = S.stashes[0] ? S.stashes[0].id : null;
+  document.getElementById("stashChips").innerHTML = S.stashes.map(s => `<button class="chip" type="button" data-sel="${s.id}" aria-pressed="${s.id === activeStash}">${esc(s.name)} <span style="font-family:var(--f-mono);font-size:.75rem;opacity:.65">${s.ids.length}</span></button>`).join("") +
+    `<button class="chip" type="button" id="newStashBtn">+ New</button>`;
+  document.getElementById("renameRow").hidden = true;
+  document.getElementById("confirmDel").hidden = true;
+  const st = S.stashes.find(s => s.id === activeStash);
+  document.getElementById("stashTools").hidden = !st;
+  const list = st ? st.ids.map(findIdea).filter(Boolean).map(f => f.idea) : [];
+  document.getElementById("stashList").innerHTML = !st ? `<div class="empty"><strong>No stashes</strong>Create one with + New.</div>` :
+    list.length ? list.map(i => ideaRow(i, `<button class="x" type="button" data-unstash="${esc(i.id)}" aria-label="Remove from stash">${ico("x")}</button>`)).join("") :
+    `<div class="empty"><strong>Nothing stashed here yet</strong>Tap the bookmark on any idea to save it.</div>`;
+}
+
+/* ---------- Create ---------- */
+function draft() {
+  return { id: "preview", topic: document.getElementById("wTopic").value,
+    title: document.getElementById("wTitle").value.trim() || "Your title appears here",
+    body: document.getElementById("wBody").value.trim() || "Your idea appears here as you type.",
+    key: document.getElementById("wKey").value.trim(), source: document.getElementById("wSource").value.trim() || "My own note" };
+}
+function renderPreview() {
+  const d = draft();
+  document.getElementById("wPreview").innerHTML = `<div class="iod" style="background:${tcolor(d.topic)}"><div class="eyebrow">${esc(d.topic)}</div><h3>${esc(d.title)}</h3><p>${bodyHtml(d)}</p><div class="foot"><span class="src">${esc(d.source)}</span></div></div>`;
+  const len = document.getElementById("wBody").value.length, c = document.getElementById("wCount");
+  c.textContent = len + " / 400 suggested"; c.classList.toggle("over", len > 400);
+}
+
+/* ---------- Reader ---------- */
+const R = { read: null, i: 0 };
+const reader = document.getElementById("reader"), stage = document.getElementById("stage");
+function openRead(id, at = 0) {
+  const r = allReads().find(x => x.id === id); if (!r) return;
+  if (at === -1) { at = r.ideas.findIndex(i => !isSeen(i.id)); if (at < 0) at = 0; }
+  R.read = r; R.i = at; reader.hidden = false; document.body.style.overflow = "hidden";
+  renderReader(); document.getElementById("rClose").focus();
+}
+function closeRead() { reader.hidden = true; document.body.style.overflow = ""; renderAll(); }
+function nextUnfinished() {
+  const pool = allReads().filter(r => r.id !== R.read.id && progress(r) < r.ideas.length);
+  return pool.find(r => S.topics.includes(r.topic)) || pool[0];
+}
+function renderReader() {
+  const r = R.read, n = r.ideas.length, atEnd = R.i >= n;
+  document.getElementById("rTitle").textContent = r.title;
+  document.getElementById("rAuthor").textContent = r.author;
+  document.getElementById("segs").innerHTML = r.ideas.map((_, k) => `<i class="${k <= R.i ? "on" : ""}"></i>`).join("");
+  document.getElementById("rPrev").disabled = R.i === 0;
+  document.getElementById("rNext").disabled = atEnd;
+  document.getElementById("rActs").style.visibility = atEnd ? "hidden" : "visible";
+  if (atEnd) {
+    const nx = nextUnfinished();
+    stage.innerHTML = `<div class="icard end" style="background:${tcolor(r.topic === "Yours" ? "yours" : r.topic)}">
+      <div class="eyebrow">Read finished</div><h3>You finished ${esc(r.title)}</h3>
+      <p>${n} idea${n === 1 ? "" : "s"} read. ${seenToday().length} of ${S.goal} for today.</p>
+      <div class="btns">${nx ? `<button class="btn primary" type="button" data-next="${nx.id}">Next: ${esc(nx.title)}</button>` : ""}<button class="btn" type="button" id="rDone">Back to home</button></div></div>`;
+    return;
+  }
+  const i = r.ideas[R.i]; markSeen(i.id);
+  stage.innerHTML = `<article class="icard" id="icard" style="background:${tcolor(i.topic)}">
+    <div class="num"><span>Idea ${R.i + 1} of ${n}</span><span>${esc(i.topic)}</span></div>
+    <h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p><div class="src">${esc(i.source || "")}</div></article>`;
+  const st = isStashed(i.id), lk = S.liked.includes(i.id);
+  const sb = document.getElementById("rStash"); sb.setAttribute("aria-pressed", st); sb.querySelector(".t").textContent = st ? "Stashed" : "Stash";
+  document.getElementById("rLike").setAttribute("aria-pressed", lk);
+}
+function go(d) {
+  const n = R.read.ideas.length, k = R.i + d;
+  if (k < 0 || k > n) { const c = document.getElementById("icard"); if (c) c.style.transform = ""; return; }
+  const c = document.getElementById("icard");
+  if (c) { c.style.transform = `translateX(${d > 0 ? -110 : 110}%)`; c.style.opacity = "0"; }
+  setTimeout(() => { R.i = k; renderReader(); }, c ? 160 : 0);
+}
+let drag = null;
+stage.addEventListener("pointerdown", e => { const c = document.getElementById("icard"); if (!c || e.button) return; drag = { x: e.clientX, y: e.clientY, dx: 0, c }; });
+stage.addEventListener("pointermove", e => {
+  if (!drag) return; drag.dx = e.clientX - drag.x;
+  if (Math.abs(drag.dx) > 6) { drag.c.classList.add("drag"); drag.c.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 28}deg)`; }
+});
+function endDrag() {
+  if (!drag) return; const { dx, c } = drag; drag = null; c.classList.remove("drag");
+  if (dx < -70) go(1); else if (dx > 70) go(-1); else c.style.transform = "";
+}
+stage.addEventListener("pointerup", endDrag); stage.addEventListener("pointercancel", endDrag); stage.addEventListener("pointerleave", endDrag);
+document.getElementById("rPrev").addEventListener("click", () => go(-1));
+document.getElementById("rNext").addEventListener("click", () => go(1));
+document.getElementById("rClose").addEventListener("click", closeRead);
+stage.addEventListener("click", e => {
+  const nx = e.target.closest("[data-next]"); if (nx) { openRead(nx.dataset.next, -1); return; }
+  if (e.target.closest("#rDone")) { closeRead(); location.hash = "#home"; }
+});
+document.addEventListener("keydown", e => {
+  if (reader.hidden || document.getElementById("stashDlg").open) return;
+  if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") closeRead();
+});
+const curIdea = () => R.read.ideas[R.i];
+document.getElementById("rStash").addEventListener("click", () => openStash(curIdea().id));
+document.getElementById("rLike").addEventListener("click", () => { const id = curIdea().id; S.liked = S.liked.includes(id) ? S.liked.filter(x => x !== id) : S.liked.concat(id); save(); renderReader(); });
+document.getElementById("rCopy").addEventListener("click", () => {
+  const i = curIdea(), text = `${i.title}\n\n${i.body}${i.source ? "\n\n— " + i.source : ""}`;
+  const p = navigator.clipboard && navigator.clipboard.writeText(text);
+  if (p) p.then(() => toast("Copied"), () => toast("Copy isn't available here")); else toast("Copy isn't available here");
+});
+
+/* ---------- Stash dialog ---------- */
+const dlg = document.getElementById("stashDlg"); let dlgIdea = null;
+function renderPick() {
+  document.getElementById("pick").innerHTML = S.stashes.map(s => `<label><input type="checkbox" data-s="${s.id}" ${s.ids.includes(dlgIdea) ? "checked" : ""}> ${esc(s.name)}<span class="c">${s.ids.length}</span></label>`).join("") || `<div class="sub">No stashes yet. Create one below.</div>`;
+}
+function openStash(id) {
+  dlgIdea = id; const f = findIdea(id);
+  document.getElementById("dlgSub").textContent = f ? f.idea.title : "";
+  renderPick(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}
+document.getElementById("pick").addEventListener("change", e => {
+  const s = S.stashes.find(x => x.id === e.target.dataset.s); if (!s) return;
+  if (e.target.checked) { if (!s.ids.includes(dlgIdea)) s.ids.unshift(dlgIdea); toast("Stashed in " + s.name); }
+  else { s.ids = s.ids.filter(i => i !== dlgIdea); toast("Removed from " + s.name); }
+  save(); renderPick();
+});
+function createStash(name, withIdea) { name = name.trim(); if (!name) return null; const s = { id: "s-" + uid(), name, ids: withIdea ? [withIdea] : [] }; S.stashes.push(s); save(); return s; }
+document.getElementById("addStash").addEventListener("click", () => { const inp = document.getElementById("newStash"); const s = createStash(inp.value, dlgIdea); if (s) { inp.value = ""; renderPick(); toast("Created " + s.name); } });
+document.getElementById("newStash").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("addStash").click(); } });
+dlg.addEventListener("close", () => { if (!reader.hidden) renderReader(); renderAll(); });
+
+/* ---------- Global clicks ---------- */
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) { openRead(o.dataset.open, -1); return; }
+  const i = e.target.closest("[data-idea]"); if (i) { const f = findIdea(i.dataset.idea); if (f) openRead(f.read.id, f.index); return; }
+  const s = e.target.closest("[data-stash]"); if (s) { openStash(s.dataset.stash); return; }
+  const u = e.target.closest("[data-unstash]"); if (u) { const st = S.stashes.find(x => x.id === activeStash); st.ids = st.ids.filter(x => x !== u.dataset.unstash); save(); renderLibrary(); toast("Removed from " + st.name); return; }
+  const t = e.target.closest("[data-topic]"); if (t) { exTopic = exTopic === t.dataset.topic ? null : t.dataset.topic; renderExplore(); return; }
+  const sel = e.target.closest("[data-sel]"); if (sel) { activeStash = sel.dataset.sel; renderLibrary(); return; }
+  if (e.target.closest("#newStashBtn")) { const st = createStash("New stash"); activeStash = st.id; renderLibrary(); document.getElementById("renameRow").hidden = false; const ri = document.getElementById("renameInput"); ri.value = st.name; ri.focus(); ri.select(); }
+});
+document.getElementById("q").addEventListener("input", renderExplore);
+
+/* ---------- Library controls ---------- */
+document.getElementById("renameStash").addEventListener("click", () => { document.getElementById("renameRow").hidden = false; const ri = document.getElementById("renameInput"); ri.value = S.stashes.find(x => x.id === activeStash).name; ri.focus(); });
+document.getElementById("renameSave").addEventListener("click", () => { const v = document.getElementById("renameInput").value.trim(); if (!v) return; S.stashes.find(x => x.id === activeStash).name = v; save(); renderLibrary(); toast("Renamed"); });
+document.getElementById("renameInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("renameSave").click(); });
+document.getElementById("renameCancel").addEventListener("click", () => document.getElementById("renameRow").hidden = true);
+document.getElementById("deleteStash").addEventListener("click", () => document.getElementById("confirmDel").hidden = false);
+document.getElementById("delNo").addEventListener("click", () => document.getElementById("confirmDel").hidden = true);
+document.getElementById("delYes").addEventListener("click", () => { S.stashes = S.stashes.filter(x => x.id !== activeStash); save(); renderLibrary(); toast("Stash deleted"); });
+document.getElementById("gMinus").addEventListener("click", () => { S.goal = Math.max(1, S.goal - 1); save(); renderAll(); });
+document.getElementById("gPlus").addEventListener("click", () => { S.goal = Math.min(30, S.goal + 1); save(); renderAll(); });
+document.getElementById("editTopics").addEventListener("click", showOnboard);
+
+/* ---------- Onboarding ---------- */
+let obSel = [];
+function renderOb() {
+  document.getElementById("obChips").innerHTML = TOPICS.map(t => `<button class="chip" type="button" data-ob="${t}" aria-pressed="${obSel.includes(t)}"><span class="sw" style="background:${tcolor(t)}"></span>${t}</button>`).join("");
+  const go = document.getElementById("obGo"); go.disabled = !obSel.length; go.textContent = obSel.length ? `Continue with ${obSel.length}` : "Pick at least one";
+}
+function showOnboard() { obSel = S.topics.slice(); renderOb(); document.getElementById("onboard").hidden = false; }
+function finishOb(topics) { S.topics = topics; S.onboarded = true; save(); document.getElementById("onboard").hidden = true; renderAll(); location.hash = "#home"; }
+document.getElementById("obChips").addEventListener("click", e => { const c = e.target.closest("[data-ob]"); if (!c) return; const t = c.dataset.ob; obSel = obSel.includes(t) ? obSel.filter(x => x !== t) : obSel.concat(t); renderOb(); });
+document.getElementById("obGo").addEventListener("click", () => finishOb(obSel));
+document.getElementById("obSkip").addEventListener("click", () => finishOb(S.topics));
+
+/* ---------- Create controls ---------- */
+document.getElementById("wTopic").innerHTML = TOPICS.map(t => `<option>${t}</option>`).join("");
+["wTitle","wBody","wKey","wSource","wTopic"].forEach(id => document.getElementById(id).addEventListener("input", renderPreview));
+document.getElementById("writeForm").addEventListener("reset", () => setTimeout(renderPreview));
+document.getElementById("writeForm").addEventListener("submit", e => {
+  e.preventDefault(); const d = draft(); d.id = "u-" + uid();
+  S.mine.unshift(d); save(); e.target.reset(); renderPreview(); renderAll(); toast("Added to My ideas"); openRead("mine", 0);
+});
+
+/* ---------- Routing ---------- */
+const VIEWS = ["home","explore","create","library"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  VIEWS.forEach(x => document.getElementById("v-" + x).hidden = x !== v);
+  document.querySelectorAll("nav.bar a").forEach(a => a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  renderAll(); window.scrollTo(0, 0);
+}
+let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
+function renderAll() { renderHome(); renderExplore(); renderLibrary(); }
+
+/* ---------- New reads from reads.json (added weekly) ---------- */
+function cleanRead(x) {
+  if (!x || !Array.isArray(x.ideas) || typeof x.id !== "string") return null;
+  const d = { id: x.id };
+  const str = v => typeof v === "string" ? v : "";
+  const topic = TOPICS.includes(x.topic) ? x.topic : "Thinking";
+  const ideas = x.ideas.filter(i => i && str(i.title) && str(i.body)).map((i, k) => ({
+    id: str(i.id) || d.id + "-" + k, title: str(i.title), body: str(i.body), key: str(i.key), source: str(i.source), topic }));
+  if (!ideas.length || !str(x.title)) return null;
+  return { id: "db-" + d.id, topic, title: str(x.title), author: str(x.author), added: str(x.added), ideas };
+}
+(async () => {
+  try {
+    const res = await fetch("reads.json", { cache: "no-cache" });
+    if (!res.ok) return;
+    const json = await res.json();
+    DBREADS = (Array.isArray(json.reads) ? json.reads : []).map(cleanRead).filter(Boolean)
+      .sort((a, b) => b.added.localeCompare(a.added));
+    renderAll();
+  } catch (e) {}
+})();
+
+window.addEventListener("hashchange", route);
+renderPreview(); route();
+if (!S.onboarded) showOnboard();
+</script>
+</body>
+</html>

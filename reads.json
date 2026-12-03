@@ -1,0 +1,34 @@
+{
+  "reads": [
+    {
+      "id": "2026-12-02-decisions",
+      "topic": "Thinking",
+      "title": "Make better decisions",
+      "author": "Annie Duke and Jeff Bezos",
+      "added": "2026-12-02",
+      "ideas": [
+        {
+          "id": "2026-12-02-decisions-1",
+          "title": "Judge the decision, not the outcome",
+          "body": "A good decision can turn out badly because of luck, and a bad one can work out fine. Grading choices only by how they ended teaches the wrong lessons. Ask what you knew at the time and whether you used it well.",
+          "key": "Ask what you knew at the time",
+          "source": "Thinking in Bets, Annie Duke"
+        },
+        {
+          "id": "2026-12-02-decisions-2",
+          "title": "Two-way doors deserve speed",
+          "body": "Most decisions can be reversed: if you walk through the door and dislike the room, you walk back out. Make those quickly and with few people. Save slow, careful process for the rare one-way doors.",
+          "key": "Save slow, careful process for the rare one-way doors",
+          "source": "Jeff Bezos, 2015 Amazon shareholder letter"
+        },
+        {
+          "id": "2026-12-02-decisions-3",
+          "title": "Decide when to quit before you start",
+          "body": "Once you are invested, quitting feels like losing, so people stay too long. Before starting, write down the signal that would tell you to stop: a date, a number, a result. Then honour it.",
+          "key": "write down the signal that would tell you to stop",
+          "source": "Quit, Annie Duke"
+        }
+      ]
+    }
+  ]
+}
