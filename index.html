@@ -189,12 +189,22 @@ form.write { background: var(--surface); border-radius: 18px; box-shadow: var(--
 .hint-swipe { text-align: center; font-size: .78rem; color: var(--muted); }
 
 /* Onboarding */
-.onboard { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.onboard { position: fixed; inset: 0; z-index: 40; overflow-y: auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); color: #e6f4ff; color-scheme: dark;
+  background: radial-gradient(90% 50% at 50% 0%, rgba(56,120,255,.20) 0%, rgba(120,60,255,.08) 45%, transparent 75%), linear-gradient(180deg, #060912 0%, #03050b 100%); }
+.onboard::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .3;
+  background-image: linear-gradient(rgba(94,242,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(94,242,255,.07) 1px, transparent 1px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 60%); mask-image: linear-gradient(180deg, #000 0%, transparent 60%); }
 .onboard[hidden] { display: none; }
-.onboard .in { max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 32px; display: grid; gap: 18px; }
-.onboard h1 { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.08; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
-.onboard p { color: var(--muted); margin: 0; }
-.onboard .foot { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+.onboard .in { position: relative; max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 32px; display: grid; gap: 18px; }
+.onboard .eyebrow { color: #8fd9ff; letter-spacing: .22em; opacity: .85; }
+.onboard h1 { font-family: var(--f-display); font-weight: 800; font-size: 2.1rem; line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  background: linear-gradient(90deg, #5ef2ff 0%, #a78bfa 60%, #f472b6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.onboard p { color: #9fb3c8; margin: 0; }
+.onboard .foot { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-top: 6px; }
+.onboard .btn { background: rgba(255,255,255,.04); border: 1px solid rgba(143,217,255,.3); color: #cfe9ff; border-radius: 999px; padding: 10px 18px; }
+.onboard .btn.primary { border-color: rgba(94,242,255,.8); color: #e9fbff; background: linear-gradient(90deg, rgba(94,242,255,.2), rgba(167,139,250,.25));
+  box-shadow: 0 0 0 4px rgba(94,242,255,.08), 0 0 22px rgba(94,242,255,.35), inset 0 0 12px rgba(94,242,255,.2); }
+.onboard .btn.primary:disabled { opacity: .45; box-shadow: none; cursor: default; }
 
 /* Cover: a glowing neural brain with electrons running through it */
 .kcover { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; color: #e6f4ff;
@@ -224,18 +234,25 @@ form.write { background: var(--surface); border-radius: 18px; box-shadow: var(--
 .cv-hint { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .18em; color: #8fd9ff; opacity: .5; margin: -6px 0 0; }
 @media (prefers-reduced-motion: reduce) { .brain, .kcover, .kcover::after { transition: none; } .cv-btn { animation: none; } }
 
-/* Library shelves: topics as book spines */
-.shelves { display: grid; gap: 26px; margin-top: 6px; }
-.shelf-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; align-items: end; padding: 0 6px; position: relative; }
-.shelf-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; border-radius: 3px;
-  background: linear-gradient(180deg, #a8754a, #7d5233); box-shadow: 0 6px 10px rgba(0,0,0,.18); }
-.spine { position: relative; border: 0; border-radius: 4px 4px 2px 2px; padding: 10px 0 8px; color: var(--card-ink); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px;
-  box-shadow: inset -4px 0 0 rgba(0,0,0,.08), inset 3px 0 0 rgba(255,255,255,.25); transition: transform .22s cubic-bezier(.3,.7,.3,1.3), box-shadow .2s; min-width: 0; }
-.spine::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 7px; border-top: 2px solid rgba(0,0,0,.18); border-bottom: 2px solid rgba(0,0,0,.18); }
-.spine .nm { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-display); font-weight: 700; font-size: .82rem; letter-spacing: .02em; margin-top: 18px; white-space: nowrap; }
-.spine .n { font-family: var(--f-mono); font-size: .62rem; opacity: .7; }
-.spine[aria-pressed="true"] { transform: translateY(-14px); box-shadow: inset -4px 0 0 rgba(0,0,0,.08), 0 10px 16px rgba(0,0,0,.22); }
-.spine[aria-pressed="true"]::after { content: "✓"; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: .7rem; display: grid; place-items: center; font-weight: 700; }
+/* Library picker: topics as glowing data cells on light rails */
+.shelves { display: grid; gap: 30px; margin-top: 8px; }
+.shelf-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; padding: 0 4px; position: relative; }
+.shelf-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #5ef2ff 15%, #a78bfa 50%, #f472b6 85%, transparent); box-shadow: 0 0 12px rgba(94,242,255,.7), 0 0 28px rgba(167,139,250,.4); }
+.spine { --c: #5ef2ff; position: relative; border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); border-radius: 10px; padding: 10px 0 8px; color: var(--c);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, transparent), rgba(8,12,22,.85) 70%);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 25%, transparent), inset 0 0 10px color-mix(in srgb, var(--c) 12%, transparent);
+  transition: transform .22s cubic-bezier(.3,.7,.3,1.3), box-shadow .25s, background .25s, color .25s; }
+.spine::before { content: ""; position: absolute; left: 50%; top: 8px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); opacity: .5; }
+.spine .nm { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-display); font-weight: 700; font-size: .82rem; letter-spacing: .04em; margin-top: 14px; white-space: nowrap; text-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); }
+.spine .n { font-family: var(--f-mono); font-size: .62rem; opacity: .75; }
+.spine[aria-pressed="true"] { transform: translateY(-14px); color: #061018; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 65%, #0b1020));
+  box-shadow: 0 0 0 1px var(--c), 0 0 22px var(--c), 0 0 46px color-mix(in srgb, var(--c) 45%, transparent); }
+.spine[aria-pressed="true"] .nm { text-shadow: none; }
+.spine[aria-pressed="true"]::before { opacity: 1; background: #fff; box-shadow: 0 0 10px #fff; }
+.spine[aria-pressed="true"]::after { content: "✓"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: #061018; color: var(--c); border: 1px solid var(--c); box-shadow: 0 0 10px var(--c); font-size: .7rem; display: grid; place-items: center; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .spine { transition: none; } }
 
 /* Dialog */
 dialog { border: 0; border-radius: 20px; padding: 0; width: min(420px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
@@ -383,9 +400,9 @@ dialog::backdrop { background: rgba(10,15,22,.5); }
 
 <div class="onboard" id="onboard" hidden>
   <div class="in">
-    <div class="eyebrow">Step one</div>
+    <div class="eyebrow">Step one · Calibrate</div>
     <h1>Choose your library</h1>
-    <p>Pull the shelves you want. Your home feed starts with these, and you can change them any time in Library.</p>
+    <p>Switch on the topics you want to feed your brain. Your home feed starts with these, and you can change them any time in Library.</p>
     <div class="shelves" id="obChips"></div>
     <div class="foot"><button class="btn" id="obSkip" type="button">Skip</button><button class="btn primary" id="obGo" type="button">Continue</button></div>
   </div>
@@ -751,7 +768,7 @@ document.getElementById("editTopics").addEventListener("click", showOnboard);
 let obSel = [];
 function renderOb() {
   const lib = allReads().filter(r => r.id !== "mine"), H = [150, 132, 162, 140, 126, 156, 138];
-  const spine = (t, k) => `<button class="spine" type="button" data-ob="${t}" aria-pressed="${obSel.includes(t)}" aria-label="${t}, ${lib.filter(r => r.topic === t).length} reads" style="background:${tcolor(t)};height:${Math.max(H[k % 7], t.length * 9 + 62)}px"><span class="nm">${t}</span><span class="n">${lib.filter(r => r.topic === t).length}</span></button>`;
+  const spine = (t, k) => `<button class="spine" type="button" data-ob="${t}" aria-pressed="${obSel.includes(t)}" aria-label="${t}, ${lib.filter(r => r.topic === t).length} reads" style="--c:${tcolor(t)};height:${Math.max(H[k % 7], t.length * 9 + 62)}px"><span class="nm">${t}</span><span class="n">${lib.filter(r => r.topic === t).length}</span></button>`;
   const half = Math.ceil(TOPICS.length / 2);
   document.getElementById("obChips").innerHTML = [TOPICS.slice(0, half), TOPICS.slice(half)].map((row, r) => `<div class="shelf-row">${row.map((t, k) => spine(t, k + r * 3)).join("")}</div>`).join("");
   const go = document.getElementById("obGo"); go.disabled = !obSel.length; go.textContent = obSel.length ? `Continue with ${obSel.length}` : "Pick at least one";
