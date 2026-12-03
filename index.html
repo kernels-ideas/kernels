@@ -7,9 +7,9 @@
 <meta property="og:title" content="Kernels: big ideas from great books">
 <meta property="og:description" content="Hundreds of great books distilled into bite-sized ideas. A few minutes a day.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f1f3f6">
+<meta name="theme-color" content="#060912">
 <title>Kernels</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd166'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23111418'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23060912%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27%235ef2ff%27 stroke-width=%272.5%27/%3E%3Cpath d=%27M9 17l4-4 3 3 3-4 4 4%27 fill=%27none%27 stroke=%27%23f472b6%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <style>html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -271,6 +271,95 @@ dialog::backdrop { background: rgba(10,15,22,.5); }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 380px) { .read { grid-template-columns: 84px 1fr; } .act .t { display: none; } }
+
+/* ===== Neon theme: the whole app matches the neural cover ===== */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #060912; --surface: #0d1526; --ink: #e6f4ff; --muted: #8ea3bd; --line: rgba(120,200,255,.16);
+  --accent: #5ef2ff; --accent-ink: #03121a; --good: #5ef2ff; --danger: #ff7a9a; --mark: rgba(94,242,255,.22);
+  --shadow: 0 0 0 1px rgba(120,200,255,.10), 0 10px 30px rgba(0,0,0,.45);
+  --card-ink: #eaf6ff; --neon: linear-gradient(90deg, #5ef2ff 0%, #a78bfa 55%, #f472b6 100%);
+  color-scheme: dark;
+}
+html { background: #060912; }
+body { background: radial-gradient(90% 45% at 50% -8%, rgba(56,120,255,.20), transparent 70%), radial-gradient(70% 40% at 110% 105%, rgba(167,139,250,.12), transparent 70%), #060912; min-height: 100vh; }
+.neuro { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5; }
+.neuro svg { width: 100%; height: 100%; display: block; }
+.neuro line { stroke: rgba(120,200,255,.12); stroke-width: .7; }
+.neuro circle { fill: rgba(143,217,255,.35); }
+.neuro .sig { stroke: #5ef2ff; stroke-width: 1.2; stroke-dasharray: 5 140; stroke-linecap: round; animation: sig 5s linear infinite; filter: drop-shadow(0 0 3px #5ef2ff); }
+.neuro .sig.v { stroke: #a78bfa; filter: drop-shadow(0 0 3px #a78bfa); }
+@keyframes sig { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -145; } }
+.grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .28;
+  background-image: linear-gradient(rgba(94,242,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(94,242,255,.07) 1px, transparent 1px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%); mask-image: linear-gradient(180deg, #000, transparent 55%); }
+.app { position: relative; z-index: 1; }
+
+/* Brand header */
+.brand { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.brand svg { width: 34px; height: 28px; filter: drop-shadow(0 0 6px rgba(94,242,255,.6)); }
+.brand b { font-family: var(--f-display); font-weight: 800; letter-spacing: .26em; font-size: .9rem; background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand .live { margin-left: auto; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .16em; color: #8fd9ff; opacity: .75; display: inline-flex; align-items: center; gap: 6px; }
+.brand .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5ef2ff; box-shadow: 0 0 8px #5ef2ff; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.brand .bpulse { stroke-dasharray: 6 60; animation: sig 2.6s linear infinite; }
+
+/* Headings and chrome */
+.top h1 { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2.sec { color: #dff1ff; }
+h2.sec::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #5ef2ff; box-shadow: 0 0 8px #5ef2ff; align-self: center; }
+.pill { background: rgba(255,255,255,.04); border: 1px solid var(--line); box-shadow: 0 0 14px rgba(240,138,36,.15); }
+nav.bar { background: rgba(6,9,18,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid rgba(94,242,255,.18); box-shadow: 0 -10px 30px rgba(0,0,0,.4); }
+nav.bar a[aria-current="page"] { color: #5ef2ff; text-shadow: 0 0 10px rgba(94,242,255,.6); }
+nav.bar a[aria-current="page"] svg { filter: drop-shadow(0 0 6px rgba(94,242,255,.7)); }
+nav.bar a.create svg { background: var(--neon); color: #03121a; box-shadow: 0 0 14px rgba(94,242,255,.5); }
+.btn { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--ink); }
+.btn.primary { border-color: rgba(94,242,255,.8); color: #e9fbff; background: linear-gradient(90deg, rgba(94,242,255,.22), rgba(167,139,250,.28)); box-shadow: 0 0 18px rgba(94,242,255,.3), inset 0 0 10px rgba(94,242,255,.2); }
+.chip { background: rgba(255,255,255,.04); border-color: var(--line); }
+.chip[aria-pressed="true"] { background: rgba(94,242,255,.18); color: #e9fbff; border-color: #5ef2ff; box-shadow: 0 0 12px rgba(94,242,255,.35); }
+.back { background: rgba(94,242,255,.15); color: #e9fbff; border: 1px solid rgba(94,242,255,.6); box-shadow: 0 0 12px rgba(94,242,255,.3); }
+.goalbox, .stat, .settings, form.write, .search, .irow, .read { background: linear-gradient(160deg, rgba(20,32,58,.78), rgba(10,16,30,.82)); border: 1px solid var(--line); box-shadow: 0 8px 26px rgba(0,0,0,.35); }
+.track { background: rgba(255,255,255,.07); }
+.track i { background: var(--neon); box-shadow: 0 0 10px rgba(94,242,255,.6); }
+.stat .v { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.field input, .field select, .field textarea, .inline input, .stepper button, .pick label { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--ink); }
+.empty { border-color: rgba(94,242,255,.25); }
+dialog { background: #0d1526; border: 1px solid rgba(94,242,255,.25); box-shadow: 0 0 40px rgba(94,242,255,.15), 0 20px 60px rgba(0,0,0,.6); }
+dialog::backdrop { background: rgba(3,5,11,.7); }
+.toast { background: #0d1526; color: #e9fbff; border: 1px solid rgba(94,242,255,.5); box-shadow: 0 0 18px rgba(94,242,255,.3); }
+.segs i { background: rgba(255,255,255,.1); }
+.segs i.on { background: #5ef2ff; box-shadow: 0 0 8px #5ef2ff; }
+.reader { background: radial-gradient(90% 45% at 50% -8%, rgba(56,120,255,.18), transparent 70%), #060912; }
+.x, .rfoot .nav, .act { background: rgba(255,255,255,.05); border: 1px solid var(--line); box-shadow: none; color: var(--ink); }
+.act[aria-pressed="true"] { color: #5ef2ff; border-color: rgba(94,242,255,.6); box-shadow: 0 0 12px rgba(94,242,255,.3); }
+
+/* Topic-coloured cards become dark glass that glows in the topic colour */
+.iod, .read .cover, .tile, .irow .sq, .icard {
+  --c: #5ef2ff;
+  background: radial-gradient(130% 90% at 0% 0%, color-mix(in srgb, var(--c) 24%, transparent), transparent 62%), linear-gradient(160deg, rgba(18,28,52,.96), rgba(7,11,22,.97));
+  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--c) 16%, transparent), inset 0 0 22px color-mix(in srgb, var(--c) 7%, transparent);
+  color: var(--card-ink); }
+.iod .eyebrow, .icard .num, .icard .eyebrow, .tile span, .read .cover span { color: var(--c); opacity: 1; }
+.iod h3, .icard h3 { text-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); }
+.iod .foot, .icard .src { border-top-color: rgba(255,255,255,.1); }
+.iod mark, .icard mark { background: color-mix(in srgb, var(--c) 26%, transparent); color: #fff; box-shadow: 0 0 10px color-mix(in srgb, var(--c) 25%, transparent); }
+.ib { background: rgba(255,255,255,.07); color: var(--card-ink); border: 1px solid rgba(255,255,255,.12); }
+.ib[aria-pressed="true"] { background: var(--c); color: #061018; border-color: var(--c); }
+.read .cover { border: 0; border-right: 1px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius: 0; box-shadow: none; }
+.read .cover b { color: var(--c); text-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); }
+.read .cover::after { background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--c), 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
+.irow .sq { color: var(--c); border-radius: 10px; box-shadow: none; }
+.icard.end .btn.primary { background: var(--neon); color: #03121a; border: 0; box-shadow: 0 0 18px rgba(94,242,255,.4); }
+.icard.end .btn:not(.primary) { background: rgba(255,255,255,.07); color: var(--ink); border: 1px solid var(--line); }
+
+/* Book and author links on idea cards */
+.links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.links a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--c, #5ef2ff); font-size: .82rem; font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--c, #5ef2ff) 55%, transparent); border-radius: 999px; padding: 6px 12px; background: color-mix(in srgb, var(--c, #5ef2ff) 10%, transparent); }
+.links a svg.i { width: 15px; height: 15px; }
+.links a:active { background: color-mix(in srgb, var(--c, #5ef2ff) 25%, transparent); }
+@media (prefers-reduced-motion: reduce) { .neuro .sig, .brand .bpulse, .brand .live::before { animation: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -281,6 +370,8 @@ dialog::backdrop { background: rgba(10,15,22,.5); }
   <symbol id="i-stash" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
@@ -288,9 +379,12 @@ dialog::backdrop { background: rgba(10,15,22,.5); }
   <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.3-5.6-3.6-7.6-.5 2-1.6 3.1-2.6 3.4.3-3.3-1-6.6-3.8-9 .2 3.4-1.8 5.6-3.4 7.6A8.4 8.4 0 0 0 5 15.2C5 19.3 8 22 12 22z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="neuro" id="neuro" aria-hidden="true"></div>
 <div class="app">
   <!-- HOME -->
   <section class="view" id="v-home">
+    <div class="brand"><svg viewBox="40 15 245 215" aria-hidden="true"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path d="M150 30C142 66 162 98 150 140M92 140C130 126 172 126 216 142" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".7"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg><b>KERNELS</b><span class="live">ONLINE</span></div>
     <div class="top">
       <h1 id="greet">Good morning</h1>
       <span class="pill" title="Days in a row with at least one idea read"><svg class="i"><use href="#i-flame"/></svg><span id="streakTxt">0</span></span>
@@ -544,14 +638,14 @@ function readCard(r) {
   const p = progress(r), n = r.ideas.length;
   const status = p === n ? `<span class="fin">Finished</span>` : p ? `<span class="track"><i style="width:${p / n * 100}%"></i></span><span>${p}/${n}</span>` : `<span>${mins(r)} min read</span>`;
   return `<button class="read" type="button" data-open="${esc(r.id)}">
-    <div class="cover" style="background:${tcolor(r.topic)}"><span>${esc(r.topic)}</span><b>${n}</b><span>ideas</span></div>
+    <div class="cover" style="--c:${tcolor(r.topic)}"><span>${esc(r.topic)}</span><b>${n}</b><span>ideas</span></div>
     <div class="info"><span class="t">${esc(r.title)}</span><span class="a">${esc(r.author)}</span><span class="m">${status}</span></div>
   </button>`;
 }
 function ideaRow(i, extra = "") {
   const f = findIdea(i.id);
   return `<div style="display:flex;gap:6px;align-items:center"><button class="irow" type="button" data-idea="${esc(i.id)}">
-    <span class="sq" style="background:${tcolor(i.topic)}">${esc(i.topic[0])}</span>
+    <span class="sq" style="--c:${tcolor(i.topic)}">${esc(i.topic[0])}</span>
     <span class="tx"><b>${esc(i.title)}</b><span>${esc(f ? f.read.title : "")}</span></span></button>${extra}</div>`;
 }
 
@@ -565,7 +659,7 @@ function renderHome() {
   document.getElementById("goalBar").style.width = Math.min(100, n / S.goal * 100) + "%";
 
   const i = ideaOfTheDay();
-  document.getElementById("iod").innerHTML = `<div class="iod" style="background:${tcolor(i.topic)}">
+  document.getElementById("iod").innerHTML = `<div class="iod" style="--c:${tcolor(i.topic)}">
     <div class="eyebrow">${esc(i.topic)}</div><h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p>
     <div class="foot"><span class="src">${esc(i.source)}</span>
       <button class="ib" type="button" data-stash="${esc(i.id)}" aria-pressed="${isStashed(i.id)}" aria-label="Stash">${ico("stash")}</button>
@@ -602,7 +696,7 @@ function renderExplore() {
   }
   const lib = allReads().filter(r => r.id !== "mine");
   const counts = t => lib.filter(r => r.topic === t).reduce((n, r) => n + r.ideas.length, 0);
-  el.innerHTML = `<div class="tiles">${TOPICS.map(t => `<button class="tile" type="button" data-topic="${t}" aria-pressed="${exTopic === t}" style="background:${tcolor(t)}"><b>${t}</b><span>${counts(t)} ideas</span></button>`).join("")}</div>` +
+  el.innerHTML = `<div class="tiles">${TOPICS.map(t => `<button class="tile" type="button" data-topic="${t}" aria-pressed="${exTopic === t}" style="--c:${tcolor(t)}"><b>${t}</b><span>${counts(t)} ideas</span></button>`).join("")}</div>` +
     (exTopic ? `<h2 class="sec" id="exList">${exTopic} <small>${lib.filter(r => r.topic === exTopic).length} reads</small><button class="back" type="button" data-alltopics>All topics</button></h2><div class="reads">${lib.filter(r => r.topic === exTopic).map(readCard).join("")}</div>
       <h2 class="sec">All ${exTopic.toLowerCase()} ideas</h2><div class="list">${lib.filter(r => r.topic === exTopic).flatMap(r => r.ideas).map(i => ideaRow(i)).join("")}</div>`
       : `<h2 class="sec">All reads <small>${lib.length}</small></h2><div class="reads">${lib.map(readCard).join("")}</div>`);
@@ -637,7 +731,7 @@ function draft() {
 }
 function renderPreview() {
   const d = draft();
-  document.getElementById("wPreview").innerHTML = `<div class="iod" style="background:${tcolor(d.topic)}"><div class="eyebrow">${esc(d.topic)}</div><h3>${esc(d.title)}</h3><p>${bodyHtml(d)}</p><div class="foot"><span class="src">${esc(d.source)}</span></div></div>`;
+  document.getElementById("wPreview").innerHTML = `<div class="iod" style="--c:${tcolor(d.topic)}"><div class="eyebrow">${esc(d.topic)}</div><h3>${esc(d.title)}</h3><p>${bodyHtml(d)}</p><div class="foot"><span class="src">${esc(d.source)}</span></div></div>`;
   const len = document.getElementById("wBody").value.length, c = document.getElementById("wCount");
   c.textContent = len + " / 400 suggested"; c.classList.toggle("over", len > 400);
 }
@@ -656,6 +750,24 @@ function nextUnfinished() {
   const pool = allReads().filter(r => r.id !== R.read.id && progress(r) < r.ideas.length);
   return pool.find(r => S.topics.includes(r.topic)) || pool[0];
 }
+/* Split an idea's source ("Book, Author" or "Author, Book") into book and author for the links. */
+function bookAndAuthor(r, i) {
+  const src = i.source.replace(/\s*\([^)]*\)\s*$/, "").trim(), p = src.split(", ");
+  const words = (r.author || "").toLowerCase().split(/[^a-z]+/).filter(w => w.length > 2);
+  const isAuthor = x => words.some(w => x.toLowerCase().includes(w));
+  let book = src, who = "";
+  if (p.length > 1 && isAuthor(p[p.length - 1])) { who = p.pop(); book = p.join(", "); }
+  else if (p.length > 1 && isAuthor(p[0])) { who = p.shift(); book = p.join(", "); }
+  else if (!/^(classic|traditional)/i.test(r.author || "")) who = r.author || "";
+  return { book, who: who.split(/ \(| and | & /)[0].trim() };
+}
+function bookLinks(r, i) {
+  if (r.id === "mine" || !i.source) return "";
+  const { book, who } = bookAndAuthor(r, i);
+  const bq = encodeURIComponent((book + " " + who).trim()), aq = encodeURIComponent(who);
+  return `<div class="links"><a href="https://www.goodreads.com/search?q=${bq}" target="_blank" rel="noopener">${ico("book")} The book</a>` +
+    (who ? `<a href="https://en.wikipedia.org/wiki/Special:Search?search=${aq}" target="_blank" rel="noopener">${ico("user")} The author</a>` : "") + "</div>";
+}
 function renderReader() {
   const r = R.read, n = r.ideas.length, atEnd = R.i >= n;
   document.getElementById("rTitle").textContent = r.title;
@@ -666,16 +778,16 @@ function renderReader() {
   document.getElementById("rActs").style.visibility = atEnd ? "hidden" : "visible";
   if (atEnd) {
     const nx = nextUnfinished();
-    stage.innerHTML = `<div class="icard end" style="background:${tcolor(r.topic === "Yours" ? "yours" : r.topic)}">
+    stage.innerHTML = `<div class="icard end" style="--c:${tcolor(r.topic === "Yours" ? "yours" : r.topic)}">
       <div class="eyebrow">Read finished</div><h3>You finished ${esc(r.title)}</h3>
       <p>${n} idea${n === 1 ? "" : "s"} read. ${seenToday().length} of ${S.goal} for today.</p>
       <div class="btns">${nx ? `<button class="btn primary" type="button" data-next="${nx.id}">Next: ${esc(nx.title)}</button>` : ""}<button class="btn" type="button" id="rDone">Back to home</button></div></div>`;
     return;
   }
   const i = r.ideas[R.i]; markSeen(i.id);
-  stage.innerHTML = `<article class="icard" id="icard" style="background:${tcolor(i.topic)}">
+  stage.innerHTML = `<article class="icard" id="icard" style="--c:${tcolor(i.topic)}">
     <div class="num"><span>Idea ${R.i + 1} of ${n}</span><span>${esc(i.topic)}</span></div>
-    <h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p><div class="src">${esc(i.source || "")}</div></article>`;
+    <h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p><div class="src">${esc(i.source || "")}${bookLinks(r, i)}</div></article>`;
   const st = isStashed(i.id), lk = S.liked.includes(i.id);
   const sb = document.getElementById("rStash"); sb.setAttribute("aria-pressed", st); sb.querySelector(".t").textContent = st ? "Stashed" : "Stash";
   document.getElementById("rLike").setAttribute("aria-pressed", lk);
@@ -798,6 +910,17 @@ function route() {
 }
 let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
 function renderAll() { renderHome(); renderExplore(); renderLibrary(); renderCover(); if (!document.getElementById("onboard").hidden) renderOb(); }
+
+/* ---------- Background: faint neural constellation with travelling signals ---------- */
+(function neuroBg() {
+  const W = 400, H = 900, pts = [], el = document.getElementById("neuro"); if (!el) return;
+  for (let i = 0; i < 52; i++) pts.push([Math.random() * W, Math.random() * H]);
+  const lines = [];
+  pts.forEach((p, i) => pts.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 100) lines.push([p, q]); }));
+  const L = ([p, q], cls = "", st = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${cls ? ` class="${cls}"` : ""}${st ? ` style="${st}"` : ""}/>`;
+  const sig = lines.slice().sort(() => Math.random() - .5).slice(0, 14).map((l, k) => L(l, "sig" + (k % 3 ? "" : " v"), `animation-delay:-${(Math.random() * 5).toFixed(2)}s;animation-duration:${(3.5 + Math.random() * 3).toFixed(2)}s`));
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${lines.map(l => L(l)).join("")}${sig.join("")}${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.6"/>`).join("")}</svg>`;
+})();
 
 /* ---------- Cover: neural brain ---------- */
 const cover = document.getElementById("cover"), book = document.getElementById("book"), bcv = document.getElementById("brainCv");
