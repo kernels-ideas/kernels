@@ -27,7 +27,8 @@
   --card-ink: #111418;
   --t-productivity: #ffd166; --t-mindset: #9dc3ff; --t-thinking: #c9b6f2; --t-communication: #ffa8a0;
   --t-health: #a8e6b8; --t-money: #7fdcd0; --t-creativity: #d4e77a; --t-leadership: #f4a261;
-  --t-relationships: #f2b5d4; --t-habits: #b5d0d9; --t-yours: #e9e4d8;
+  --t-relationships: #f2b5d4; --t-habits: #b5d0d9;
+  --t-philosophy: #e0c9a6; --t-spirituality: #c7d3f5; --t-biography: #f6c89f; --t-sport: #9fd8f0; --t-yours: #e9e4d8;
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -346,7 +347,7 @@ dialog::backdrop { background: rgba(10,15,22,.5); }
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const TOPICS = ["Productivity","Mindset","Thinking","Communication","Health","Money","Creativity","Leadership","Relationships","Habits"];
+const TOPICS = ["Productivity","Mindset","Thinking","Communication","Health","Money","Creativity","Leadership","Relationships","Habits","Philosophy","Spirituality","Biography","Sport"];
 const tcolor = t => TOPICS.includes(t) ? `var(--t-${t.toLowerCase()})` : "var(--t-yours)";
 let DBREADS = [];
 
