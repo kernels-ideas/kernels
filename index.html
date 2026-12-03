@@ -525,11 +525,12 @@ function renderExplore() {
       (hits.length ? `<div class="list">${hits.map(i => ideaRow(i)).join("")}</div>` : `<div class="empty"><strong>No matches</strong>Try a different word, a topic or an author.</div>`);
     return;
   }
-  const counts = t => READS.filter(r => r.topic === t).reduce((n, r) => n + r.ideas.length, 0);
+  const lib = allReads().filter(r => r.id !== "mine");
+  const counts = t => lib.filter(r => r.topic === t).reduce((n, r) => n + r.ideas.length, 0);
   el.innerHTML = `<div class="tiles">${TOPICS.map(t => `<button class="tile" type="button" data-topic="${t}" aria-pressed="${exTopic === t}" style="background:${tcolor(t)}"><b>${t}</b><span>${counts(t)} ideas</span></button>`).join("")}</div>` +
-    (exTopic ? `<h2 class="sec">${exTopic}</h2><div class="reads">${READS.filter(r => r.topic === exTopic).map(readCard).join("")}</div>
-      <h2 class="sec">All ${exTopic.toLowerCase()} ideas</h2><div class="list">${READS.filter(r => r.topic === exTopic).flatMap(r => r.ideas).map(i => ideaRow(i)).join("")}</div>`
-      : `<h2 class="sec">All reads</h2><div class="reads">${READS.map(readCard).join("")}</div>`);
+    (exTopic ? `<h2 class="sec">${exTopic}</h2><div class="reads">${lib.filter(r => r.topic === exTopic).map(readCard).join("")}</div>
+      <h2 class="sec">All ${exTopic.toLowerCase()} ideas</h2><div class="list">${lib.filter(r => r.topic === exTopic).flatMap(r => r.ideas).map(i => ideaRow(i)).join("")}</div>`
+      : `<h2 class="sec">All reads <small>${lib.length}</small></h2><div class="reads">${lib.map(readCard).join("")}</div>`);
 }
 
 /* ---------- Library ---------- */
