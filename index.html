@@ -414,6 +414,23 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ico = (n, cls = "i") => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
 
+/* Idea of the day: a new pick each calendar day, never one already shown or read until every idea has had a turn. */
+function ideaOfTheDay() {
+  const pool = DBREADS.concat(READS).flatMap(r => r.ideas);
+  const t = today();
+  const kept = S.iod && S.iod.date === t && pool.find(x => x.id === S.iod.id);
+  if (kept) return kept;
+  let shown = Array.isArray(S.iodShown) ? S.iodShown : [];
+  let cand = pool.filter(x => !shown.includes(x.id) && !isSeen(x.id));
+  if (!cand.length) cand = pool.filter(x => !shown.includes(x.id));
+  if (!cand.length) { shown = S.iod ? [S.iod.id] : []; cand = pool.filter(x => !shown.includes(x.id)); }
+  if (!cand.length) cand = pool;
+  const pick = cand[Math.floor(Math.random() * cand.length)];
+  S.iod = { date: t, id: pick.id };
+  S.iodShown = shown.concat(pick.id);
+  save();
+  return pick;
+}
 function defaults() { return { onboarded: false, topics: [], stashes: [{id:"s-saved",name:"Saved",ids:["t2","b3"]},{id:"s-later",name:"Read later",ids:[]}], seen: {}, liked: [], mine: [], goal: 5 }; }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { S = defaults(); }
@@ -472,14 +489,12 @@ function renderHome() {
   document.getElementById("goalTxt").textContent = n + " / " + S.goal;
   document.getElementById("goalBar").style.width = Math.min(100, n / S.goal * 100) + "%";
 
-  const ideas = READS.flatMap(r => r.ideas);
-  const dayNum = Math.floor(Date.now() / 864e5);
-  const i = ideas[dayNum % ideas.length];
+  const i = ideaOfTheDay();
   document.getElementById("iod").innerHTML = `<div class="iod" style="background:${tcolor(i.topic)}">
     <div class="eyebrow">${esc(i.topic)}</div><h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p>
     <div class="foot"><span class="src">${esc(i.source)}</span>
-      <button class="ib" type="button" data-stash="${i.id}" aria-pressed="${isStashed(i.id)}" aria-label="Stash">${ico("stash")}</button>
-      <button class="ib" type="button" data-idea="${i.id}" aria-label="Open in read">${ico("right")}</button></div></div>`;
+      <button class="ib" type="button" data-stash="${esc(i.id)}" aria-pressed="${isStashed(i.id)}" aria-label="Stash">${ico("stash")}</button>
+      <button class="ib" type="button" data-idea="${esc(i.id)}" aria-label="Open in read">${ico("right")}</button></div></div>`;
 
   const weekAgo = dayKey(new Date(Date.now() - 7 * 864e5));
   const fresh = DBREADS.filter(r => r.added >= weekAgo);

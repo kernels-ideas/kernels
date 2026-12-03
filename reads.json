@@ -29,6 +29,913 @@
           "source": "Quit, Annie Duke"
         }
       ]
+    },
+    {
+      "id": "2026-10-01-eat-the-frog",
+      "topic": "Productivity",
+      "title": "Eat the frog first",
+      "author": "Brian Tracy",
+      "added": "2026-10-01",
+      "ideas": [
+        {
+          "id": "2026-10-01-eat-the-frog-1",
+          "title": "Do the hardest task first",
+          "body": "If you start your day with your most important, least appealing task, everything after it feels easier. The momentum from finishing it carries into the rest of the day.",
+          "key": "your most important, least appealing task",
+          "source": "Eat That Frog!, Brian Tracy (2001)"
+        },
+        {
+          "id": "2026-10-01-eat-the-frog-2",
+          "title": "Rank tasks from A to E",
+          "body": "Label each task A (serious consequences if skipped) through E (could be dropped entirely). Never do a B task while an A task is left undone.",
+          "key": "Never do a B task while an A task is left undone",
+          "source": "Eat That Frog!, Brian Tracy (2001)"
+        },
+        {
+          "id": "2026-10-01-eat-the-frog-3",
+          "title": "Plan tomorrow tonight",
+          "body": "Write tomorrow's list before you finish today. Your mind works on the problems overnight, and you start the morning already knowing the first move.",
+          "key": "start the morning already knowing the first move",
+          "source": "Eat That Frog!, Brian Tracy (2001)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-03-make-time",
+      "topic": "Productivity",
+      "title": "Make time for what matters",
+      "author": "Jake Knapp and John Zeratsky",
+      "added": "2026-10-03",
+      "ideas": [
+        {
+          "id": "2026-10-03-make-time-1",
+          "title": "Pick one daily highlight",
+          "body": "Choose one thing each day you want to look back on, then protect time for it. A single clear priority beats a long list you never finish.",
+          "key": "A single clear priority beats a long list",
+          "source": "Make Time, Jake Knapp and John Zeratsky (2018)"
+        },
+        {
+          "id": "2026-10-03-make-time-2",
+          "title": "Put distance between you and distraction",
+          "body": "Log out of apps, delete them from your phone, or move them off the home screen. Adding a little friction breaks the automatic reach.",
+          "key": "Adding a little friction breaks the automatic reach",
+          "source": "Make Time, Jake Knapp and John Zeratsky (2018)"
+        },
+        {
+          "id": "2026-10-03-make-time-3",
+          "title": "Energy is part of the plan",
+          "body": "Move, eat real food, sleep, and take breaks away from screens. Focus depends on the body as much as on willpower.",
+          "key": "Focus depends on the body as much as on willpower",
+          "source": "Make Time, Jake Knapp and John Zeratsky (2018)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-05-pomodoro",
+      "topic": "Productivity",
+      "title": "Work in short sprints",
+      "author": "Francesco Cirillo",
+      "added": "2026-10-05",
+      "ideas": [
+        {
+          "id": "2026-10-05-pomodoro-1",
+          "title": "Set a 25-minute timer",
+          "body": "Work on one task until the timer rings, then take a five-minute break. A fixed end point makes it easier to start.",
+          "key": "A fixed end point makes it easier to start",
+          "source": "The Pomodoro Technique, Francesco Cirillo"
+        },
+        {
+          "id": "2026-10-05-pomodoro-2",
+          "title": "Park interruptions on paper",
+          "body": "When an unrelated thought pops up mid-session, jot it on paper and return to the task. You deal with it later instead of switching now.",
+          "key": "jot it on paper and return to the task",
+          "source": "The Pomodoro Technique, Francesco Cirillo"
+        },
+        {
+          "id": "2026-10-05-pomodoro-3",
+          "title": "Rest longer every fourth round",
+          "body": "After four rounds, rest for 15 to 30 minutes. Regular breaks stop the quality of your attention sliding through the afternoon.",
+          "key": "After four rounds, rest for 15 to 30 minutes",
+          "source": "The Pomodoro Technique, Francesco Cirillo"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-07-frankl",
+      "topic": "Mindset",
+      "title": "Find meaning in hard times",
+      "author": "Viktor Frankl",
+      "added": "2026-10-07",
+      "ideas": [
+        {
+          "id": "2026-10-07-frankl-1",
+          "title": "The last freedom",
+          "body": "Frankl saw in the concentration camps that even when everything else is taken away, people keep the freedom to choose their response. Circumstances cannot remove that.",
+          "key": "the freedom to choose their response",
+          "source": "Man's Search for Meaning, Viktor Frankl (1946)"
+        },
+        {
+          "id": "2026-10-07-frankl-2",
+          "title": "A why makes the how bearable",
+          "body": "Prisoners who had something to live for, a task to finish or a person waiting, tended to endure more. Frankl often quoted Nietzsche on this: a person with a why can bear almost any how.",
+          "key": "a person with a why can bear almost any how",
+          "source": "Man's Search for Meaning, Viktor Frankl (1946)"
+        },
+        {
+          "id": "2026-10-07-frankl-3",
+          "title": "Meaning is found outward",
+          "body": "Meaning comes from work you do, people you love, and the stance you take toward suffering you can't avoid. Chasing happiness directly tends to push it away.",
+          "key": "Chasing happiness directly tends to push it away",
+          "source": "Man's Search for Meaning, Viktor Frankl (1946)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-09-obstacle",
+      "topic": "Mindset",
+      "title": "The obstacle is the way",
+      "author": "Ryan Holiday",
+      "added": "2026-10-09",
+      "ideas": [
+        {
+          "id": "2026-10-09-obstacle-1",
+          "title": "Ask what the problem makes possible",
+          "body": "A problem in the way often points to what needs doing. Ask what the obstacle makes possible: practice, a new route, or a skill you lacked.",
+          "key": "Ask what the obstacle makes possible",
+          "source": "The Obstacle Is the Way, Ryan Holiday (2014)"
+        },
+        {
+          "id": "2026-10-09-obstacle-2",
+          "title": "Describe it before you judge it",
+          "body": "Describe what happened in plain, neutral terms before judging it. 'The client cancelled' is easier to act on than 'this is a disaster'.",
+          "key": "Describe what happened in plain, neutral terms",
+          "source": "The Obstacle Is the Way, Ryan Holiday (2014)"
+        },
+        {
+          "id": "2026-10-09-obstacle-3",
+          "title": "Just do the next thing well",
+          "body": "When things go wrong, do the next right thing in front of you, and do it well. Big turnarounds are usually a series of small, well-done steps.",
+          "key": "do the next right thing in front of you",
+          "source": "The Obstacle Is the Way, Ryan Holiday (2014)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-11-self-compassion",
+      "topic": "Mindset",
+      "title": "Be on your own side",
+      "author": "Kristin Neff",
+      "added": "2026-10-11",
+      "ideas": [
+        {
+          "id": "2026-10-11-self-compassion-1",
+          "title": "Talk to yourself like a friend",
+          "body": "When you fail, notice how you speak to yourself. Use the tone you would use with a good friend in the same spot.",
+          "key": "Use the tone you would use with a good friend",
+          "source": "Self-Compassion, Kristin Neff (2011)"
+        },
+        {
+          "id": "2026-10-11-self-compassion-2",
+          "title": "Kindness isn't letting yourself off",
+          "body": "Research by Neff and others links self-compassion with more motivation to improve, not less. Harsh self-criticism tends to trigger fear and avoidance.",
+          "key": "Harsh self-criticism tends to trigger fear and avoidance",
+          "source": "Self-Compassion, Kristin Neff (2011)"
+        },
+        {
+          "id": "2026-10-11-self-compassion-3",
+          "title": "You are not the only one",
+          "body": "Struggle is part of being human, not proof that something is uniquely wrong with you. Remembering that others go through the same makes setbacks feel less lonely.",
+          "key": "not proof that something is uniquely wrong with you",
+          "source": "Self-Compassion, Kristin Neff (2011)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-13-fast-slow",
+      "topic": "Thinking",
+      "title": "How your mind takes shortcuts",
+      "author": "Daniel Kahneman",
+      "added": "2026-10-13",
+      "ideas": [
+        {
+          "id": "2026-10-13-fast-slow-1",
+          "title": "Two ways of thinking",
+          "body": "System 1 is fast, automatic and intuitive; System 2 is slow, effortful and deliberate. Many errors come from letting System 1 answer questions that need System 2.",
+          "key": "letting System 1 answer questions that need System 2",
+          "source": "Thinking, Fast and Slow, Daniel Kahneman (2011)"
+        },
+        {
+          "id": "2026-10-13-fast-slow-2",
+          "title": "Beware the first number",
+          "body": "The first number you hear pulls your estimate toward it, even when it is irrelevant. In negotiations and estimates, set your own number before hearing theirs.",
+          "key": "set your own number before hearing theirs",
+          "source": "Thinking, Fast and Slow, Daniel Kahneman (2011)"
+        },
+        {
+          "id": "2026-10-13-fast-slow-3",
+          "title": "Ask what's missing",
+          "body": "The mind builds confident stories from whatever information is in front of it, without asking what is absent. Before deciding, ask what you would need to know that you don't.",
+          "key": "ask what you would need to know that you don't",
+          "source": "Thinking, Fast and Slow, Daniel Kahneman (2011)"
+        },
+        {
+          "id": "2026-10-13-fast-slow-4",
+          "title": "Losses loom larger",
+          "body": "Losses feel roughly twice as strong as equal gains. That makes people cling to bad choices to avoid admitting a loss.",
+          "key": "Losses feel roughly twice as strong as equal gains",
+          "source": "Prospect theory, Daniel Kahneman and Amos Tversky (1979)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-15-superforecasting",
+      "topic": "Thinking",
+      "title": "Predict better",
+      "author": "Philip Tetlock and Dan Gardner",
+      "added": "2026-10-15",
+      "ideas": [
+        {
+          "id": "2026-10-15-superforecasting-1",
+          "title": "Start from the base rate",
+          "body": "Before looking at the details of a case, ask how often things like it usually happen. Then adjust from that outside view.",
+          "key": "ask how often things like it usually happen",
+          "source": "Superforecasting, Philip Tetlock and Dan Gardner (2015)"
+        },
+        {
+          "id": "2026-10-15-superforecasting-2",
+          "title": "Update in small steps",
+          "body": "Good forecasters change their minds often but by small amounts as new evidence arrives. Big swings usually mean overreacting to the latest news.",
+          "key": "change their minds often but by small amounts",
+          "source": "Superforecasting, Philip Tetlock and Dan Gardner (2015)"
+        },
+        {
+          "id": "2026-10-15-superforecasting-3",
+          "title": "Keep score",
+          "body": "Write predictions down with a probability so you can check them later. Without a record, memory quietly edits how right you were.",
+          "key": "memory quietly edits how right you were",
+          "source": "Superforecasting, Philip Tetlock and Dan Gardner (2015)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-17-razors",
+      "topic": "Thinking",
+      "title": "Simple rules for clear thinking",
+      "author": "Classic thinking tools",
+      "added": "2026-10-17",
+      "ideas": [
+        {
+          "id": "2026-10-17-razors-1",
+          "title": "Occam's razor",
+          "body": "When two explanations fit the facts, prefer the one that needs fewer assumptions. It isn't always right, but it is the better place to start.",
+          "key": "prefer the one that needs fewer assumptions",
+          "source": "After William of Ockham"
+        },
+        {
+          "id": "2026-10-17-razors-2",
+          "title": "Hanlon's razor",
+          "body": "Don't assume malice when carelessness or a misunderstanding explains it. Most slights at work come from busy people, not enemies.",
+          "key": "Don't assume malice",
+          "source": "A widely quoted rule of thumb"
+        },
+        {
+          "id": "2026-10-17-razors-3",
+          "title": "Know your circle of competence",
+          "body": "Know the edges of what you actually understand and be careful outside them. Being honest about those edges matters more than how big the circle is.",
+          "key": "Know the edges of what you actually understand",
+          "source": "Warren Buffett, Berkshire Hathaway shareholder letters"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-19-getting-to-yes",
+      "topic": "Communication",
+      "title": "Negotiate without fighting",
+      "author": "Roger Fisher and William Ury",
+      "added": "2026-10-19",
+      "ideas": [
+        {
+          "id": "2026-10-19-getting-to-yes-1",
+          "title": "Separate the people from the problem",
+          "body": "Treat the other side as a partner facing a shared problem, not an opponent. You can be firm on the issue and still warm to the person.",
+          "key": "firm on the issue and still warm to the person",
+          "source": "Getting to Yes, Roger Fisher and William Ury (1981)"
+        },
+        {
+          "id": "2026-10-19-getting-to-yes-2",
+          "title": "Focus on interests, not positions",
+          "body": "A position is what someone says they want; an interest is why they want it. Two people stuck on positions can often both be satisfied once interests are on the table.",
+          "key": "an interest is why they want it",
+          "source": "Getting to Yes, Roger Fisher and William Ury (1981)"
+        },
+        {
+          "id": "2026-10-19-getting-to-yes-3",
+          "title": "Know your walk-away option",
+          "body": "Before negotiating, work out your best alternative if no deal is reached. It tells you when to walk away and gives you calm leverage.",
+          "key": "your best alternative if no deal is reached",
+          "source": "Getting to Yes, Roger Fisher and William Ury (1981)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-21-voss",
+      "topic": "Communication",
+      "title": "Talk like a hostage negotiator",
+      "author": "Chris Voss",
+      "added": "2026-10-21",
+      "ideas": [
+        {
+          "id": "2026-10-21-voss-1",
+          "title": "Mirror their words",
+          "body": "Repeat the last few words someone said, as a question. It invites them to keep talking and reveal more without you pushing.",
+          "key": "Repeat the last few words someone said",
+          "source": "Never Split the Difference, Chris Voss (2016)"
+        },
+        {
+          "id": "2026-10-21-voss-2",
+          "title": "Ask how and what",
+          "body": "Questions that start with 'how' or 'what', like 'How am I supposed to do that?', make the other side solve your problem. They feel in control while you steer.",
+          "key": "make the other side solve your problem",
+          "source": "Never Split the Difference, Chris Voss (2016)"
+        },
+        {
+          "id": "2026-10-21-voss-3",
+          "title": "Aim for that's right",
+          "body": "Summarise the other person's view so well that they say 'that's right'. That moment signals real understanding far more than a polite 'you're right'.",
+          "key": "so well that they say 'that's right'",
+          "source": "Never Split the Difference, Chris Voss (2016)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-23-crucial",
+      "topic": "Communication",
+      "title": "Handle high-stakes conversations",
+      "author": "Patterson, Grenny, McMillan and Switzler",
+      "added": "2026-10-23",
+      "ideas": [
+        {
+          "id": "2026-10-23-crucial-1",
+          "title": "Make it safe to talk",
+          "body": "When people go silent or get defensive, the conversation has stopped feeling safe. Step out of the content and restore respect or shared purpose before continuing.",
+          "key": "restore respect or shared purpose",
+          "source": "Crucial Conversations, Patterson, Grenny, McMillan and Switzler (2002)"
+        },
+        {
+          "id": "2026-10-23-crucial-2",
+          "title": "Remember what you really want",
+          "body": "Ask what you want for yourself, for them and for the relationship. It stops you trading the real goal for the satisfaction of winning.",
+          "key": "for yourself, for them and for the relationship",
+          "source": "Crucial Conversations, Patterson, Grenny, McMillan and Switzler (2002)"
+        },
+        {
+          "id": "2026-10-23-crucial-3",
+          "title": "Facts first, then your story",
+          "body": "Share the observable facts first, then your interpretation as a tentative story. 'You arrived at 9:20 twice this week, and I'm starting to wonder...' lands better than an accusation.",
+          "key": "Share the observable facts first",
+          "source": "Crucial Conversations, Patterson, Grenny, McMillan and Switzler (2002)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-25-sleep-better",
+      "topic": "Health",
+      "title": "Sleep better tonight",
+      "author": "Matthew Walker and sleep research",
+      "added": "2026-10-25",
+      "ideas": [
+        {
+          "id": "2026-10-25-sleep-better-1",
+          "title": "Sleep locks in learning",
+          "body": "Sleep after learning helps fix new memories, and sleep before learning helps the brain take them in. Pulling an all-nighter undercuts both.",
+          "key": "Pulling an all-nighter undercuts both",
+          "source": "Why We Sleep, Matthew Walker (2017)"
+        },
+        {
+          "id": "2026-10-25-sleep-better-2",
+          "title": "Caffeine lingers",
+          "body": "Caffeine has a half-life of around five to six hours, so an afternoon coffee is still partly active at bedtime. Moving the last cup earlier can improve sleep.",
+          "key": "an afternoon coffee is still partly active at bedtime",
+          "source": "Why We Sleep, Matthew Walker (2017)"
+        },
+        {
+          "id": "2026-10-25-sleep-better-3",
+          "title": "Keep the bedroom cool and dark",
+          "body": "Your core body temperature needs to drop for you to fall asleep. A cool, dark bedroom and dim lights in the last hour help that happen.",
+          "key": "A cool, dark bedroom",
+          "source": "Why We Sleep, Matthew Walker (2017)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-27-spark",
+      "topic": "Health",
+      "title": "Exercise for your brain",
+      "author": "John Ratey",
+      "added": "2026-10-27",
+      "ideas": [
+        {
+          "id": "2026-10-27-spark-1",
+          "title": "Exercise feeds the brain",
+          "body": "Aerobic exercise raises levels of BDNF, a protein that supports the growth and health of brain cells. Ratey calls it fertiliser for the brain.",
+          "key": "fertiliser for the brain",
+          "source": "Spark, John Ratey (2008)"
+        },
+        {
+          "id": "2026-10-27-spark-2",
+          "title": "Move before hard thinking",
+          "body": "A short bout of exercise can sharpen attention for a while afterwards. Try a brisk walk before a demanding task rather than after it.",
+          "key": "Try a brisk walk before a demanding task",
+          "source": "Spark, John Ratey (2008)"
+        },
+        {
+          "id": "2026-10-27-spark-3",
+          "title": "Little and often beats heroic",
+          "body": "Regular aerobic exercise is linked in many studies with less anxiety and lower mild depression. Consistency matters more than intensity.",
+          "key": "Consistency matters more than intensity",
+          "source": "Spark, John Ratey (2008)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-29-breath",
+      "topic": "Health",
+      "title": "Breathe better",
+      "author": "James Nestor",
+      "added": "2026-10-29",
+      "ideas": [
+        {
+          "id": "2026-10-29-breath-1",
+          "title": "Breathe through your nose",
+          "body": "The nose filters, warms and humidifies air, and nasal breathing is linked with better sleep. Mouth breathing by default is worth noticing and changing.",
+          "key": "Mouth breathing by default is worth noticing",
+          "source": "Breath, James Nestor (2020)"
+        },
+        {
+          "id": "2026-10-29-breath-2",
+          "title": "Lengthen the exhale",
+          "body": "Slow breaths with a longer exhale shift the body toward its calming side. A few minutes can take the edge off stress.",
+          "key": "a longer exhale",
+          "source": "Breath, James Nestor (2020)"
+        },
+        {
+          "id": "2026-10-29-breath-3",
+          "title": "Slow it down",
+          "body": "Many people breathe faster than they need to at rest. A common calming practice is slow, light breathing at around six breaths a minute.",
+          "key": "around six breaths a minute",
+          "source": "Breath, James Nestor (2020)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-31-housel",
+      "topic": "Money",
+      "title": "The psychology of money",
+      "author": "Morgan Housel",
+      "added": "2026-10-31",
+      "ideas": [
+        {
+          "id": "2026-10-31-housel-1",
+          "title": "Know what enough is",
+          "body": "The hardest financial skill is getting the goalpost to stop moving. Knowing what enough looks like protects you from risks you don't need to take.",
+          "key": "getting the goalpost to stop moving",
+          "source": "The Psychology of Money, Morgan Housel (2020)"
+        },
+        {
+          "id": "2026-10-31-housel-2",
+          "title": "Wealth is what you don't see",
+          "body": "Wealth is the money you didn't spend: the car not bought, the upgrade skipped. Spending to look rich is one of the quickest ways to stay poor.",
+          "key": "Wealth is the money you didn't spend",
+          "source": "The Psychology of Money, Morgan Housel (2020)"
+        },
+        {
+          "id": "2026-10-31-housel-3",
+          "title": "Leave room for error",
+          "body": "Plan for things to go wrong, because some will. Savings and modest assumptions let you survive bad luck long enough for compounding to work.",
+          "key": "Plan for things to go wrong",
+          "source": "The Psychology of Money, Morgan Housel (2020)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-02-money-or-life",
+      "topic": "Money",
+      "title": "Your money or your life",
+      "author": "Vicki Robin and Joe Dominguez",
+      "added": "2026-11-02",
+      "ideas": [
+        {
+          "id": "2026-11-02-money-or-life-1",
+          "title": "Price things in hours",
+          "body": "Work out your real hourly wage after commuting, work costs and recovery time. Then ask how many hours of life a purchase costs.",
+          "key": "how many hours of life a purchase costs",
+          "source": "Your Money or Your Life, Vicki Robin and Joe Dominguez (1992)"
+        },
+        {
+          "id": "2026-11-02-money-or-life-2",
+          "title": "Track every dollar for a month",
+          "body": "Record all money coming in and going out for a month. Seeing it plainly often changes spending without any rules.",
+          "key": "changes spending without any rules",
+          "source": "Your Money or Your Life, Vicki Robin and Joe Dominguez (1992)"
+        },
+        {
+          "id": "2026-11-02-money-or-life-3",
+          "title": "Spend on what fulfils you",
+          "body": "For each spending category, ask whether it brought satisfaction in proportion to the life energy spent. Cut what doesn't, keep what does.",
+          "key": "in proportion to the life energy spent",
+          "source": "Your Money or Your Life, Vicki Robin and Joe Dominguez (1992)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-04-bogle",
+      "topic": "Money",
+      "title": "Invest the simple way",
+      "author": "John Bogle",
+      "added": "2026-11-04",
+      "ideas": [
+        {
+          "id": "2026-11-04-bogle-1",
+          "title": "Costs compound too",
+          "body": "Fees come straight out of returns every year, and over decades they compound against you. Low-cost index funds keep more of the market's return for you.",
+          "key": "Fees come straight out of returns every year",
+          "source": "The Little Book of Common Sense Investing, John Bogle (2007)"
+        },
+        {
+          "id": "2026-11-04-bogle-2",
+          "title": "Buy the haystack",
+          "body": "Instead of hunting for the needle, buy the whole haystack. A broad index fund owns the market rather than betting on beating it.",
+          "key": "buy the whole haystack",
+          "source": "The Little Book of Common Sense Investing, John Bogle (2007)"
+        },
+        {
+          "id": "2026-11-04-bogle-3",
+          "title": "Stay the course",
+          "body": "Many investors lose returns by buying after rises and selling after falls. A simple plan you stick with beats a clever one you abandon.",
+          "key": "A simple plan you stick with beats a clever one you abandon",
+          "source": "The Little Book of Common Sense Investing, John Bogle (2007)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-06-big-magic",
+      "topic": "Creativity",
+      "title": "Create without fear",
+      "author": "Elizabeth Gilbert",
+      "added": "2026-11-06",
+      "ideas": [
+        {
+          "id": "2026-11-06-big-magic-1",
+          "title": "Finish, then share",
+          "body": "Perfectionism is often fear dressed up as high standards. You learn more from a finished, flawed piece than from a perfect one that stays in your head.",
+          "key": "fear dressed up as high standards",
+          "source": "Big Magic, Elizabeth Gilbert (2015)"
+        },
+        {
+          "id": "2026-11-06-big-magic-2",
+          "title": "Fear can ride, not drive",
+          "body": "Fear will show up whenever you try something creative. Let it come along, but don't let it choose the route.",
+          "key": "don't let it choose the route",
+          "source": "Big Magic, Elizabeth Gilbert (2015)"
+        },
+        {
+          "id": "2026-11-06-big-magic-3",
+          "title": "Follow curiosity, not passion",
+          "body": "If you can't find a grand passion, follow small curiosities. They often lead somewhere bigger than you expected.",
+          "key": "follow small curiosities",
+          "source": "Big Magic, Elizabeth Gilbert (2015)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-08-war-of-art",
+      "topic": "Creativity",
+      "title": "Beat resistance",
+      "author": "Steven Pressfield",
+      "added": "2026-11-08",
+      "ideas": [
+        {
+          "id": "2026-11-08-war-of-art-1",
+          "title": "Name the resistance",
+          "body": "The inner pull away from your most important work is strongest right before you start. Recognising it as resistance takes away some of its power.",
+          "key": "strongest right before you start",
+          "source": "The War of Art, Steven Pressfield (2002)"
+        },
+        {
+          "id": "2026-11-08-war-of-art-2",
+          "title": "Turn pro",
+          "body": "Amateurs wait for inspiration; professionals show up every day regardless of mood. Treat your creative work like a job with set hours.",
+          "key": "professionals show up every day regardless of mood",
+          "source": "The War of Art, Steven Pressfield (2002)"
+        },
+        {
+          "id": "2026-11-08-war-of-art-3",
+          "title": "Fear points to what matters",
+          "body": "The more a project scares you, the more likely it is the one you should do. Resistance aims hardest at what would help you grow.",
+          "key": "Resistance aims hardest at what would help you grow",
+          "source": "The War of Art, Steven Pressfield (2002)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-10-creative-habit",
+      "topic": "Creativity",
+      "title": "Build a creative routine",
+      "author": "Twyla Tharp",
+      "added": "2026-11-10",
+      "ideas": [
+        {
+          "id": "2026-11-10-creative-habit-1",
+          "title": "The ritual is the start",
+          "body": "Tharp's day began with hailing a cab to the gym: the ritual was the cab, not the workout. A small fixed start removes the decision to begin.",
+          "key": "A small fixed start removes the decision to begin",
+          "source": "The Creative Habit, Twyla Tharp (2003)"
+        },
+        {
+          "id": "2026-11-10-creative-habit-2",
+          "title": "Keep a box for every project",
+          "body": "Start each project with a box and drop in everything related: notes, clippings, sketches. It keeps ideas in one place and commits you to the work.",
+          "key": "drop in everything related",
+          "source": "The Creative Habit, Twyla Tharp (2003)"
+        },
+        {
+          "id": "2026-11-10-creative-habit-3",
+          "title": "Scratch for ideas",
+          "body": "Ideas rarely arrive from nothing. Read, watch, walk and copy small bits by hand to scratch around for the first spark.",
+          "key": "scratch around for the first spark",
+          "source": "The Creative Habit, Twyla Tharp (2003)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-12-radical-candor",
+      "topic": "Leadership",
+      "title": "Give feedback that helps",
+      "author": "Kim Scott",
+      "added": "2026-11-12",
+      "ideas": [
+        {
+          "id": "2026-11-12-radical-candor-1",
+          "title": "Care personally, challenge directly",
+          "body": "Good feedback comes from someone who clearly cares about you and is willing to tell you the truth. Lose either half and it turns into harshness or empty niceness.",
+          "key": "clearly cares about you and is willing to tell you the truth",
+          "source": "Radical Candor, Kim Scott (2017)"
+        },
+        {
+          "id": "2026-11-12-radical-candor-2",
+          "title": "Ask for criticism first",
+          "body": "Before giving feedback, ask for it, and reward it when you get it. People learn candour is safe by watching how you take it.",
+          "key": "ask for it, and reward it when you get it",
+          "source": "Radical Candor, Kim Scott (2017)"
+        },
+        {
+          "id": "2026-11-12-radical-candor-3",
+          "title": "Don't spare feelings now to hurt them later",
+          "body": "Holding back hard feedback to be nice usually causes more pain down the line. Aim for kind, clear and soon.",
+          "key": "kind, clear and soon",
+          "source": "Radical Candor, Kim Scott (2017)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-14-trust",
+      "topic": "Leadership",
+      "title": "Build a team people trust",
+      "author": "Simon Sinek and Amy Edmondson",
+      "added": "2026-11-14",
+      "ideas": [
+        {
+          "id": "2026-11-14-trust-1",
+          "title": "Lead with why",
+          "body": "People respond to why you do something before what you do. Explain the purpose first, then the how and the what.",
+          "key": "Explain the purpose first",
+          "source": "Start with Why, Simon Sinek (2009)"
+        },
+        {
+          "id": "2026-11-14-trust-2",
+          "title": "Leaders protect their people",
+          "body": "In strong teams, leaders put their people's safety and growth ahead of their own comfort. Trust follows when people feel protected.",
+          "key": "Trust follows when people feel protected",
+          "source": "Leaders Eat Last, Simon Sinek (2014)"
+        },
+        {
+          "id": "2026-11-14-trust-3",
+          "title": "Make it safe to speak up",
+          "body": "Teams learn faster when people feel safe to admit mistakes and ask questions. Leaders build that by admitting their own uncertainty first.",
+          "key": "admitting their own uncertainty first",
+          "source": "The Fearless Organization, Amy Edmondson (2018)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-16-grove",
+      "topic": "Leadership",
+      "title": "Manage for output",
+      "author": "Andy Grove",
+      "added": "2026-11-16",
+      "ideas": [
+        {
+          "id": "2026-11-16-grove-1",
+          "title": "Your output is your team's output",
+          "body": "A manager's output is the output of the teams they lead and influence. Spend your time on the activities with the most leverage over that.",
+          "key": "the activities with the most leverage",
+          "source": "High Output Management, Andy Grove (1983)"
+        },
+        {
+          "id": "2026-11-16-grove-2",
+          "title": "Hold regular one-on-ones",
+          "body": "A regular one-on-one with each report surfaces problems early and builds trust. Let the report set much of the agenda.",
+          "key": "Let the report set much of the agenda",
+          "source": "High Output Management, Andy Grove (1983)"
+        },
+        {
+          "id": "2026-11-16-grove-3",
+          "title": "Catch problems early",
+          "body": "Fix defects at the earliest, lowest-value stage of a process. A problem caught in planning costs far less than one found by a customer.",
+          "key": "the earliest, lowest-value stage",
+          "source": "High Output Management, Andy Grove (1983)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-love-languages",
+      "topic": "Relationships",
+      "title": "Speak their love language",
+      "author": "Gary Chapman",
+      "added": "2026-11-18",
+      "ideas": [
+        {
+          "id": "2026-11-18-love-languages-1",
+          "title": "We love in different ways",
+          "body": "Chapman describes five: words of affirmation, quality time, gifts, acts of service and physical touch. We tend to give love in the way we like to receive it.",
+          "key": "give love in the way we like to receive it",
+          "source": "The 5 Love Languages, Gary Chapman (1992)"
+        },
+        {
+          "id": "2026-11-18-love-languages-2",
+          "title": "Listen to the complaints",
+          "body": "Notice what your partner asks for and complains about most. It usually points to the kind of love they feel most strongly.",
+          "key": "what your partner asks for and complains about most",
+          "source": "The 5 Love Languages, Gary Chapman (1992)"
+        },
+        {
+          "id": "2026-11-18-love-languages-3",
+          "title": "It works beyond couples",
+          "body": "Friends, children and colleagues have preferences too. A coworker who values acts of service will remember help more than praise.",
+          "key": "remember help more than praise",
+          "source": "The 5 Love Languages, Gary Chapman (1992)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-attached",
+      "topic": "Relationships",
+      "title": "Understand how you attach",
+      "author": "Amir Levine and Rachel Heller",
+      "added": "2026-11-20",
+      "ideas": [
+        {
+          "id": "2026-11-20-attached-1",
+          "title": "Three common styles",
+          "body": "Adults tend toward secure, anxious or avoidant patterns in close relationships. Knowing your own helps you make sense of your reactions.",
+          "key": "Knowing your own helps you make sense of your reactions",
+          "source": "Attached, Amir Levine and Rachel Heller (2010)"
+        },
+        {
+          "id": "2026-11-20-attached-2",
+          "title": "Needing closeness is normal",
+          "body": "Depending on a partner is not weakness; feeling secure lets people explore more confidently. Being clear about your needs is healthier than hiding them.",
+          "key": "Being clear about your needs is healthier than hiding them",
+          "source": "Attached, Amir Levine and Rachel Heller (2010)"
+        },
+        {
+          "id": "2026-11-20-attached-3",
+          "title": "Say it plainly",
+          "body": "State your feelings and needs directly and calmly, without blame. How the other person responds tells you a lot about how well you fit.",
+          "key": "How the other person responds tells you a lot",
+          "source": "Attached, Amir Levine and Rachel Heller (2010)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-22-carnegie",
+      "topic": "Relationships",
+      "title": "Win people over",
+      "author": "Dale Carnegie",
+      "added": "2026-11-22",
+      "ideas": [
+        {
+          "id": "2026-11-22-carnegie-1",
+          "title": "Use people's names",
+          "body": "A person's own name is one of the most pleasant sounds to them. Using it shows you paid attention.",
+          "key": "Using it shows you paid attention",
+          "source": "How to Win Friends and Influence People, Dale Carnegie (1936)"
+        },
+        {
+          "id": "2026-11-22-carnegie-2",
+          "title": "Be interested, not interesting",
+          "body": "Showing real interest in other people wins more friends than trying to make them interested in you. Ask about their work and plans, then listen.",
+          "key": "Ask about their work and plans, then listen",
+          "source": "How to Win Friends and Influence People, Dale Carnegie (1936)"
+        },
+        {
+          "id": "2026-11-22-carnegie-3",
+          "title": "Lead with appreciation",
+          "body": "Criticism makes people defensive and rarely changes behaviour. Start with honest appreciation before raising a problem.",
+          "key": "Start with honest appreciation",
+          "source": "How to Win Friends and Influence People, Dale Carnegie (1936)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24-power-of-habit",
+      "topic": "Habits",
+      "title": "How habits work",
+      "author": "Charles Duhigg",
+      "added": "2026-11-24",
+      "ideas": [
+        {
+          "id": "2026-11-24-power-of-habit-1",
+          "title": "The habit loop",
+          "body": "Every habit runs on a cue, a routine and a reward. To change one, keep the cue and reward but swap in a new routine.",
+          "key": "keep the cue and reward but swap in a new routine",
+          "source": "The Power of Habit, Charles Duhigg (2012)"
+        },
+        {
+          "id": "2026-11-24-power-of-habit-2",
+          "title": "Start with a keystone habit",
+          "body": "Some habits, like regular exercise, set off changes in other areas too. Start with one that tends to pull others along.",
+          "key": "Start with one that tends to pull others along",
+          "source": "The Power of Habit, Charles Duhigg (2012)"
+        },
+        {
+          "id": "2026-11-24-power-of-habit-3",
+          "title": "Decide before the craving",
+          "body": "Decide in advance what you will do when the urge hits. A written 'when this happens, I will do that' plan makes the new routine far more likely.",
+          "key": "when this happens, I will do that",
+          "source": "The Power of Habit, Charles Duhigg (2012)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-tiny-habits",
+      "topic": "Habits",
+      "title": "Start tiny",
+      "author": "BJ Fogg",
+      "added": "2026-11-26",
+      "ideas": [
+        {
+          "id": "2026-11-26-tiny-habits-1",
+          "title": "Make it ridiculously small",
+          "body": "Shrink a new habit until it takes under 30 seconds, like flossing one tooth. At the start, ease matters more than motivation.",
+          "key": "ease matters more than motivation",
+          "source": "Tiny Habits, BJ Fogg (2019)"
+        },
+        {
+          "id": "2026-11-26-tiny-habits-2",
+          "title": "Celebrate straight away",
+          "body": "Right after doing the tiny habit, celebrate with a small gesture or a quiet 'nice'. The good feeling helps wire the habit in.",
+          "key": "The good feeling helps wire the habit in",
+          "source": "Tiny Habits, BJ Fogg (2019)"
+        },
+        {
+          "id": "2026-11-26-tiny-habits-3",
+          "title": "Make it easier before wanting it more",
+          "body": "A behaviour happens when motivation, ability and a prompt come together. When a habit isn't sticking, make it easier before trying to want it more.",
+          "key": "make it easier before trying to want it more",
+          "source": "Tiny Habits, BJ Fogg (2019)"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-good-habits",
+      "topic": "Habits",
+      "title": "Habits run on autopilot",
+      "author": "Wendy Wood",
+      "added": "2026-11-28",
+      "ideas": [
+        {
+          "id": "2026-11-28-good-habits-1",
+          "title": "Much of your day is habit",
+          "body": "Wood's research found that around 43 percent of daily actions are done out of habit, often while thinking about something else.",
+          "key": "while thinking about something else",
+          "source": "Good Habits, Bad Habits, Wendy Wood (2019)"
+        },
+        {
+          "id": "2026-11-28-good-habits-2",
+          "title": "Use life changes",
+          "body": "Habits are easiest to change when your surroundings change, such as a move or a new job. Use those moments to set new routines on purpose.",
+          "key": "Use those moments to set new routines",
+          "source": "Good Habits, Bad Habits, Wendy Wood (2019)"
+        },
+        {
+          "id": "2026-11-28-good-habits-3",
+          "title": "Repetition beats intensity",
+          "body": "Habits form by repeating the same action in the same context. Doing it consistently matters more than doing it hard.",
+          "key": "repeating the same action in the same context",
+          "source": "Good Habits, Bad Habits, Wendy Wood (2019)"
+        }
+      ]
     }
   ]
 }
