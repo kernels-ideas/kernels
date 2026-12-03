@@ -360,6 +360,7 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
 .links a svg.i { width: 15px; height: 15px; }
 .links a:active { background: color-mix(in srgb, var(--c, #5ef2ff) 25%, transparent); }
 @media (prefers-reduced-motion: reduce) { .neuro .sig, .brand .bpulse, .brand .live::before { animation: none; } }
+.legal{margin:28px 4px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.legal p{margin:0 0 6px}.legal p:first-child{color:var(--ink);opacity:.8;letter-spacing:.04em}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -446,6 +447,10 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
       <div class="line"><span>Daily goal</span><div class="stepper"><button type="button" id="gMinus" aria-label="Lower daily goal">−</button><span id="gVal">5</span><button type="button" id="gPlus" aria-label="Raise daily goal">+</button></div></div>
       <div class="line"><span>Your topics</span><button class="btn small" id="editTopics" type="button">Edit</button></div>
     </div>
+    <footer class="legal">
+      <p>© <span id="cYear">2026</span> Kernels. All rights reserved.</p>
+      <p>Idea summaries are written by Kernels. Book titles, quotes and names belong to their authors and publishers. Kernels is not affiliated with them, Goodreads or Wikipedia.</p>
+    </footer>
   </section>
 </div>
 
@@ -911,6 +916,7 @@ function route() {
 let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
 function renderAll() { renderHome(); renderExplore(); renderLibrary(); renderCover(); if (!document.getElementById("onboard").hidden) renderOb(); }
 
+document.getElementById("cYear").textContent = new Date().getFullYear();
 /* ---------- Background: faint neural constellation with travelling signals ---------- */
 (function neuroBg() {
   const W = 400, H = 900, pts = [], el = document.getElementById("neuro"); if (!el) return;
