@@ -117,8 +117,10 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 3
 .search { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 0 14px; margin-bottom: 16px; }
 .search input { border: 0; background: transparent; padding: 12px 0; width: 100%; outline: none; min-width: 0; }
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.tile { border: 0; border-radius: 16px; padding: 14px; text-align: left; color: var(--card-ink); min-height: 86px; display: flex; flex-direction: column; justify-content: space-between; outline-offset: 3px; }
-.tile b { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; }
+.tile { border: 0; border-radius: 14px; padding: 10px 12px; text-align: left; color: var(--card-ink); min-height: 58px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; outline-offset: 3px; cursor: pointer; }
+.tile b { font-family: var(--f-display); font-weight: 700; font-size: 1rem; }
+#exList { scroll-margin-top: 12px; }
+.back { border: 0; background: var(--ink); color: var(--bg, #fff); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .8rem; margin-left: auto; cursor: pointer; }
 .tile span { font-family: var(--f-mono); font-size: .7rem; opacity: .7; }
 .tile[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
 .irow { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 10px 12px; text-align: left; border: 0; width: 100%; }
@@ -529,7 +531,7 @@ function renderExplore() {
   const lib = allReads().filter(r => r.id !== "mine");
   const counts = t => lib.filter(r => r.topic === t).reduce((n, r) => n + r.ideas.length, 0);
   el.innerHTML = `<div class="tiles">${TOPICS.map(t => `<button class="tile" type="button" data-topic="${t}" aria-pressed="${exTopic === t}" style="background:${tcolor(t)}"><b>${t}</b><span>${counts(t)} ideas</span></button>`).join("")}</div>` +
-    (exTopic ? `<h2 class="sec">${exTopic}</h2><div class="reads">${lib.filter(r => r.topic === exTopic).map(readCard).join("")}</div>
+    (exTopic ? `<h2 class="sec" id="exList">${exTopic} <small>${lib.filter(r => r.topic === exTopic).length} reads</small><button class="back" type="button" data-alltopics>All topics</button></h2><div class="reads">${lib.filter(r => r.topic === exTopic).map(readCard).join("")}</div>
       <h2 class="sec">All ${exTopic.toLowerCase()} ideas</h2><div class="list">${lib.filter(r => r.topic === exTopic).flatMap(r => r.ideas).map(i => ideaRow(i)).join("")}</div>`
       : `<h2 class="sec">All reads <small>${lib.length}</small></h2><div class="reads">${lib.map(readCard).join("")}</div>`);
 }
@@ -671,7 +673,8 @@ document.addEventListener("click", e => {
   const i = e.target.closest("[data-idea]"); if (i) { const f = findIdea(i.dataset.idea); if (f) openRead(f.read.id, f.index); return; }
   const s = e.target.closest("[data-stash]"); if (s) { openStash(s.dataset.stash); return; }
   const u = e.target.closest("[data-unstash]"); if (u) { const st = S.stashes.find(x => x.id === activeStash); st.ids = st.ids.filter(x => x !== u.dataset.unstash); save(); renderLibrary(); toast("Removed from " + st.name); return; }
-  const t = e.target.closest("[data-topic]"); if (t) { exTopic = exTopic === t.dataset.topic ? null : t.dataset.topic; renderExplore(); return; }
+  if (e.target.closest("[data-alltopics]")) { exTopic = null; renderExplore(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const t = e.target.closest("[data-topic]"); if (t) { exTopic = exTopic === t.dataset.topic ? null : t.dataset.topic; renderExplore(); const l = document.getElementById("exList"); if (l) l.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const sel = e.target.closest("[data-sel]"); if (sel) { activeStash = sel.dataset.sel; renderLibrary(); return; }
   if (e.target.closest("#newStashBtn")) { const st = createStash("New stash"); activeStash = st.id; renderLibrary(); document.getElementById("renameRow").hidden = false; const ri = document.getElementById("renameInput"); ri.value = st.name; ri.focus(); ri.select(); }
 });
