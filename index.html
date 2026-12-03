@@ -674,7 +674,7 @@ document.addEventListener("click", e => {
   const s = e.target.closest("[data-stash]"); if (s) { openStash(s.dataset.stash); return; }
   const u = e.target.closest("[data-unstash]"); if (u) { const st = S.stashes.find(x => x.id === activeStash); st.ids = st.ids.filter(x => x !== u.dataset.unstash); save(); renderLibrary(); toast("Removed from " + st.name); return; }
   if (e.target.closest("[data-alltopics]")) { exTopic = null; renderExplore(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-  const t = e.target.closest("[data-topic]"); if (t) { exTopic = exTopic === t.dataset.topic ? null : t.dataset.topic; renderExplore(); const l = document.getElementById("exList"); if (l) l.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const t = e.target.closest("[data-topic]"); if (t) { exTopic = exTopic === t.dataset.topic ? null : t.dataset.topic; renderExplore(); requestAnimationFrame(() => { const l = document.getElementById("exList"); if (l) window.scrollTo(0, l.getBoundingClientRect().top + window.scrollY - 12); }); return; }
   const sel = e.target.closest("[data-sel]"); if (sel) { activeStash = sel.dataset.sel; renderLibrary(); return; }
   if (e.target.closest("#newStashBtn")) { const st = createStash("New stash"); activeStash = st.id; renderLibrary(); document.getElementById("renameRow").hidden = false; const ri = document.getElementById("renameInput"); ri.value = st.name; ri.focus(); ri.select(); }
 });
