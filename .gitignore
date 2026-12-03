@@ -1,2 +1,5 @@
 # Old Claude artifact version, not part of the website
 kernels.html
+
+# Local preview settings
+.claude/
