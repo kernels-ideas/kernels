@@ -9666,6 +9666,66 @@
           "source": "Storyworthy, Matthew Dicks (2018)"
         }
       ]
+    },
+    {
+      "id": "2026-12-04-trillion-dollar-coach",
+      "topic": "Leadership",
+      "title": "Coach like Bill Campbell",
+      "author": "Eric Schmidt, Jonathan Rosenberg and Alan Eagle",
+      "added": "2026-12-04",
+      "ideas": [
+        {
+          "id": "2026-12-04-trillion-dollar-coach-1",
+          "title": "Your people make you a leader",
+          "body": "A job title gives you authority, but authority alone only gets compliance. Bill Campbell, who coached leaders at Google and Apple, believed respect is earned by caring about your people and helping them succeed. Lead so the team chooses to follow you.",
+          "key": "helping them succeed",
+          "source": "Trillion Dollar Coach, Eric Schmidt, Jonathan Rosenberg and Alan Eagle (2019)"
+        },
+        {
+          "id": "2026-12-04-trillion-dollar-coach-2",
+          "title": "Start meetings with people, not tasks",
+          "body": "Campbell encouraged teams to open meetings with something personal, like what people did over the weekend or a recent trip. A few minutes of real conversation builds connection and makes it easier to be candid when the hard topics come up.",
+          "key": "builds connection",
+          "source": "Trillion Dollar Coach, Eric Schmidt, Jonathan Rosenberg and Alan Eagle (2019)"
+        },
+        {
+          "id": "2026-12-04-trillion-dollar-coach-3",
+          "title": "Fix the team before the problem",
+          "body": "When something goes wrong, the instinct is to attack the problem directly. Campbell would first ask whether the right people were in place and working well together. A strong, trusting team tends to solve problems that a weak one keeps circling.",
+          "key": "first ask whether the right people were in place",
+          "source": "Trillion Dollar Coach, Eric Schmidt, Jonathan Rosenberg and Alan Eagle (2019)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04-john-wooden",
+      "topic": "Sport",
+      "title": "Succeed like John Wooden",
+      "author": "John Wooden",
+      "added": "2026-12-04",
+      "ideas": [
+        {
+          "id": "2026-12-04-john-wooden-1",
+          "title": "Define success by effort",
+          "body": "Wooden, who led UCLA to ten national basketball titles, did not measure success by the scoreboard. To him it was the peace of mind that comes from knowing you made the effort to become the best you could be. Results follow, but effort is what you control.",
+          "key": "the peace of mind that comes from knowing you made the effort",
+          "source": "Wooden, John Wooden with Steve Jamison (1997)"
+        },
+        {
+          "id": "2026-12-04-john-wooden-2",
+          "title": "Master the small details",
+          "body": "At the first practice each season, Wooden showed his players how to put on their socks and lace their shoes properly. Wrinkles cause blisters, and blisters hurt performance. Big results are built from small things done right, every time.",
+          "key": "small things done right",
+          "source": "Wooden, John Wooden with Steve Jamison (1997)"
+        },
+        {
+          "id": "2026-12-04-john-wooden-3",
+          "title": "Be quick, but don't hurry",
+          "body": "Wooden wanted players to move fast without rushing into mistakes. Speed matters, but panic and haste cost more than they save. Prepare well enough that you can act quickly while staying calm and in control.",
+          "key": "act quickly while staying calm",
+          "source": "Wooden, John Wooden with Steve Jamison (1997)"
+        }
+      ]
     }
   ]
 }
