@@ -361,6 +361,43 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
 .links a:active { background: color-mix(in srgb, var(--c, #5ef2ff) 25%, transparent); }
 @media (prefers-reduced-motion: reduce) { .neuro .sig, .brand .bpulse, .brand .live::before { animation: none; } }
 .legal{margin:28px 4px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.legal p{margin:0 0 6px}.legal p:first-child{color:var(--ink);opacity:.8;letter-spacing:.04em}
+/* Accounts */
+.brand .acct { margin-left: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(94,242,255,.35); background: rgba(94,242,255,.06); color: #bfefff; display: grid; place-items: center; flex: none; }
+.brand .acct .i { width: 18px; height: 18px; }
+.brand .acct.on { background: linear-gradient(135deg, rgba(94,242,255,.35), rgba(167,139,250,.45)); box-shadow: 0 0 12px rgba(94,242,255,.4); color: #fff; font-weight: 800; font-family: var(--f-display); }
+#acctBox .acct-note { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+#acctBox .acct-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+#acctBox .acct-btns .btn { flex: 1; min-width: 120px; }
+#acctBox .muted { color: var(--muted); font-weight: 500; }
+.acct-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.acct-who > div { flex: 1; min-width: 0; display: grid; }
+.acct-who b { font-size: .95rem; }
+.acct-who small { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-who .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; color: #fff; background: linear-gradient(135deg, rgba(94,242,255,.4), rgba(167,139,250,.5)); box-shadow: 0 0 14px rgba(94,242,255,.35); flex: none; }
+.acct-who .sync { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: #5ef2ff; display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.acct-who .sync::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+.acct-who .sync.warn { color: #fbbf24; }
+.dlg.auth, .dlg.priv { position: relative; }
+.xbtn { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); display: grid; place-items: center; }
+.xbtn .i { width: 16px; height: 16px; }
+.dlg.auth h2, .dlg.priv h2 { padding-right: 40px; }
+.gbtn { background: #fff !important; color: #1f2430 !important; border-color: #fff !important; gap: 10px; padding: 12px 16px; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .8rem; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.fld { display: grid; gap: 6px; font-weight: 600; font-size: .88rem; }
+.fld input { background: rgba(255,255,255,.04); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; font-size: 1rem; }
+.fld input:focus { outline: none; border-color: rgba(94,242,255,.7); box-shadow: 0 0 0 3px rgba(94,242,255,.15); }
+.aerr { color: #fca5a5; font-size: .88rem; min-height: 0; }
+.aerr:empty { display: none; }
+.arow { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.linkbtn { background: none; border: 0; padding: 0; color: #8fe9ff; font: inherit; font-size: .86rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fine { margin: 0; color: var(--muted); font-size: .78rem; }
+.fine .linkbtn { font-size: inherit; }
+.dlg.priv { max-height: 80vh; overflow-y: auto; }
+.dlg.priv h3 { margin: 6px 0 -6px; font-size: .95rem; color: #bfefff; }
+.dlg.priv p { margin: 0; color: var(--ink); opacity: .85; font-size: .9rem; line-height: 1.5; }
+.dlg.priv a { color: #8fe9ff; }
+.legal .linkbtn { font-size: 12px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -385,7 +422,7 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
 <div class="app">
   <!-- HOME -->
   <section class="view" id="v-home">
-    <div class="brand"><svg viewBox="40 15 245 215" aria-hidden="true"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path d="M150 30C142 66 162 98 150 140M92 140C130 126 172 126 216 142" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".7"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg><b>KERNELS</b><span class="live">ONLINE</span></div>
+    <div class="brand"><svg viewBox="40 15 245 215" aria-hidden="true"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path d="M150 30C142 66 162 98 150 140M92 140C130 126 172 126 216 142" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".7"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg><b>KERNELS</b><span class="live">ONLINE</span><button class="acct" id="acctBtn" type="button" aria-label="Sign in"></button></div>
     <div class="top">
       <h1 id="greet">Good morning</h1>
       <span class="pill" title="Days in a row with at least one idea read"><svg class="i"><use href="#i-flame"/></svg><span id="streakTxt">0</span></span>
@@ -442,6 +479,8 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
     <div class="inline" id="renameRow" hidden><input id="renameInput" maxlength="40" aria-label="Stash name"><button class="btn small primary" id="renameSave" type="button">Save</button><button class="btn small" id="renameCancel" type="button">Cancel</button></div>
     <div class="inline" id="confirmDel" hidden><span style="flex:1">Delete this stash? The ideas stay in the app.</span><button class="btn small danger" id="delYes" type="button">Delete</button><button class="btn small" id="delNo" type="button">Keep</button></div>
     <div class="list" id="stashList"></div>
+    <h2 class="sec">Account</h2>
+    <div class="settings" id="acctBox"></div>
     <h2 class="sec">Settings</h2>
     <div class="settings">
       <div class="line"><span>Daily goal</span><div class="stepper"><button type="button" id="gMinus" aria-label="Lower daily goal">−</button><span id="gVal">5</span><button type="button" id="gPlus" aria-label="Raise daily goal">+</button></div></div>
@@ -450,6 +489,7 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
     <footer class="legal">
       <p>© <span id="cYear">2026</span> Kernels. All rights reserved.</p>
       <p>Idea summaries are written by Kernels. Book titles, quotes and names belong to their authors and publishers. Kernels is not affiliated with them, Goodreads or Wikipedia.</p>
+      <p><button class="linkbtn" type="button" data-priv>Privacy policy</button></p>
     </footer>
   </section>
 </div>
@@ -514,6 +554,42 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
     <div class="pick" id="pick"></div>
     <div class="newrow"><input id="newStash" placeholder="New stash name" maxlength="40" aria-label="New stash name"><button class="btn" id="addStash" type="button">Create</button></div>
     <div style="display:flex;justify-content:flex-end"><button class="btn primary" value="done">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="authDlg">
+  <form class="dlg auth" id="authForm" novalidate>
+    <button class="xbtn" type="button" id="authClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2 id="authTitle">Sign in</h2>
+    <div class="sub" id="authSub">Keep your streak, stashes and ideas safe, and pick up on any device.</div>
+    <button class="btn gbtn" type="button" id="gSign"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>Continue with Google</button>
+    <div class="or"><span>or use email</span></div>
+    <label class="fld">Email<input id="aEmail" type="email" autocomplete="email" inputmode="email" required></label>
+    <label class="fld">Password<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <div class="aerr" id="aErr" role="alert"></div>
+    <button class="btn primary" id="aGo" type="submit">Sign in</button>
+    <div class="arow"><button class="linkbtn" type="button" id="aSwap">New here? Create an account</button><button class="linkbtn" type="button" id="aForgot">Forgot password?</button></div>
+    <p class="fine">By continuing you agree to the <button class="linkbtn" type="button" data-priv>privacy policy</button>.</p>
+  </form>
+</dialog>
+
+<dialog id="privDlg">
+  <form class="dlg priv" method="dialog">
+    <button class="xbtn" value="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Privacy policy</h2>
+    <div class="sub">Last updated December 2026</div>
+    <h3>Without an account</h3>
+    <p>Kernels works without signing in. Your topics, streak, stashes, likes and your own ideas are stored only in this browser. Nothing is sent to us.</p>
+    <h3>With an account</h3>
+    <p>If you sign in, we store your email address, your name if you use Google, and the same progress data, so it can follow you to other devices. It is stored with Google Firebase.</p>
+    <h3>What we don't do</h3>
+    <p>No ads, no tracking, no analytics. We never sell or share your data, and we only use it to run your account.</p>
+    <h3>Deleting your data</h3>
+    <p>Go to Library, then Account, then Delete account. Your account and everything stored with it are removed straight away. Signing out also clears your progress from that device.</p>
+    <h3>Links to other sites</h3>
+    <p>The book and author links open Goodreads and Wikipedia, which have their own privacy policies.</p>
+    <h3>Questions</h3>
+    <p>Contact us through the <a href="https://github.com/kernels-ideas/kernels/issues" target="_blank" rel="noopener">Kernels project page</a>.</p>
   </form>
 </dialog>
 
@@ -609,7 +685,7 @@ function defaults() { return { onboarded: false, topics: [], stashes: [{id:"s-sa
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { S = defaults(); }
 S = Object.assign(defaults(), S);
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { S.rev = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (typeof queuePush === "function") queuePush(); }
 
 function allReads() {
   const ids = new Set(READS.map(x => x.id));
@@ -913,7 +989,7 @@ function route() {
   document.querySelectorAll("nav.bar a").forEach(a => a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   renderAll(); window.scrollTo(0, 0);
 }
-let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
+let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), Math.max(1800, m.length * 55)); }
 function renderAll() { renderHome(); renderExplore(); renderLibrary(); renderCover(); if (!document.getElementById("onboard").hidden) renderOb(); }
 
 document.getElementById("cYear").textContent = new Date().getFullYear();
@@ -1051,6 +1127,224 @@ renderPreview(); route();
 let opened = false; try { opened = sessionStorage.getItem("kernels.opened") === "1"; } catch (e) {}
 if (!opened) showCover();
 else if (!S.onboarded) showOnboard();
+</script>
+<script>
+/* ---------- Accounts: Firebase sign-in, with progress synced to Firestore ----------
+   Signing in is optional. Progress lives in localStorage; a signed-in user's copy is
+   mirrored to users/{uid} as a JSON string, and the newest revision wins. */
+const FB_CONFIG = {
+  apiKey: "AIzaSyC4K9oq-VXkdAo3K7vqvhQWmXM_2BNNLeQ",
+  authDomain: "kernels-app-11e45.firebaseapp.com",
+  projectId: "kernels-app-11e45",
+  storageBucket: "kernels-app-11e45.firebasestorage.app",
+  messagingSenderId: "359453370126",
+  appId: "1:359453370126:web:9aa0a69d4ce4550e96995f"
+};
+const FB_VER = "10.12.2";
+const AC = { state: "loading", user: null, mode: "in", confirmDel: false, busy: false, pushT: 0, unsub: null };
+let fbAuth = null, fbDb = null;
+
+const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+(async function initAccounts() {
+  try {
+    for (const m of ["app", "auth", "firestore"]) await loadJs(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${m}-compat.js`);
+    firebase.initializeApp(FB_CONFIG);
+    fbAuth = firebase.auth(); fbDb = firebase.firestore();
+    fbAuth.onAuthStateChanged(onUser);
+  } catch (e) { AC.state = "offline"; renderAccount(); }
+})();
+
+const userDoc = () => fbDb.collection("users").doc(AC.user.uid);
+function queuePush() {
+  if (!AC.user || AC.state !== "in") return;
+  clearTimeout(AC.pushT); AC.pushT = setTimeout(pushState, 1200);
+}
+function pushState() {
+  if (!AC.user) return Promise.resolve();
+  return userDoc().set({ state: JSON.stringify(S), rev: S.rev || 0, updated: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+}
+
+/* First sign-in on a device: combine what is here with what the account already has. */
+function mergeState(a, b) {
+  const uniq = x => [...new Set(x)], m = Object.assign(defaults(), b, a);
+  m.onboarded = !!(a.onboarded || b.onboarded);
+  m.topics = a.onboarded && b.onboarded ? uniq([...(b.topics || []), ...(a.topics || [])]) : (b.onboarded ? b.topics : a.topics) || [];
+  m.goal = b.goal || a.goal || 5;
+  m.liked = uniq([...(b.liked || []), ...(a.liked || [])]);
+  m.iodShown = uniq([...(b.iodShown || []), ...(a.iodShown || [])]);
+  m.iod = b.iod || a.iod;
+  m.seen = {};
+  for (const src of [b.seen || {}, a.seen || {}]) for (const [d, l] of Object.entries(src)) m.seen[d] = uniq([...(m.seen[d] || []), ...l]);
+  const st = new Map();
+  for (const s of [...(b.stashes || []), ...(a.stashes || [])]) { const x = st.get(s.id); st.set(s.id, x ? { ...x, ids: uniq([...x.ids, ...s.ids]) } : { ...s, ids: [...s.ids] }); }
+  m.stashes = [...st.values()];
+  const mine = new Map(); for (const i of [...(b.mine || []), ...(a.mine || [])]) if (!mine.has(i.id)) mine.set(i.id, i);
+  m.mine = [...mine.values()];
+  return m;
+}
+function applyState(next) {
+  S = Object.assign(defaults(), next);
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (S.onboarded) document.getElementById("onboard").hidden = true;
+  renderAll();
+}
+
+async function onUser(u) {
+  if (AC.unsub) { AC.unsub(); AC.unsub = null; }
+  AC.user = u; AC.confirmDel = false; AC.syncErr = false;
+  if (!u) { AC.state = "out"; renderAccount(); return; }
+  AC.state = "syncing"; renderAccount();
+  try {
+    const snap = await userDoc().get();
+    const remote = snap.exists ? JSON.parse(snap.data().state || "{}") : null;
+    const local = JSON.parse(JSON.stringify(S));
+    const next = remote ? mergeState(local, remote) : local;
+    next.rev = Date.now();
+    applyState(next);
+    AC.state = "in"; await pushState();
+    AC.unsub = userDoc().onSnapshot(d => {
+      if (!d.exists || d.metadata.hasPendingWrites) return;
+      const r = JSON.parse(d.data().state || "{}");
+      if ((r.rev || 0) > (S.rev || 0)) applyState(r);
+    }, () => {});
+  } catch (e) {
+    console.warn("Kernels sync:", e);
+    AC.state = "in"; AC.syncErr = true;
+  }
+  renderAccount();
+}
+
+/* ---------- Account UI ---------- */
+const AUTH_ERR = {
+  "auth/invalid-credential": "That email and password don't match.",
+  "auth/wrong-password": "That email and password don't match.",
+  "auth/user-not-found": "There's no account with that email yet. Create one instead.",
+  "auth/email-already-in-use": "There's already an account with that email. Sign in instead.",
+  "auth/weak-password": "Use at least 6 characters for your password.",
+  "auth/invalid-email": "That email address doesn't look right.",
+  "auth/missing-password": "Enter your password.",
+  "auth/too-many-requests": "Too many tries. Wait a few minutes and try again.",
+  "auth/network-request-failed": "No connection. Check your internet and try again.",
+  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+  "auth/operation-not-allowed": "This sign-in method isn't switched on yet.",
+  "auth/configuration-not-found": "Sign-in isn't set up yet. Please try again later.",
+  "auth/unauthorized-domain": "This site isn't approved for sign-in yet.",
+  "auth/requires-recent-login": "For your safety, sign out, sign back in, then delete your account."
+};
+const authMsg = e => (e && e.code === "auth/popup-closed-by-user") || (e && e.code === "auth/cancelled-popup-request") ? "" : (AUTH_ERR[e && e.code] || "Something went wrong. Please try again.");
+const $ = id => document.getElementById(id);
+
+function renderAccount() {
+  const box = $("acctBox"), btn = $("acctBtn");
+  const u = AC.user, name = u && (u.displayName || u.email || "You");
+  if (btn) {
+    btn.classList.toggle("on", !!u);
+    btn.innerHTML = u ? `<span>${esc(name.trim()[0].toUpperCase())}</span>` : ico("user");
+    btn.setAttribute("aria-label", u ? "Your account" : "Sign in");
+  }
+  if (!box) return;
+  if (AC.state === "loading") { box.innerHTML = `<div class="line"><span class="muted">Connecting…</span></div>`; return; }
+  if (AC.state === "offline") { box.innerHTML = `<div class="acct-note">Accounts can't connect right now. Your progress is still saved on this device.</div>`; return; }
+  if (!u) {
+    box.innerHTML = `<div class="acct-note">Sign in to keep your streak, stashes and ideas safe and use them on any device.</div>
+      <div class="acct-btns"><button class="btn primary" type="button" data-auth="in">Sign in</button><button class="btn" type="button" data-auth="up">Create account</button></div>`;
+    return;
+  }
+  const status = AC.state === "syncing" ? "Syncing…" : AC.syncErr ? "Sync paused" : "Synced";
+  box.innerHTML = `<div class="acct-who"><span class="av">${esc(name.trim()[0].toUpperCase())}</span><div><b>${esc(u.displayName || "Signed in")}</b><small>${esc(u.email || "")}</small></div><span class="sync${AC.syncErr ? " warn" : ""}">${status}</span></div>` +
+    (AC.confirmDel
+      ? `<div class="acct-note">Delete your account and everything saved with it? This can't be undone.</div>
+         <div class="acct-btns"><button class="btn danger" type="button" id="delAcctYes"${AC.busy ? " disabled" : ""}>Delete for good</button><button class="btn" type="button" id="delAcctNo">Keep it</button></div>
+         <div class="aerr" id="delErr" role="alert"></div>`
+      : `<div class="acct-btns"><button class="btn" type="button" id="signOut">Sign out</button><button class="btn danger" type="button" id="delAcct">Delete account</button></div>`);
+}
+
+function openAuth(mode) {
+  if (!fbAuth) { toast(AC.state === "offline" ? "Accounts can't connect right now" : "Still connecting, try again in a moment"); return; }
+  AC.mode = mode || "in"; setAuthMode(); $("aErr").textContent = "";
+  $("authDlg").showModal();
+}
+function setAuthMode() {
+  const up = AC.mode === "up";
+  $("authTitle").textContent = up ? "Create your account" : "Welcome back";
+  $("aGo").textContent = up ? "Create account" : "Sign in";
+  $("aSwap").textContent = up ? "Have an account? Sign in" : "New here? Create an account";
+  $("aForgot").hidden = up;
+  $("aPass").autocomplete = up ? "new-password" : "current-password";
+}
+function authBusy(on) { AC.busy = on; ["aGo", "gSign"].forEach(id => $(id).disabled = on); }
+async function afterSignIn(created) {
+  $("authDlg").close(); $("authForm").reset();
+  toast(created ? "Account created. Your progress is now saved." : "Signed in. Your progress is synced.");
+}
+
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("aEmail").value.trim(), pass = $("aPass").value;
+  $("aErr").textContent = "";
+  if (!email) { $("aErr").textContent = "Enter your email."; return; }
+  authBusy(true);
+  try {
+    if (AC.mode === "up") await fbAuth.createUserWithEmailAndPassword(email, pass);
+    else await fbAuth.signInWithEmailAndPassword(email, pass);
+    afterSignIn(AC.mode === "up");
+  } catch (err) { $("aErr").textContent = authMsg(err); }
+  authBusy(false);
+});
+$("gSign").addEventListener("click", async () => {
+  $("aErr").textContent = ""; authBusy(true);
+  try {
+    const res = await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    afterSignIn(res.additionalUserInfo && res.additionalUserInfo.isNewUser);
+  } catch (err) { $("aErr").textContent = authMsg(err); }
+  authBusy(false);
+});
+$("aSwap").addEventListener("click", () => { AC.mode = AC.mode === "up" ? "in" : "up"; $("aErr").textContent = ""; setAuthMode(); });
+$("aForgot").addEventListener("click", async () => {
+  const email = $("aEmail").value.trim();
+  if (!email) { $("aErr").textContent = "Enter your email above, then tap Forgot password again."; return; }
+  try { await fbAuth.sendPasswordResetEmail(email); } catch (err) { if (err.code !== "auth/user-not-found") { $("aErr").textContent = authMsg(err); return; } }
+  $("aErr").textContent = ""; toast("If there's an account for that email, a reset link is on its way.");
+});
+$("authClose").addEventListener("click", () => $("authDlg").close());
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-priv]")) { $("privDlg").showModal(); return; }
+  const a = e.target.closest("[data-auth]"); if (a) { openAuth(a.dataset.auth); return; }
+  if (e.target.closest("#acctBtn")) {
+    if (AC.user) { location.hash = "#library"; setTimeout(() => $("acctBox").scrollIntoView({ block: "center" }), 60); }
+    else openAuth("in");
+    return;
+  }
+  if (e.target.closest("#signOut")) {
+    clearTimeout(AC.pushT);
+    pushState().finally(() => fbAuth.signOut().then(() => {
+      const keep = { onboarded: true, topics: S.topics, goal: S.goal };
+      applyState(Object.assign(defaults(), keep));
+      toast("Signed out. Your progress is safe in your account.");
+    }));
+    return;
+  }
+  if (e.target.closest("#delAcct")) { AC.confirmDel = true; renderAccount(); return; }
+  if (e.target.closest("#delAcctNo")) { AC.confirmDel = false; renderAccount(); return; }
+  if (e.target.closest("#delAcctYes")) { deleteAccount(); return; }
+});
+async function deleteAccount() {
+  const u = AC.user; if (!u) return;
+  AC.busy = true; renderAccount(); clearTimeout(AC.pushT);
+  if (AC.unsub) { AC.unsub(); AC.unsub = null; }
+  try {
+    await userDoc().delete();
+    await u.delete();
+    applyState(Object.assign(defaults(), { onboarded: true, topics: S.topics }));
+    toast("Your account and its data have been deleted.");
+  } catch (err) {
+    AC.busy = false; renderAccount();
+    pushState();
+    const el = $("delErr"); if (el) el.textContent = authMsg(err);
+  }
+  AC.busy = false;
+}
+renderAccount();
 </script>
 </body>
 </html>
