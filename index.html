@@ -232,6 +232,8 @@ form.write { background: var(--surface); border-radius: 18px; box-shadow: var(--
 .cv-btn:focus-visible { outline: 2px solid #5ef2ff; outline-offset: 4px; }
 @keyframes cvpulse { 50% { box-shadow: 0 0 0 8px rgba(94,242,255,.04), 0 0 36px rgba(167,139,250,.45), inset 0 0 14px rgba(94,242,255,.35); } }
 .cv-signin { margin-top: 6px; background: none; border: 0; color: #8ea3bd; font-size: .86rem; padding: 8px 12px; }
+.cv-signin .hl { color: #e6f4ff; font-weight: 700; }
+.cv-signin { max-width: 300px; line-height: 1.45; }
 .cv-signin b { color: #8fe9ff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .cv-hint { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .18em; color: #8fd9ff; opacity: .5; margin: -6px 0 0; }
 @media (prefers-reduced-motion: reduce) { .brain, .kcover, .kcover::after { transition: none; } .cv-btn { animation: none; } }
@@ -363,6 +365,22 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
 .links a:active { background: color-mix(in srgb, var(--c, #5ef2ff) 25%, transparent); }
 @media (prefers-reduced-motion: reduce) { .neuro .sig, .brand .bpulse, .brand .live::before { animation: none; } }
 .legal{margin:28px 4px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.legal p{margin:0 0 6px}.legal p:first-child{color:var(--ink);opacity:.8;letter-spacing:.04em}
+/* 7-day celebration */
+dialog.mile { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0;
+  background: radial-gradient(120% 70% at 50% 30%, #12234a 0%, #060912 65%); color: #e6f4ff; }
+dialog.mile::backdrop { background: #060912; }
+.mile-in { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 32px 24px; }
+.mile-brain svg { width: 150px; height: 128px; filter: drop-shadow(0 0 18px rgba(94,242,255,.7)); animation: milePulse 2.4s ease-in-out infinite; }
+.mile-brain .bpulse { stroke-dasharray: 6 60; animation: sig 2s linear infinite; }
+@keyframes milePulse { 50% { transform: scale(1.06); filter: drop-shadow(0 0 30px rgba(167,139,250,.9)); } }
+.mile-num { display: grid; line-height: 1; }
+.mile-num b { font-family: var(--f-display); font-size: 5.5rem; font-weight: 800; background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mile-num span { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: #8fd9ff; margin-top: 6px; }
+.mile h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 10px 0 0; }
+.mile p { margin: 0; max-width: 320px; color: #b8c8dc; line-height: 1.5; }
+.mile-go { margin-top: 10px; width: min(320px, 100%); padding: 14px 18px; font-size: 1rem; }
+.mile-later { color: #8ea3bd; font-size: .88rem; }
+@media (prefers-reduced-motion: reduce) { .mile-brain svg, .mile-brain .bpulse { animation: none; } }
 /* Sign-up prompt */
 dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
 .nudge .dlg { text-align: center; gap: 10px; }
@@ -433,7 +451,7 @@ dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
 <div class="app">
   <!-- HOME -->
   <section class="view" id="v-home">
-    <div class="brand"><svg viewBox="40 15 245 215" aria-hidden="true"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path d="M150 30C142 66 162 98 150 140M92 140C130 126 172 126 216 142" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".7"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg><b>KERNELS</b><span class="live">ONLINE</span><button class="acct" id="acctBtn" type="button" aria-label="Sign in"></button></div>
+    <div class="brand"><svg viewBox="40 15 245 215" aria-hidden="true"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path d="M150 30C142 66 162 98 150 140" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".7"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg><b>KERNELS</b><span class="live">ONLINE</span><button class="acct" id="acctBtn" type="button" aria-label="Sign in"></button></div>
     <div class="top">
       <h1 id="greet">Good morning</h1>
       <span class="pill" title="Days in a row with at least one idea read"><svg class="i"><use href="#i-flame"/></svg><span id="streakTxt">0</span></span>
@@ -582,6 +600,17 @@ dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
     <button class="btn primary" id="aGo" type="submit">Sign in</button>
     <div class="arow"><button class="linkbtn" type="button" id="aSwap">New here? Create an account</button><button class="linkbtn" type="button" id="aForgot">Forgot password?</button></div>
     <p class="fine">By continuing you agree to the <button class="linkbtn" type="button" data-priv>privacy policy</button>.</p>
+  </form>
+</dialog>
+
+<dialog id="mileDlg" class="mile" aria-labelledby="mileHead">
+  <form class="mile-in" method="dialog">
+    <div class="mile-brain" aria-hidden="true"><svg viewBox="40 15 245 215"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path d="M150 30C142 66 162 98 150 140" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".7"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></div>
+    <div class="mile-num"><b id="mileNum">7</b><span>days in a row</span></div>
+    <h2 id="mileHead">You've built a real habit</h2>
+    <p>Don't lose it. A free account keeps your streak, stashes and ideas safe on any device.</p>
+    <button class="btn primary mile-go" type="button" id="mileSave">Save my streak</button>
+    <button class="linkbtn mile-later" value="later">Not now, keep reading</button>
   </form>
 </dialog>
 
@@ -848,7 +877,7 @@ function openRead(id, at = 0) {
   R.read = r; R.i = at; reader.hidden = false; document.body.style.overflow = "hidden";
   renderReader(); document.getElementById("rClose").focus();
 }
-function closeRead() { reader.hidden = true; document.body.style.overflow = ""; renderAll(); }
+function closeRead() { reader.hidden = true; document.body.style.overflow = ""; renderAll(); if (typeof nudge === "function") setTimeout(() => nudge("close"), 400); }
 function nextUnfinished() {
   const pool = allReads().filter(r => r.id !== R.read.id && progress(r) < r.ideas.length);
   return pool.find(r => S.topics.includes(r.topic)) || pool[0];
@@ -1260,7 +1289,12 @@ const $ = id => document.getElementById(id);
 function renderAccount() {
   const box = $("acctBox"), btn = $("acctBtn");
   const u = AC.user, name = u && (u.displayName || u.email || "You");
-  const cvs = $("cvSignin"); if (cvs) cvs.hidden = !!u;
+  const cvs = $("cvSignin");
+  if (cvs) {
+    const k = streak(); cvs.hidden = !!u;
+    if (k >= 2) { cvs.dataset.auth = "up"; cvs.innerHTML = `Your <span class="hl">${k}-day streak</span> is only on this device. <b>Save it free</b>`; }
+    else { cvs.dataset.auth = "in"; cvs.innerHTML = "Already have an account? <b>Sign in</b>"; }
+  }
   if (btn) {
     btn.classList.toggle("on", !!u);
     btn.innerHTML = u ? `<span>${esc(name.trim()[0].toUpperCase())}</span>` : ico("user");
@@ -1370,6 +1404,21 @@ async function deleteAccount() {
   AC.busy = false;
 }
 
+/* ---------- 7-day streak celebration ----------
+   Once, for signed-out readers, the first time their streak reaches 7 days.
+   It never blocks reading: "Not now" carries on as normal. */
+const MILE_KEY = "kernels.milestone7";
+function celebrate() {
+  if (AC.user || AC.state !== "out" || document.querySelector("dialog[open]")) return false;
+  const k = streak(); if (k < 7) return false;
+  try { if (localStorage.getItem(MILE_KEY)) return false; localStorage.setItem(MILE_KEY, String(Date.now())); } catch (e) { return false; }
+  nudgedThisVisit = true;
+  $("mileNum").textContent = k;
+  $("mileDlg").showModal();
+  return true;
+}
+$("mileSave").addEventListener("click", () => { $("mileDlg").close(); openAuth("up"); });
+
 /* ---------- Sign-up prompt ----------
    Shown to signed-out readers at good moments (a finished read, a stash, the daily goal).
    At most once per visit, two days apart, and three times in total; each reason only once.
@@ -1383,6 +1432,7 @@ const NUDGE_COPY = {
 };
 let nudgedThisVisit = false;
 function nudge(reason) {
+  if (celebrate()) return;
   if (AC.user || AC.state !== "out" || nudgedThisVisit || !NUDGE_COPY[reason]) return;
   if (document.querySelector("dialog[open]")) return;
   let n; try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) { n = {}; }
