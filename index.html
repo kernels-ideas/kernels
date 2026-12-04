@@ -286,12 +286,8 @@ dialog::backdrop { background: rgba(10,15,22,.5); }
 }
 html { background: #060912; }
 body { background: radial-gradient(90% 45% at 50% -8%, rgba(56,120,255,.20), transparent 70%), radial-gradient(70% 40% at 110% 105%, rgba(167,139,250,.12), transparent 70%), #060912; min-height: 100vh; }
-.neuro { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5; }
-.neuro svg { width: 100%; height: 100%; display: block; }
-.neuro line { stroke: rgba(120,200,255,.12); stroke-width: .7; }
-.neuro circle { fill: rgba(143,217,255,.35); }
-.neuro .sig { stroke: #5ef2ff; stroke-width: 1.2; stroke-dasharray: 5 140; stroke-linecap: round; animation: sig 5s linear infinite; filter: drop-shadow(0 0 3px #5ef2ff); }
-.neuro .sig.v { stroke: #a78bfa; filter: drop-shadow(0 0 3px #a78bfa); }
+.neuro { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .75; }
+.neuro canvas { display: block; }
 @keyframes sig { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -145; } }
 .grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .28;
   background-image: linear-gradient(rgba(94,242,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(94,242,255,.07) 1px, transparent 1px); background-size: 28px 28px;
@@ -363,24 +359,46 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
   border: 1px solid color-mix(in srgb, var(--c, #5ef2ff) 55%, transparent); border-radius: 999px; padding: 6px 12px; background: color-mix(in srgb, var(--c, #5ef2ff) 10%, transparent); }
 .links a svg.i { width: 15px; height: 15px; }
 .links a:active { background: color-mix(in srgb, var(--c, #5ef2ff) 25%, transparent); }
-@media (prefers-reduced-motion: reduce) { .neuro .sig, .brand .bpulse, .brand .live::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .brand .bpulse, .brand .live::before { animation: none; } }
 .legal{margin:28px 4px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.legal p{margin:0 0 6px}.legal p:first-child{color:var(--ink);opacity:.8;letter-spacing:.04em}
-/* 7-day celebration */
-dialog.mile { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0;
-  background: radial-gradient(120% 70% at 50% 30%, #12234a 0%, #060912 65%); color: #e6f4ff; }
+/* 7-day level-up */
+dialog.mile { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0; background: #060912; color: #e6f4ff; }
 dialog.mile::backdrop { background: #060912; }
-.mile-in { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 32px 24px; }
-.mile-brain svg { width: 150px; height: 128px; filter: drop-shadow(0 0 18px rgba(94,242,255,.7)); animation: milePulse 2.4s ease-in-out infinite; }
-.mile-brain .bpulse { stroke-dasharray: 6 60; animation: sig 2s linear infinite; }
-@keyframes milePulse { 50% { transform: scale(1.06); filter: drop-shadow(0 0 30px rgba(167,139,250,.9)); } }
-.mile-num { display: grid; line-height: 1; }
-.mile-num b { font-family: var(--f-display); font-size: 5.5rem; font-weight: 800; background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.mile-num span { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: #8fd9ff; margin-top: 6px; }
-.mile h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 10px 0 0; }
-.mile p { margin: 0; max-width: 320px; color: #b8c8dc; line-height: 1.5; }
-.mile-go { margin-top: 10px; width: min(320px, 100%); padding: 14px 18px; font-size: 1rem; }
-.mile-later { color: #8ea3bd; font-size: .88rem; }
-@media (prefers-reduced-motion: reduce) { .mile-brain svg, .mile-brain .bpulse { animation: none; } }
+.lvl { position: absolute; inset: 0; overflow: hidden; background: #060912; color: #e6f4ff; z-index: 60; }
+.lvl canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lvl-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 12px; padding: 24px 24px max(36px, env(safe-area-inset-bottom)); }
+.lvl-num { display: grid; line-height: 1; margin-bottom: 4px; }
+.lvl-num b { height: 6.4rem; display: flex; align-items: flex-end; justify-content: center; }
+.lvl-num b { font-family: var(--f-display); font-weight: 800; font-size: 3.2rem; color: #5ef2ff; opacity: .55; transition: font-size .45s cubic-bezier(.2,1.6,.4,1), opacity .3s; text-shadow: 0 0 18px rgba(94,242,255,.5); }
+.lvl.burst .lvl-num b { font-size: 6.2rem; opacity: 1; color: transparent; background: linear-gradient(90deg, #f472b6, #fbbf24 60%, #fde68a); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 0 22px rgba(251,191,36,.55)); }
+.lvl-num span { font-family: var(--f-mono); font-size: .76rem; letter-spacing: .26em; text-transform: uppercase; color: #8fd9ff; margin-top: 8px; }
+.lvl.burst .lvl-num span { color: #fde68a; }
+.lvl-msg, .lvl-go, .lvl-later { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+.lvl.settle .lvl-msg, .lvl.settle .lvl-go, .lvl.settle .lvl-later { opacity: 1; transform: none; }
+.lvl.settle .lvl-go { transition-delay: .15s; } .lvl.settle .lvl-later { transition-delay: .3s; }
+.lvl-msg h2 { font-family: var(--f-display); font-size: 1.55rem; margin: 0 0 6px; }
+.lvl-msg p { margin: 0 auto; max-width: 320px; color: #c4d2e4; line-height: 1.5; }
+.lvl-go { width: min(320px, 100%); padding: 14px 18px; border-radius: 999px; font-weight: 700; font-size: 1rem; color: #1a1205; border: 0;
+  background: linear-gradient(90deg, #f472b6, #fbbf24); box-shadow: 0 0 26px rgba(251,191,36,.45); margin-top: 6px; }
+.lvl-later { background: none; border: 0; color: #8ea3bd; font-size: .9rem; padding: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.lvl-tag { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #1a1205; background: linear-gradient(90deg, #fbbf24, #fde68a);
+  padding: 5px 12px; border-radius: 999px; box-shadow: 0 0 16px rgba(251,191,36,.5); opacity: 0; transform: scale(.8); transition: opacity .4s .1s, transform .4s .1s cubic-bezier(.2,1.6,.4,1); }
+.lvl.settle .lvl-tag { opacity: 1; transform: none; }
+/* Streak bar on Home, days 3 to 6 */
+.sbar { margin: 2px 0 14px; padding: 12px 14px; border-radius: 16px; display: grid; gap: 8px;
+  background: linear-gradient(135deg, rgba(94,242,255,.08), rgba(251,191,36,.07)); border: 1px solid rgba(94,242,255,.22); box-shadow: 0 0 18px rgba(94,242,255,.08); }
+.sb-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; font-size: .93rem; }
+.sb-brain { width: 32px; height: 27px; flex: none; filter: drop-shadow(0 0 6px rgba(251,191,36,.55)); }
+.sb-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+.sb-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5ef2ff, #a78bfa, #fbbf24); box-shadow: 0 0 10px rgba(251,191,36,.5); transition: width .6s; }
+.sb-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sb-sub { color: var(--muted); font-size: .82rem; }
+.sb-save { font-size: .84rem; }
+/* Gold header brain, unlocked at 7 days */
+.brand.gold svg { filter: drop-shadow(0 0 8px rgba(251,191,36,.8)); }
+.brand.gold svg path:first-child { stroke: #fbbf24; fill: rgba(251,191,36,.14); }
+.brand.gold svg path:nth-child(2) { stroke: #f472b6; }
+.brand.gold b { background: linear-gradient(90deg, #f472b6, #fbbf24); -webkit-background-clip: text; background-clip: text; }
 /* Sign-up prompt */
 dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
 .nudge .dlg { text-align: center; gap: 10px; }
@@ -456,6 +474,7 @@ dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
       <h1 id="greet">Good morning</h1>
       <span class="pill" title="Days in a row with at least one idea read"><svg class="i"><use href="#i-flame"/></svg><span id="streakTxt">0</span></span>
     </div>
+    <div class="sbar" id="sbar" hidden></div>
     <div class="goalbox">
       <div class="row"><span>Today's ideas</span><span id="goalTxt">0 / 5</span></div>
       <div class="track"><i id="goalBar" style="width:0"></i></div>
@@ -604,14 +623,16 @@ dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
 </dialog>
 
 <dialog id="mileDlg" class="mile" aria-labelledby="mileHead">
-  <form class="mile-in" method="dialog">
-    <div class="mile-brain" aria-hidden="true"><svg viewBox="40 15 245 215"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path d="M150 30C142 66 162 98 150 140" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".7"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></div>
-    <div class="mile-num"><b id="mileNum">7</b><span>days in a row</span></div>
-    <h2 id="mileHead">You've built a real habit</h2>
-    <p>Don't lose it. A free account keeps your streak, stashes and ideas safe on any device.</p>
-    <button class="btn primary mile-go" type="button" id="mileSave">Save my streak</button>
-    <button class="linkbtn mile-later" value="later">Not now, keep reading</button>
-  </form>
+  <div class="lvl" id="lvl">
+    <canvas id="lvlCv" aria-hidden="true"></canvas>
+    <form class="lvl-in" method="dialog">
+      <div class="lvl-num"><b id="mileNum">1</b><span>days in a row</span></div>
+      <div class="lvl-tag">Gold brain unlocked</div>
+      <div class="lvl-msg"><h2 id="mileHead">You've built a real habit</h2><p id="mileText"></p></div>
+      <button class="lvl-go" type="button" id="mileSave">Save my streak</button>
+      <button class="lvl-later" value="later" id="mileLater">Not now, keep reading</button>
+    </form>
+  </div>
 </dialog>
 
 <dialog id="nudgeDlg" class="nudge">
@@ -1042,18 +1063,101 @@ function route() {
   renderAll(); window.scrollTo(0, 0);
 }
 let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), Math.max(1800, m.length * 55)); }
-function renderAll() { renderHome(); renderExplore(); renderLibrary(); renderCover(); if (!document.getElementById("onboard").hidden) renderOb(); }
+function renderAll() { if (typeof renderStreakBar === "function") renderStreakBar(); renderHome(); renderExplore(); renderLibrary(); renderCover(); if (!document.getElementById("onboard").hidden) renderOb(); }
 
 document.getElementById("cYear").textContent = new Date().getFullYear();
-/* ---------- Background: faint neural constellation with travelling signals ---------- */
-(function neuroBg() {
-  const W = 400, H = 900, pts = [], el = document.getElementById("neuro"); if (!el) return;
-  for (let i = 0; i < 52; i++) pts.push([Math.random() * W, Math.random() * H]);
-  const lines = [];
-  pts.forEach((p, i) => pts.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 100) lines.push([p, q]); }));
-  const L = ([p, q], cls = "", st = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${cls ? ` class="${cls}"` : ""}${st ? ` style="${st}"` : ""}/>`;
-  const sig = lines.slice().sort(() => Math.random() - .5).slice(0, 14).map((l, k) => L(l, "sig" + (k % 3 ? "" : " v"), `animation-delay:-${(Math.random() * 5).toFixed(2)}s;animation-duration:${(3.5 + Math.random() * 3).toFixed(2)}s`));
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${lines.map(l => L(l)).join("")}${sig.join("")}${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.6"/>`).join("")}</svg>`;
+/* ---------- Background: living neurons ----------
+   Soft glowing cells with little dendrites drift slowly. Signals shoot between neighbours along
+   curved paths, light up the cell they reach and sometimes fire onwards in a chain. Runs at about
+   30fps, pauses when the page is hidden, and draws a still picture for reduced motion. */
+const NeuroBg = (() => {
+  const el = document.getElementById("neuro"); if (!el) return null;
+  const cv = document.createElement("canvas"); el.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  const COLS = [[94, 242, 255], [167, 139, 250], [244, 114, 182]];
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1, cells = [], sigs = [], raf = 0, last = 0, acc = 0, nextFire = 0, D = 170;
+
+  function make() {
+    const n = Math.max(14, Math.min(64, Math.round(W * H / 26000)));
+    D = Math.max(140, Math.min(220, Math.sqrt(W * H / n) * 1.35));
+    cells = [...Array(n)].map((_, i) => {
+      const c = COLS[Math.random() < .6 ? 0 : Math.random() < .6 ? 1 : 2];
+      return { i, x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .012, vy: (Math.random() - .5) * .012, r: 1.6 + Math.random() * 1.6, c, glow: 0,
+        dend: [...Array(3 + Math.floor(Math.random() * 3))].map(() => ({ a: Math.random() * 6.28, l: 10 + Math.random() * 22, k: (Math.random() - .5) * .9 })) };
+    });
+  }
+  function size() {
+    const oldW = W; dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
+    if (!cells.length || Math.abs(W - oldW) > 40) make();   /* a phone hiding its address bar keeps the same neurons */
+  }
+  // a gently bowed path between two cells, so signals curve like nerve fibres
+  const bend = (a, b) => { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, k = ((a.i + b.i) % 2 ? 1 : -1) * .18; return [mx - dy * k, my + dx * k]; };
+  const at = (a, b, q, t) => { const u = 1 - t; return [u * u * a.x + 2 * u * t * q[0] + t * t * b.x, u * u * a.y + 2 * u * t * q[1] + t * t * b.y]; };
+  const near = a => cells.filter(b => b !== a && Math.hypot(b.x - a.x, b.y - a.y) < D);
+
+  function fire(from, depth) {
+    const ns = near(from); if (!ns.length) return;
+    const to = ns[Math.floor(Math.random() * ns.length)];
+    from.glow = Math.max(from.glow, .6);
+    sigs.push({ a: from, b: to, p: 0, v: 1 / (500 + Math.random() * 500), depth, c: Math.random() < .7 ? from.c : COLS[Math.floor(Math.random() * 3)] });
+  }
+
+  function draw(dt) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    // drift
+    cells.forEach(c => { c.x += c.vx * dt; c.y += c.vy * dt; if (c.x < -30) c.x = W + 30; if (c.x > W + 30) c.x = -30; if (c.y < -30) c.y = H + 30; if (c.y > H + 30) c.y = -30; c.glow *= Math.pow(.997, dt); });
+    // fibres between neighbours
+    ctx.lineWidth = .8;
+    for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) {
+      const a = cells[i], b = cells[j], d = Math.hypot(b.x - a.x, b.y - a.y); if (d > D) continue;
+      const q = bend(a, b); ctx.strokeStyle = rgba([120, 200, 255], .17 * (1 - d / D) + .2 * Math.max(a.glow, b.glow) * (1 - d / D));
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(q[0], q[1], b.x, b.y); ctx.stroke();
+    }
+    // cells with dendrites
+    cells.forEach(c => {
+      ctx.strokeStyle = rgba(c.c, .24 + .45 * c.glow); ctx.lineWidth = 1;
+      c.dend.forEach(d => { const ex = c.x + Math.cos(d.a) * d.l, ey = c.y + Math.sin(d.a) * d.l, mx = c.x + Math.cos(d.a + d.k) * d.l * .55, my = c.y + Math.sin(d.a + d.k) * d.l * .55;
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke(); });
+      const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r * (5 + 6 * c.glow));
+      g.addColorStop(0, rgba(c.c, .55 + .45 * c.glow)); g.addColorStop(1, rgba(c.c, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c.x, c.y, c.r * (5 + 6 * c.glow), 0, 6.283); ctx.fill();
+      ctx.fillStyle = rgba([230, 250, 255], .5 + .5 * c.glow); ctx.beginPath(); ctx.arc(c.x, c.y, c.r * .7, 0, 6.283); ctx.fill();
+    });
+    // signals shooting along the fibres, with a glowing tail
+    ctx.globalCompositeOperation = "lighter";
+    sigs = sigs.filter(s => {
+      s.p += s.v * dt; const q = bend(s.a, s.b);
+      if (s.p >= 1) { s.b.glow = 1; if (s.depth < 4 && Math.random() < .62) fire(s.b, s.depth + 1); return false; }
+      for (let k = 0; k < 9; k++) {
+        const tt = s.p - k * .028; if (tt < 0) break;
+        const [x, y] = at(s.a, s.b, q, tt), f = 1 - k / 9;
+        ctx.fillStyle = rgba(s.c, .85 * f); ctx.beginPath(); ctx.arc(x, y, .6 + 2.1 * f, 0, 6.283); ctx.fill();
+      }
+      const [hx, hy] = at(s.a, s.b, q, s.p), hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 12);
+      hg.addColorStop(0, rgba(s.c, .55)); hg.addColorStop(1, rgba(s.c, 0)); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy, 12, 0, 6.283); ctx.fill();
+      return true;
+    });
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(80, now - (last || now)); last = now; acc += dt;
+    if (acc < 32) return;                                   // ~30fps is plenty for a background
+    if (now > nextFire && sigs.length < 12) { fire(cells[Math.floor(Math.random() * cells.length)], 0); nextFire = now + 260 + Math.random() * 520; }
+    draw(acc); acc = 0;
+  }
+  function start() { if (!raf && !still) { last = 0; raf = requestAnimationFrame(loop); } }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  size();
+  if (still) { cells.forEach(c => c.glow = Math.random() < .2 ? .7 : 0); draw(0); }
+  else start();
+  addEventListener("resize", () => { size(); if (still) draw(0); });
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  return { start, stop };
 })();
 
 /* ---------- Cover: neural brain ---------- */
@@ -1300,6 +1404,7 @@ function renderAccount() {
     btn.innerHTML = u ? `<span>${esc(name.trim()[0].toUpperCase())}</span>` : ico("user");
     btn.setAttribute("aria-label", u ? "Your account" : "Sign in");
   }
+  if (typeof renderStreakBar === "function") renderStreakBar();
   if (!box) return;
   if (AC.state === "loading") { box.innerHTML = `<div class="line"><span class="muted">Connecting…</span></div>`; return; }
   if (AC.state === "offline") { box.innerHTML = `<div class="acct-note">Accounts can't connect right now. Your progress is still saved on this device.</div>`; return; }
@@ -1404,20 +1509,175 @@ async function deleteAccount() {
   AC.busy = false;
 }
 
-/* ---------- 7-day streak celebration ----------
-   Once, for signed-out readers, the first time their streak reaches 7 days.
-   It never blocks reading: "Not now" carries on as normal. */
-const MILE_KEY = "kernels.milestone7";
+/* ---------- Level-up animation for the 7-day streak ----------
+   The brain charges up from bottom to top as the count reaches 7, then it surges: the brain expands,
+   turns magenta-to-gold, shockwaves ripple out and a burst of sparks fades away. */
+const LevelUp = (() => {
+  const shell = new Path2D("M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z");
+  const cereb = new Path2D("M206 166C210 186 234 196 252 186C268 177 266 156 252 150C240 160 222 166 206 166Z");
+  const folds = ["M150 30C142 66 162 98 150 140", "M104 46C96 70 110 92 100 118", "M200 30C192 56 214 80 204 110", "M236 52C228 80 248 100 238 130",
+    "M66 96C84 100 96 112 92 132", "M178 60C168 76 180 92 172 108"].map(d => new Path2D(d));
+  const BX = 160, BY = 108;                       // brain centre in path space
+  const T = { node0: 200, step: 170, burst: 1450, settle: 2300, end: 2700 };
+  const CY = [94, 242, 255], MG = [244, 114, 182], GD = [251, 191, 36], VI = [167, 139, 250];
+  const mix = (a, b, m) => a.map((v, i) => Math.round(v + (b[i] - v) * m));
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  let cv, ctx, W = 0, H = 0, dpr = 1, raf = 0, t0 = 0, cb = {}, inner = [], edges = [], sparks = [], rings = [], lit = 0, fill = 0, sc = .32, sv = 0, burst = false, settled = false, still = false;
+
+  function build() {
+    const c = document.createElement("canvas").getContext("2d"); inner = []; edges = [];
+    let tries = 0;
+    while (inner.length < 46 && tries++ < 4000) {
+      const x = 40 + Math.random() * 236, y = 22 + Math.random() * 176;
+      if (!(c.isPointInPath(shell, x, y) || c.isPointInPath(cereb, x, y))) continue;
+      if (inner.some(n => (n.x - x) ** 2 + (n.y - y) ** 2 < 300)) continue;
+      inner.push({ x, y, ph: Math.random() * 6.28 });
+    }
+    inner.forEach((n, i) => inner.map((m, j) => [j, (m.x - n.x) ** 2 + (m.y - n.y) ** 2]).filter(([j]) => j > i).sort((a, b) => a[1] - b[1]).slice(0, 2).forEach(([j]) => edges.push([i, j])));
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx = cv.getContext("2d");
+  }
+  /* The brain fills the space above the text; cb.space() says where the text starts. */
+  const geo = () => { const top = Math.max(40, cb.space ? cb.space() : H * .6); const s = Math.max(.12, Math.min(W * .62 / 300, top * .62 / 240, 1.25)); return { s, cx: W / 2, cy: top / 2 + 6 }; };
+
+  function doBurst(g) {
+    burst = true; sv += .0026; cb.burst && cb.burst();
+    for (let i = 0; i < 3; i++) rings.push({ t: T.burst + i * 150, c: [GD, MG, CY][i] });
+    for (let i = 0; i < 120; i++) {
+      const a = Math.random() * 6.28, v = .15 + Math.random() * .55;
+      sparks.push({ x: g.cx, y: g.cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: [GD, MG, CY, VI][i % 4], r: 1 + Math.random() * 1.8, ph: Math.random() * 6.28 });
+    }
+  }
+  function toOrbit(g) {
+    settled = true; cb.settle && cb.settle();
+  }
+
+  function frame(now, dt) {
+    const t = now - t0, g = geo();
+    while (lit < 7 && t >= T.node0 + lit * T.step) { lit++; sv += .0012; rings.push({ t: T.node0 + (lit - 1) * T.step, c: CY, small: true }); cb.count && cb.count(lit); }
+    fill += ((burst ? 1 : lit / 7) - fill) * Math.min(1, dt / 120);
+    if (!burst && t >= T.burst) doBurst(g);
+    if (burst && !settled && t >= T.settle) toOrbit(g);
+    const m = burst ? Math.min(1, (t - T.burst) / 700) : 0;                 // colour shift
+    /* Size runs on a spring: a third of full size at the start, a pop bigger on each count, then a big bouncy swell on 7. */
+    const target = burst ? 1 : .32 + .3 * lit / 7;
+    for (let k = 0; k < dt; k += 4) { sv += (target - sc) * .00016 * 4; sv *= Math.pow(.9935, 4); sc += sv * 4; }
+    const scale = sc * (settled ? 1 + .025 * Math.sin(t / 600) : 1);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    // background glow
+    const bg = ctx.createRadialGradient(g.cx, g.cy, 10, g.cx, g.cy, Math.max(W, H) * .8);
+    bg.addColorStop(0, rgba(mix(CY, MG, m), .16 + .16 * m)); bg.addColorStop(.45, rgba(mix([18, 35, 74], [60, 20, 70], m), .35)); bg.addColorStop(1, "rgba(6,9,18,0)");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // flash
+    if (burst && t - T.burst < 420) { ctx.fillStyle = `rgba(255,214,150,${.28 * (1 - (t - T.burst) / 420)})`; ctx.fillRect(0, 0, W, H); }
+    // shockwave rings
+    const diag = Math.hypot(W, H);
+    rings.forEach(r => { const rt = t - r.t; if (rt < 0) return;
+      const rad = r.small ? 130 * g.s * .78 + rt * .12 : rt * .75, a = r.small ? .55 * (1 - rt / 650) : 1 - rad / diag; if (a <= 0) return;
+      ctx.beginPath(); ctx.arc(g.cx, g.cy, rad, 0, 6.283); ctx.strokeStyle = rgba(r.c, a * .8); ctx.lineWidth = 3 * a + .5; ctx.shadowColor = rgba(r.c, a); ctx.shadowBlur = 16; ctx.stroke(); ctx.shadowBlur = 0; });
+
+    // the brain
+    ctx.save(); ctx.translate(g.cx, g.cy); ctx.scale(g.s * scale, g.s * scale); ctx.translate(-BX, -BY);
+    const fillA = .1 + .05 * lit / 7 + .18 * m;
+    const fg = ctx.createLinearGradient(40, 20, 280, 200); fg.addColorStop(0, rgba(mix(CY, MG, m), fillA)); fg.addColorStop(1, rgba(mix(VI, GD, m), fillA));
+    ctx.fillStyle = fg; ctx.fill(shell); ctx.fill(cereb);
+    const fy = 206 - fill * 192;                                             // charge level, bottom to top
+    if (m < 1) {
+      ctx.save(); ctx.beginPath(); ctx.rect(0, fy, 320, 240); ctx.clip();
+      const cg = ctx.createLinearGradient(0, fy, 0, 210); cg.addColorStop(0, rgba(CY, .42 * (1 - m))); cg.addColorStop(1, rgba(VI, .18 * (1 - m)));
+      ctx.fillStyle = cg; ctx.fill(shell); ctx.fill(cereb); ctx.restore();
+      ctx.save(); ctx.clip(shell); ctx.strokeStyle = rgba([220, 250, 255], .85 * (1 - m)); ctx.lineWidth = 2.4; ctx.shadowColor = rgba(CY, 1); ctx.shadowBlur = 14;
+      ctx.beginPath(); for (let x = 30; x <= 290; x += 6) { const y = fy + Math.sin(x / 14 + t / 160) * 2.2; x === 30 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); ctx.restore();
+    }
+    ctx.lineWidth = .8; ctx.strokeStyle = rgba(mix(CY, GD, m), .18 + .12 * lit / 7 + .3 * m); ctx.beginPath();
+    edges.forEach(([i, j]) => { ctx.moveTo(inner[i].x, inner[i].y); ctx.lineTo(inner[j].x, inner[j].y); }); ctx.stroke();
+    inner.forEach(n => { const tw = .5 + .5 * Math.sin(t / 400 + n.ph), on = n.y >= fy; ctx.beginPath(); ctx.arc(n.x, n.y, (on ? 2.2 : 1.4) + 1.2 * m * tw, 0, 6.283); ctx.fillStyle = on && m < 1 ? rgba([200, 248, 255], .9) : rgba(mix(CY, m > .5 ? GD : MG, m), .25 + .55 * m * tw); ctx.fill(); });
+    ctx.strokeStyle = rgba(VI, .35 + .2 * m); ctx.lineWidth = 1.4; folds.forEach(p => ctx.stroke(p));
+    const sg = ctx.createLinearGradient(40, 20, 280, 200); sg.addColorStop(0, rgba(mix(CY, MG, m), 1)); sg.addColorStop(1, rgba(mix(CY, GD, m), 1));
+    ctx.strokeStyle = sg; ctx.lineWidth = 3.2 + 1.2 * m; ctx.shadowColor = rgba(mix(CY, MG, m), .9); ctx.shadowBlur = 14 + 22 * m + 8 * lit / 7;
+    ctx.stroke(shell); ctx.stroke(cereb); ctx.restore();
+
+    // sparks: burst outwards, then settle into orbit
+    ctx.globalCompositeOperation = "lighter";
+    sparks.forEach(p => {
+      let px = p.x, py = p.y;
+      const d = Math.pow(.985, dt / 16); p.vx *= d; p.vy *= d; p.x += p.vx * dt; p.y += p.vy * dt;
+      const life = 1 - (t - T.burst) / (1100 + p.r * 300); if (life <= 0) return;   /* sparks fly out and fade away */
+      const tw = (.55 + .45 * Math.sin(t / 260 + p.ph)) * life;
+      ctx.strokeStyle = rgba(p.c, .5 * tw); ctx.lineWidth = p.r; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = rgba(p.c, .9 * tw); ctx.fill();
+    });
+    ctx.globalCompositeOperation = "source-over";
+    if (settled && sparks.length && t > T.burst + 2200) sparks = [];
+  }
+
+  let last = 0;
+  function loop(now) { const dt = Math.min(48, now - (last || now)); last = now; frame(now, dt); raf = requestAnimationFrame(loop); }
+  function skip() {
+    if (still) return;
+    const now = performance.now(), g = geo();
+    if (now - t0 >= T.settle) return;
+    t0 = now - T.settle - 1; lit = 0;
+    if (!burst) doBurst(g);
+    sparks = []; rings = []; sc = 1; sv = 0; toOrbit(g);
+  }
+  return {
+    play(canvas, callbacks = {}) {
+      this.stop(); cv = canvas; cb = callbacks; size(); build();
+      sparks = []; rings = []; lit = 0; fill = 0; sc = .32; sv = 0; burst = settled = false; last = 0;
+      still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (still) {                                     // no motion: draw the finished picture once
+        t0 = performance.now() - 6000; const g = geo(); doBurst(g); rings = []; sparks = []; sc = 1; sv = 0; fill = 1;
+        toOrbit(g); frame(performance.now(), 16); return;
+      }
+      t0 = performance.now(); raf = requestAnimationFrame(loop);
+    },
+    skip, stop() { cancelAnimationFrame(raf); raf = 0; },
+    resize() { if (cv) size(); }
+  };
+})();
+
+/* ---------- 7-day level-up, and the streak bar that leads to it ----------
+   The level-up plays once per account (or device), for everyone, the first time the streak reaches 7.
+   Signed-out readers are invited to save their streak; it never blocks reading. It also unlocks the gold header brain. */
 function celebrate() {
-  if (AC.user || AC.state !== "out" || document.querySelector("dialog[open]")) return false;
+  if (S.lvl7 || document.querySelector("dialog[open]")) return false;
   const k = streak(); if (k < 7) return false;
-  try { if (localStorage.getItem(MILE_KEY)) return false; localStorage.setItem(MILE_KEY, String(Date.now())); } catch (e) { return false; }
-  nudgedThisVisit = true;
-  $("mileNum").textContent = k;
+  S.lvl7 = true; save(); nudgedThisVisit = true;
+  const signedIn = !!AC.user, lvl = $("lvl");
+  $("mileText").textContent = signedIn ? "Your streak is saved to your account. Keep it going." : "Don't lose it. A free account keeps your streak, stashes and ideas safe on any device.";
+  $("mileSave").hidden = signedIn; $("mileLater").textContent = signedIn ? "Keep reading" : "Not now, keep reading";
+  lvl.classList.remove("burst", "settle"); $("mileNum").textContent = "1";
   $("mileDlg").showModal();
+  LevelUp.play($("lvlCv"), {
+    space: () => lvl.querySelector(".lvl-num").getBoundingClientRect().top - 12,
+    count: n => $("mileNum").textContent = n,
+    burst: () => { lvl.classList.add("burst"); $("mileNum").textContent = k; renderStreakBar(); },
+    settle: () => lvl.classList.add("settle")
+  });
   return true;
 }
+$("lvl").addEventListener("click", e => { if (!e.target.closest("button")) LevelUp.skip(); });
+$("mileDlg").addEventListener("close", () => LevelUp.stop());
 $("mileSave").addEventListener("click", () => { $("mileDlg").close(); openAuth("up"); });
+addEventListener("resize", () => LevelUp.resize());
+
+const SB_MSG = { 3: "3 days in a row. 4 more to level up", 4: "Halfway to your 7-day level-up", 5: "5 days. Just 2 more to go", 6: "One more day to level up. Don't break it now" };
+function renderStreakBar() {
+  const el = $("sbar"), brand = document.querySelector(".brand"), k = streak();
+  if (brand) brand.classList.toggle("gold", !!S.lvl7);
+  if (!el) return;
+  if (!SB_MSG[k]) { el.hidden = true; el.innerHTML = ""; return; }
+  const todayDone = seenToday().length > 0, saveLink = !AC.user && AC.state === "out";
+  el.hidden = false;
+  el.innerHTML = `<div class="sb-top"><span>${SB_MSG[k]}</span><svg class="sb-brain" viewBox="40 15 245 215" aria-hidden="true"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(251,191,36,.12)" stroke="#fbbf24" stroke-width="10"/></svg></div>
+    <div class="sb-track" role="progressbar" aria-label="Streak towards 7 days" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${k}"><i style="width:${(k / 7 * 100).toFixed(1)}%"></i></div>` +
+    (todayDone && !saveLink ? "" : `<div class="sb-foot"><span class="sb-sub">${todayDone ? "" : "Read one idea today to keep it going."}</span>${saveLink ? '<button class="linkbtn sb-save" type="button" data-auth="up">Save your streak free</button>' : ""}</div>`);
+}
 
 /* ---------- Sign-up prompt ----------
    Shown to signed-out readers at good moments (a finished read, a stash, the daily goal).
