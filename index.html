@@ -231,6 +231,8 @@ form.write { background: var(--surface); border-radius: 18px; box-shadow: var(--
   box-shadow: 0 0 0 4px rgba(94,242,255,.08), 0 0 24px rgba(94,242,255,.35), inset 0 0 12px rgba(94,242,255,.25); animation: cvpulse 2.4s ease-in-out infinite; }
 .cv-btn:focus-visible { outline: 2px solid #5ef2ff; outline-offset: 4px; }
 @keyframes cvpulse { 50% { box-shadow: 0 0 0 8px rgba(94,242,255,.04), 0 0 36px rgba(167,139,250,.45), inset 0 0 14px rgba(94,242,255,.35); } }
+.cv-signin { margin-top: 6px; background: none; border: 0; color: #8ea3bd; font-size: .86rem; padding: 8px 12px; }
+.cv-signin b { color: #8fe9ff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .cv-hint { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .18em; color: #8fd9ff; opacity: .5; margin: -6px 0 0; }
 @media (prefers-reduced-motion: reduce) { .brain, .kcover, .kcover::after { transition: none; } .cv-btn { animation: none; } }
 
@@ -543,6 +545,7 @@ dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
     <p class="cv-tag">Big ideas from great books, a few minutes a day.</p>
     <button class="cv-btn" id="openBook" type="button">Power up</button>
     <p class="cv-hint">TAP THE BRAIN</p>
+    <button class="cv-signin" id="cvSignin" type="button" data-auth="in">Already have an account? <b>Sign in</b></button>
   </div>
 </div>
 
@@ -1257,6 +1260,7 @@ const $ = id => document.getElementById(id);
 function renderAccount() {
   const box = $("acctBox"), btn = $("acctBtn");
   const u = AC.user, name = u && (u.displayName || u.email || "You");
+  const cvs = $("cvSignin"); if (cvs) cvs.hidden = !!u;
   if (btn) {
     btn.classList.toggle("on", !!u);
     btn.innerHTML = u ? `<span>${esc(name.trim()[0].toUpperCase())}</span>` : ico("user");
@@ -1295,6 +1299,7 @@ function setAuthMode() {
 function authBusy(on) { AC.busy = on; ["aGo", "gSign"].forEach(id => $(id).disabled = on); }
 async function afterSignIn(created) {
   $("authDlg").close(); $("authForm").reset();
+  if (!cover.hidden) openBook();
   toast(created ? "Account created. Your progress is now saved." : "Signed in. Your progress is synced.");
 }
 
@@ -1367,11 +1372,13 @@ async function deleteAccount() {
 
 /* ---------- Sign-up prompt ----------
    Shown to signed-out readers at good moments (a finished read, a stash, the daily goal).
-   At most once per visit, two days apart, and three times in total; each reason only once. */
+   At most once per visit, two days apart, and three times in total; each reason only once.
+   After that, readers on a 5-day streak or longer get one reminder a month. */
 const NUDGE_KEY = "kernels.nudge";
 const NUDGE_COPY = {
   read: ["Nice, that's a read done", "Create a free account so your reads and streak are saved, even if you change phones."],
   goal: ["You hit your daily goal", "Make a free account so your streak is never lost, and pick up on any device."],
+  streak: ["", "That streak is worth keeping. Create a free account so it is saved and follows you to any device."],
   stash: ["Keep your stashes safe", "Right now your stashes live only on this device. A free account keeps them safe and with you everywhere."]
 };
 let nudgedThisVisit = false;
@@ -1380,7 +1387,11 @@ function nudge(reason) {
   if (document.querySelector("dialog[open]")) return;
   let n; try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) { n = {}; }
   n.done = n.done || {};
-  if ((n.count || 0) >= 3 || n.done[reason] || Date.now() - (n.last || 0) < 2 * 864e5) return;
+  const since = Date.now() - (n.last || 0);
+  const firstRound = (n.count || 0) < 3 && !n.done[reason] && since >= 2 * 864e5;
+  const monthly = streak() >= 5 && since >= 30 * 864e5;   /* regular readers get a gentle reminder once a month */
+  if (!firstRound && !monthly) return;
+  if (monthly && !firstRound) { reason = "streak"; NUDGE_COPY.streak[0] = `${streak()} days in a row`; }
   n.count = (n.count || 0) + 1; n.last = Date.now(); n.done[reason] = true;
   try { localStorage.setItem(NUDGE_KEY, JSON.stringify(n)); } catch (e) {}
   nudgedThisVisit = true;
