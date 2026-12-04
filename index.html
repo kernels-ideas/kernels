@@ -361,6 +361,15 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
 .links a:active { background: color-mix(in srgb, var(--c, #5ef2ff) 25%, transparent); }
 @media (prefers-reduced-motion: reduce) { .neuro .sig, .brand .bpulse, .brand .live::before { animation: none; } }
 .legal{margin:28px 4px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.legal p{margin:0 0 6px}.legal p:first-child{color:var(--ink);opacity:.8;letter-spacing:.04em}
+/* Sign-up prompt */
+dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
+.nudge .dlg { text-align: center; gap: 10px; }
+.nudge .sub { margin-top: 0; line-height: 1.5; }
+.nudge-ico { display: grid; place-items: center; }
+.nudge-ico svg { width: 64px; height: 54px; filter: drop-shadow(0 0 10px rgba(94,242,255,.6)); }
+.nudge-ico .bpulse { stroke-dasharray: 6 60; animation: sig 2.6s linear infinite; }
+.nudge-row { display: flex; gap: 8px; }
+.nudge-row .btn { flex: 1; }
 /* Accounts */
 .brand .acct { margin-left: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(94,242,255,.35); background: rgba(94,242,255,.06); color: #bfefff; display: grid; place-items: center; flex: none; }
 .brand .acct .i { width: 18px; height: 18px; }
@@ -570,6 +579,16 @@ dialog::backdrop { background: rgba(3,5,11,.7); }
     <button class="btn primary" id="aGo" type="submit">Sign in</button>
     <div class="arow"><button class="linkbtn" type="button" id="aSwap">New here? Create an account</button><button class="linkbtn" type="button" id="aForgot">Forgot password?</button></div>
     <p class="fine">By continuing you agree to the <button class="linkbtn" type="button" data-priv>privacy policy</button>.</p>
+  </form>
+</dialog>
+
+<dialog id="nudgeDlg" class="nudge">
+  <form class="dlg" method="dialog">
+    <div class="nudge-ico" aria-hidden="true"><svg viewBox="40 15 245 215"><path d="M58 150C30 140 28 100 50 82C52 58 78 40 104 42C116 24 146 18 164 28C184 16 216 22 228 40C254 42 272 64 268 90C284 106 280 136 260 146C256 164 236 172 218 166C206 178 184 180 172 170C160 176 140 176 128 168C112 178 88 176 80 164C66 166 58 160 58 150Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="9"/><path class="bpulse" d="M70 110L110 80L150 100L190 70L240 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></div>
+    <h2 id="nudgeTitle">Keep your progress</h2>
+    <div class="sub" id="nudgeText"></div>
+    <button class="btn primary" type="button" id="nudgeUp">Create a free account</button>
+    <div class="nudge-row"><button class="btn" type="button" id="nudgeIn">I have an account</button><button class="btn" value="later" id="nudgeLater">Not now</button></div>
   </form>
 </dialog>
 
@@ -863,6 +882,7 @@ function renderReader() {
       <div class="eyebrow">Read finished</div><h3>You finished ${esc(r.title)}</h3>
       <p>${n} idea${n === 1 ? "" : "s"} read. ${seenToday().length} of ${S.goal} for today.</p>
       <div class="btns">${nx ? `<button class="btn primary" type="button" data-next="${nx.id}">Next: ${esc(nx.title)}</button>` : ""}<button class="btn" type="button" id="rDone">Back to home</button></div></div>`;
+    if (typeof nudge === "function") setTimeout(() => nudge(seenToday().length >= S.goal ? "goal" : "read"), 700);
     return;
   }
   const i = r.ideas[R.i]; markSeen(i.id);
@@ -1344,6 +1364,35 @@ async function deleteAccount() {
   }
   AC.busy = false;
 }
+
+/* ---------- Sign-up prompt ----------
+   Shown to signed-out readers at good moments (a finished read, a stash, the daily goal).
+   At most once per visit, two days apart, and three times in total; each reason only once. */
+const NUDGE_KEY = "kernels.nudge";
+const NUDGE_COPY = {
+  read: ["Nice, that's a read done", "Create a free account so your reads and streak are saved, even if you change phones."],
+  goal: ["You hit your daily goal", "Make a free account so your streak is never lost, and pick up on any device."],
+  stash: ["Keep your stashes safe", "Right now your stashes live only on this device. A free account keeps them safe and with you everywhere."]
+};
+let nudgedThisVisit = false;
+function nudge(reason) {
+  if (AC.user || AC.state !== "out" || nudgedThisVisit || !NUDGE_COPY[reason]) return;
+  if (document.querySelector("dialog[open]")) return;
+  let n; try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) { n = {}; }
+  n.done = n.done || {};
+  if ((n.count || 0) >= 3 || n.done[reason] || Date.now() - (n.last || 0) < 2 * 864e5) return;
+  n.count = (n.count || 0) + 1; n.last = Date.now(); n.done[reason] = true;
+  try { localStorage.setItem(NUDGE_KEY, JSON.stringify(n)); } catch (e) {}
+  nudgedThisVisit = true;
+  $("nudgeTitle").textContent = NUDGE_COPY[reason][0];
+  $("nudgeText").textContent = NUDGE_COPY[reason][1];
+  $("nudgeDlg").showModal();
+}
+$("nudgeUp").addEventListener("click", () => { $("nudgeDlg").close(); openAuth("up"); });
+$("nudgeIn").addEventListener("click", () => { $("nudgeDlg").close(); openAuth("in"); });
+let stashedNow = false;
+$("pick").addEventListener("change", e => { if (e.target.checked) stashedNow = true; });
+$("stashDlg").addEventListener("close", () => { if (stashedNow) { stashedNow = false; setTimeout(() => nudge("stash"), 350); } });
 renderAccount();
 </script>
 </body>
