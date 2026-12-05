@@ -9726,6 +9726,66 @@
           "source": "Wooden, John Wooden with Steve Jamison (1997)"
         }
       ]
+    },
+    {
+      "id": "2026-12-05-just-listen",
+      "topic": "Communication",
+      "title": "Get through to anyone",
+      "author": "Mark Goulston",
+      "added": "2026-12-05",
+      "ideas": [
+        {
+          "id": "2026-12-05-just-listen-1",
+          "title": "Calm the alarm before you reason",
+          "body": "When someone is upset, the threat-reacting part of the brain takes over and logic bounces off. Arguing at that moment only deepens the standoff. Let them vent fully, stay calm yourself, and wait until they cool down before you try to solve anything.",
+          "key": "logic bounces off",
+          "source": "Just Listen, Mark Goulston (2009)"
+        },
+        {
+          "id": "2026-12-05-just-listen-2",
+          "title": "Help people feel felt",
+          "body": "Most people feel misunderstood far more often than they admit. When you name what someone seems to be feeling and check you have it right, their guard drops. Being truly understood is so rare that it makes people willing to listen back.",
+          "key": "Being truly understood is so rare",
+          "source": "Just Listen, Mark Goulston (2009)"
+        },
+        {
+          "id": "2026-12-05-just-listen-3",
+          "title": "Be interested, not interesting",
+          "body": "Trying to impress people pushes them away, because they sense you are focused on yourself. Ask about their world, their problems and what matters to them, then follow up on the answers. People warm to whoever makes them feel heard.",
+          "key": "whoever makes them feel heard",
+          "source": "Just Listen, Mark Goulston (2009)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-bounce",
+      "topic": "Sport",
+      "title": "The talent myth",
+      "author": "Matthew Syed",
+      "added": "2026-12-05",
+      "ideas": [
+        {
+          "id": "2026-12-05-bounce-1",
+          "title": "Practice beats gifts",
+          "body": "Syed became a top table tennis player after growing up on a street with a club, a great coach and fierce local rivals. He argues that world-class skill comes mainly from years of purposeful practice and opportunity, not inborn talent. What looks like a gift is usually hidden hours.",
+          "key": "What looks like a gift is usually hidden hours",
+          "source": "Bounce, Matthew Syed (2010)"
+        },
+        {
+          "id": "2026-12-05-bounce-2",
+          "title": "Experts see more, not faster",
+          "body": "Elite players seem to have lightning reflexes, but tests show their raw reaction times are fairly ordinary. Their edge is reading cues early, like an opponent's body position, built from thousands of hours of experience. Experience lets them predict what is coming before it happens.",
+          "key": "Their edge is reading cues early",
+          "source": "Bounce, Matthew Syed (2010)"
+        },
+        {
+          "id": "2026-12-05-bounce-3",
+          "title": "Why experts choke",
+          "body": "Skills drilled for years run automatically, below conscious thought. Under heavy pressure, players can start consciously controlling each movement again, and the smooth skill falls apart. Trusting your training and focusing on the target, not your technique, helps keep the skill automatic.",
+          "key": "consciously controlling each movement",
+          "source": "Bounce, Matthew Syed (2010)"
+        }
+      ]
     }
   ]
 }
