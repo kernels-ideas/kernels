@@ -657,7 +657,7 @@ dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
     <h3>What we don't do</h3>
     <p>No ads, no tracking, no analytics. We never sell or share your data, and we only use it to run your account.</p>
     <h3>Deleting your data</h3>
-    <p>Go to Library, then Account, then Delete account. Your account and everything stored with it are removed straight away. Signing out also clears your progress from that device.</p>
+    <p>Go to Library, then Account, then Delete account. Your account and everything stored with it, including any Floorwise progress, are removed straight away. Signing out also clears your progress from that device.</p>
     <h3>Links to other sites</h3>
     <p>The book and author links open Goodreads and Wikipedia, which have their own privacy policies.</p>
     <h3>Questions</h3>
@@ -1317,7 +1317,7 @@ function queuePush() {
 }
 function pushState() {
   if (!AC.user) return Promise.resolve();
-  return userDoc().set({ state: JSON.stringify(S), rev: S.rev || 0, updated: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+  return userDoc().set({ state: JSON.stringify(S), rev: S.rev || 0, updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(() => {});  /* merge: Floorwise keeps its own fields in this doc */
 }
 
 /* First sign-in on a device: combine what is here with what the account already has. */

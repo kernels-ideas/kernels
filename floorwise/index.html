@@ -652,12 +652,14 @@ dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
     <button class="xbtn" value="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     <h2>Privacy policy</h2>
     <div class="sub">Last updated December 2026</div>
-    <h3>Your data stays on your device</h3>
-    <p>Floorwise has no accounts. Your topics, streak, stashes, likes and your own ideas are stored only in this browser. Nothing is sent to us.</p>
+    <h3>Without an account</h3>
+    <p>Floorwise works without signing in. Your topics, streak, stashes, likes and your own ideas are stored only in this browser. Nothing is sent to us.</p>
+    <h3>With an account</h3>
+    <p>If you sign in, we store your email address, your name if you use Google, and the same progress data, so it can follow you to other devices. It is stored with Google Firebase. Floorwise shares its login with our Kernels app, so the same account works in both.</p>
     <h3>What we don't do</h3>
-    <p>No ads, no tracking, no analytics. We never collect, sell or share your data.</p>
+    <p>No ads, no tracking, no analytics. We never sell or share your data, and we only use it to run your account.</p>
     <h3>Deleting your data</h3>
-    <p>Clear this site's data in your browser settings and everything Floorwise stored is gone.</p>
+    <p>Go to Library, then Account, then Delete my data. Your Floorwise progress is removed from your account straight away. To delete the login itself and everything stored with it, use Delete account in Kernels. Signing out also clears your progress from that device.</p>
     <h3>Links to other sites</h3>
     <p>The book and author links open Goodreads and Wikipedia, which have their own privacy policies.</p>
     <h3>Questions</h3>
@@ -1249,8 +1251,18 @@ else if (!S.onboarded) showOnboard();
 <script>
 /* ---------- Accounts: Firebase sign-in, with progress synced to Firestore ----------
    Signing in is optional. Progress lives in localStorage; a signed-in user's copy is
-   mirrored to users/{uid} as a JSON string, and the newest revision wins. */
-const FB_CONFIG = null;   /* accounts are off; paste a Firebase web config here to turn on sign-in and sync */
+   mirrored to users/{uid} as a JSON string, and the newest revision wins.
+   Floorwise shares the Kernels Firebase project, so one login works in both apps. Kernels
+   keeps its progress in the state/rev fields of users/{uid}; Floorwise uses fw/fwRev in
+   the same doc and always writes with merge, so neither app overwrites the other. */
+const FB_CONFIG = {
+  apiKey: "AIzaSyC4K9oq-VXkdAo3K7vqvhQWmXM_2BNNLeQ",
+  authDomain: "kernels-app-11e45.firebaseapp.com",
+  projectId: "kernels-app-11e45",
+  storageBucket: "kernels-app-11e45.firebasestorage.app",
+  messagingSenderId: "359453370126",
+  appId: "1:359453370126:web:9aa0a69d4ce4550e96995f"
+};
 const FB_VER = "10.12.2";
 const AC = { state: "loading", user: null, mode: "in", confirmDel: false, busy: false, pushT: 0, unsub: null };
 let fbAuth = null, fbDb = null;
@@ -1273,7 +1285,7 @@ function queuePush() {
 }
 function pushState() {
   if (!AC.user) return Promise.resolve();
-  return userDoc().set({ state: JSON.stringify(S), rev: S.rev || 0, updated: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+  return userDoc().set({ fw: JSON.stringify(S), fwRev: S.rev || 0, fwUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(() => {});
 }
 
 /* First sign-in on a device: combine what is here with what the account already has. */
@@ -1308,15 +1320,15 @@ async function onUser(u) {
   AC.state = "syncing"; renderAccount();
   try {
     const snap = await userDoc().get();
-    const remote = snap.exists ? JSON.parse(snap.data().state || "{}") : null;
+    const remote = snap.exists && snap.data().fw ? JSON.parse(snap.data().fw) : null;
     const local = JSON.parse(JSON.stringify(S));
     const next = remote ? mergeState(local, remote) : local;
     next.rev = Date.now();
     applyState(next);
     AC.state = "in"; await pushState();
     AC.unsub = userDoc().onSnapshot(d => {
-      if (!d.exists || d.metadata.hasPendingWrites) return;
-      const r = JSON.parse(d.data().state || "{}");
+      if (!d.exists || d.metadata.hasPendingWrites || !d.data().fw) return;
+      const r = JSON.parse(d.data().fw);
       if ((r.rev || 0) > (S.rev || 0)) applyState(r);
     }, () => {});
   } catch (e) {
@@ -1373,10 +1385,11 @@ function renderAccount() {
   const status = AC.state === "syncing" ? "Syncing…" : AC.syncErr ? "Sync paused" : "Synced";
   box.innerHTML = `<div class="acct-who"><span class="av">${esc(name.trim()[0].toUpperCase())}</span><div><b>${esc(u.displayName || "Signed in")}</b><small>${esc(u.email || "")}</small></div><span class="sync${AC.syncErr ? " warn" : ""}">${status}</span></div>` +
     (AC.confirmDel
-      ? `<div class="acct-note">Delete your account and everything saved with it? This can't be undone.</div>
-         <div class="acct-btns"><button class="btn danger" type="button" id="delAcctYes"${AC.busy ? " disabled" : ""}>Delete for good</button><button class="btn" type="button" id="delAcctNo">Keep it</button></div>
+      ? `<div class="acct-note">Delete your Floorwise progress from your account and sign out? This can't be undone. Your login and your Kernels progress stay. To delete the login itself, use Delete account in Kernels.</div>
+         <div class="acct-btns"><button class="btn danger" type="button" id="delAcctYes"${AC.busy ? " disabled" : ""}>Delete my data</button><button class="btn" type="button" id="delAcctNo">Keep it</button></div>
          <div class="aerr" id="delErr" role="alert"></div>`
-      : `<div class="acct-btns"><button class="btn" type="button" id="signOut">Sign out</button><button class="btn danger" type="button" id="delAcct">Delete account</button></div>`);
+      : `<div class="acct-btns"><button class="btn" type="button" id="signOut">Sign out</button><button class="btn danger" type="button" id="delAcct">Delete my data</button></div>
+       <div class="acct-note">One login works in Floorwise and Kernels.</div>`);
 }
 
 function openAuth(mode) {
@@ -1454,10 +1467,11 @@ async function deleteAccount() {
   AC.busy = true; renderAccount(); clearTimeout(AC.pushT);
   if (AC.unsub) { AC.unsub(); AC.unsub = null; }
   try {
-    await userDoc().delete();
-    await u.delete();
+    const del = firebase.firestore.FieldValue.delete();
+    await userDoc().set({ fw: del, fwRev: del, fwUpdated: del }, { merge: true });
+    await fbAuth.signOut();
     applyState(Object.assign(defaults(), { onboarded: true, topics: S.topics }));
-    toast("Your account and its data have been deleted.");
+    toast("Your Floorwise data has been deleted.");
   } catch (err) {
     AC.busy = false; renderAccount();
     pushState();
