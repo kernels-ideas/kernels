@@ -9786,6 +9786,66 @@
           "source": "Bounce, Matthew Syed (2010)"
         }
       ]
+    },
+    {
+      "id": "2026-12-06-humble-inquiry",
+      "topic": "Leadership",
+      "title": "Lead by asking",
+      "author": "Edgar H. Schein",
+      "added": "2026-12-06",
+      "ideas": [
+        {
+          "id": "2026-12-06-humble-inquiry-1",
+          "title": "Ask, don't tell",
+          "body": "Schein argues that leaders in task-driven cultures default to telling: giving answers, advice and orders. Telling quietly puts the other person one step down. Humble inquiry flips this: ask questions you genuinely don't know the answer to, out of real curiosity about the other person.",
+          "key": "ask questions you genuinely don't know the answer to",
+          "source": "Humble Inquiry, Edgar H. Schein (2013)"
+        },
+        {
+          "id": "2026-12-06-humble-inquiry-2",
+          "title": "Your status makes you depend on others",
+          "body": "Schein calls it here-and-now humility: the moment you depend on someone to get a job done, you are in their hands, whatever your rank. Bosses depend on their people to tell them about problems. If juniors don't feel safe speaking up, the leader is the last to know when things go wrong.",
+          "key": "the leader is the last to know",
+          "source": "Humble Inquiry, Edgar H. Schein (2013)"
+        },
+        {
+          "id": "2026-12-06-humble-inquiry-3",
+          "title": "Not every question is humble",
+          "body": "A leading question with an answer built in, like asking whether someone has thought of trying your idea, is telling dressed up as asking. So is steering a talk toward your own agenda too early. Start open, let the other person set the direction, and save your own views until you understand theirs.",
+          "key": "telling dressed up as asking",
+          "source": "Humble Inquiry, Edgar H. Schein (2013)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-moneyball",
+      "topic": "Sport",
+      "title": "Win with what others miss",
+      "author": "Michael Lewis",
+      "added": "2026-12-06",
+      "ideas": [
+        {
+          "id": "2026-12-06-moneyball-1",
+          "title": "Find what the market undervalues",
+          "body": "With one of the smallest payrolls in baseball, the Oakland A's under Billy Beane could not outbid rich teams. So they looked for skills other clubs priced too low, such as a hitter's knack for getting on base. When you can't spend more, win by seeing value that others overlook.",
+          "key": "win by seeing value that others overlook",
+          "source": "Moneyball, Michael Lewis (2003)"
+        },
+        {
+          "id": "2026-12-06-moneyball-2",
+          "title": "Scouts trusted the eye too much",
+          "body": "Traditional scouts judged players on looks, body shape and how they seemed on the field. Lewis shows how those impressions often misled, while records of what players actually did told a truer story. Gut feel is useful, but check it against evidence before betting on it.",
+          "key": "check it against evidence before betting on it",
+          "source": "Moneyball, Michael Lewis (2003)"
+        },
+        {
+          "id": "2026-12-06-moneyball-3",
+          "title": "An edge doesn't last forever",
+          "body": "The A's drew on ideas that writer Bill James had pushed for years, ideas the baseball establishment had ignored. Once Oakland's success made the approach famous, richer teams copied it and the bargain faded. Any advantage built on others' blind spots shrinks as soon as they open their eyes.",
+          "key": "Any advantage built on others' blind spots shrinks",
+          "source": "Moneyball, Michael Lewis (2003)"
+        }
+      ]
     }
   ]
 }
