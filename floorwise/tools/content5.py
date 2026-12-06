@@ -2,7 +2,7 @@
 
 BATCH3C = [
 # ---------- Leading a store team ----------
-("Leadership", "first-break", "What great managers do", "Marcus Buckingham and Curt Coffman", [
+("Management", "first-break", "What great managers do", "Marcus Buckingham and Curt Coffman", [
  ("People leave managers",
   "Gallup's research found that the immediate manager matters more than pay or perks in whether people stay and perform.",
   "the immediate manager matters more than pay or perks", "First, Break All the Rules, Marcus Buckingham and Curt Coffman"),
@@ -13,7 +13,7 @@ BATCH3C = [
   "Tell people the result you want and let them find their own route. Focus on strengths rather than trying to fix every weakness.",
   "let them find their own route", "First, Break All the Rules, Marcus Buckingham and Curt Coffman"),
 ]),
-("Leadership", "one-minute-manager", "The one minute manager", "Ken Blanchard and Spencer Johnson", [
+("Management", "one-minute-manager", "The one minute manager", "Ken Blanchard and Spencer Johnson", [
  ("One-minute goals",
   "Agree a few clear goals, each short enough to read in a minute. People can't hit targets they don't understand.",
   "People can't hit targets they don't understand", "The One Minute Manager, Ken Blanchard and Spencer Johnson"),
@@ -24,7 +24,7 @@ BATCH3C = [
   "When something goes wrong, address it quickly and clearly, then remind the person you value them. Criticise the action, not the individual.",
   "Criticise the action, not the individual", "The One Minute Manager, Ken Blanchard and Spencer Johnson"),
 ]),
-("Leadership", "radical-candor", "Radical candor", "Kim Scott", [
+("Management", "radical-candor", "Radical candor", "Kim Scott", [
  ("Care and challenge",
   "Scott's model: care personally and challenge directly. Doing both is radical candor.",
   "care personally and challenge directly", "Radical Candor, Kim Scott"),
@@ -68,7 +68,7 @@ BATCH3C = [
   "Hand over control only as people gain the skills and understand the goals. Control without competence is chaos.",
   "Control without competence is chaos", "Turn the Ship Around!, L. David Marquet"),
 ]),
-("Leadership", "effective-manager", "The effective manager", "Mark Horstman", [
+("Management", "effective-manager", "The effective manager", "Mark Horstman", [
  ("Weekly one-on-ones",
   "Horstman recommends a 30-minute one-on-one with each direct report every week: their agenda first, then yours, then the future.",
   "their agenda first, then yours", "The Effective Manager, Mark Horstman"),
@@ -79,7 +79,7 @@ BATCH3C = [
   "Delegation is not dumping work. Hand over tasks that build someone's skills, and check in along the way.",
   "Delegation is not dumping work", "The Effective Manager, Mark Horstman"),
 ]),
-("Leadership", "who", "Hire the right people", "Geoff Smart and Randy Street", [
+("Management", "who", "Hire the right people", "Geoff Smart and Randy Street", [
  ("Write a scorecard first",
   "Before hiring, describe the outcomes the role must deliver and the behaviours that fit your culture. Then hire against it.",
   "Then hire against it", "Who: The A Method for Hiring, Geoff Smart and Randy Street"),
@@ -237,7 +237,7 @@ BATCH3C = [
 ]),
 
 # ---------- Becoming a manager ----------
-("Leadership", "making-of-a-manager", "Your first time managing", "Julie Zhuo", [
+("Management", "making-of-a-manager", "Your first time managing", "Julie Zhuo", [
  ("Management is about outcomes",
   "Zhuo defines a manager's job as getting better results from a group of people working together, not doing the work yourself.",
   "not doing the work yourself", "The Making of a Manager, Julie Zhuo"),
@@ -248,7 +248,7 @@ BATCH3C = [
   "Moving from doing to managing feels awkward. Ask for feedback early and often.",
   "Ask for feedback early and often", "The Making of a Manager, Julie Zhuo"),
 ]),
-("Leadership", "first-90-days", "The first 90 days", "Michael Watkins", [
+("Management", "first-90-days", "The first 90 days", "Michael Watkins", [
  ("Diagnose the situation",
   "Watkins' STARS model names five situations: start-up, turnaround, accelerated growth, realignment and sustaining success. Each needs a different approach.",
   "Each needs a different approach", "The First 90 Days, Michael Watkins"),
@@ -305,7 +305,7 @@ BATCH3C = [
   "Even well-meaning managers diminish when they rescue too quickly or always have an answer.",
   "rescue too quickly or always have an answer", "Multipliers, Liz Wiseman"),
 ]),
-("Leadership", "ideal-team-player", "The ideal team player", "Patrick Lencioni", [
+("Management", "ideal-team-player", "The ideal team player", "Patrick Lencioni", [
  ("Humble, hungry, smart",
   "Lencioni's ideal team player is humble, hungry and people-smart. Hire and develop for all three.",
   "humble, hungry and people-smart", "The Ideal Team Player, Patrick Lencioni"),
@@ -316,7 +316,7 @@ BATCH3C = [
   "Ask about times they put the team first, worked beyond their role and handled difficult colleagues.",
   "put the team first", "The Ideal Team Player, Patrick Lencioni"),
 ]),
-("Leadership", "death-by-meeting", "Meetings that work", "Patrick Lencioni", [
+("Management", "death-by-meeting", "Meetings that work", "Patrick Lencioni", [
  ("Different meetings, different jobs",
   "Lencioni recommends a daily five-minute check-in, a weekly tactical meeting, a monthly strategic meeting and a quarterly review.",
   "a daily five-minute check-in", "Death by Meeting, Patrick Lencioni"),
@@ -327,7 +327,7 @@ BATCH3C = [
   "Boring meetings avoid conflict. Raise the real issues so decisions get made.",
   "Raise the real issues so decisions get made", "Death by Meeting, Patrick Lencioni"),
 ]),
-("Leadership", "drive", "What really motivates people", "Daniel Pink", [
+("Management", "drive", "What really motivates people", "Daniel Pink", [
  ("Autonomy, mastery, purpose",
   "Pink argues people are driven by control over their work, getting better at something, and doing it for a reason that matters.",
   "control over their work, getting better at something", "Drive, Daniel Pink"),
@@ -340,7 +340,7 @@ BATCH3C = [
 ]),
 
 # ---------- Hard conversations and emotional intelligence ----------
-("Leadership", "crucial-conversations", "Crucial conversations", "Patterson, Grenny, McMillan and Switzler", [
+("Management", "crucial-conversations", "Crucial conversations", "Patterson, Grenny, McMillan and Switzler", [
  ("Start with heart",
   "Before a tough conversation, ask what you really want for yourself, for them and for the relationship.",
   "what you really want for yourself, for them and for the relationship", "Crucial Conversations, Patterson, Grenny, McMillan and Switzler"),
@@ -351,7 +351,7 @@ BATCH3C = [
   "Share what you saw before what you concluded, then ask for their view. \"You were late three times this week\" before \"You don't care.\"",
   "Share what you saw before what you concluded", "Crucial Conversations, Patterson, Grenny, McMillan and Switzler"),
 ]),
-("Leadership", "difficult-conversations", "Difficult conversations", "Douglas Stone, Bruce Patton and Sheila Heen", [
+("Management", "difficult-conversations", "Difficult conversations", "Douglas Stone, Bruce Patton and Sheila Heen", [
  ("Three conversations in one",
   "Every difficult conversation contains a dispute about what happened, a set of feelings and a question of identity.",
   "a dispute about what happened, a set of feelings and a question of identity", "Difficult Conversations, Douglas Stone, Bruce Patton and Sheila Heen"),
@@ -362,7 +362,7 @@ BATCH3C = [
   "Ask how each person contributed to the problem. It moves the talk from fault to fixing.",
   "from fault to fixing", "Difficult Conversations, Douglas Stone, Bruce Patton and Sheila Heen"),
 ]),
-("Leadership", "thanks-feedback", "Receive feedback well", "Douglas Stone and Sheila Heen", [
+("Management", "thanks-feedback", "Receive feedback well", "Douglas Stone and Sheila Heen", [
  ("Three triggers",
   "Feedback stings when we think it's wrong, when we doubt the person giving it, or when it shakes our sense of who we are.",
   "when it shakes our sense of who we are", "Thanks for the Feedback, Douglas Stone and Sheila Heen"),

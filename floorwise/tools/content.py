@@ -91,7 +91,7 @@ BUILTIN = {
   "Situational crime prevention aims to make theft harder rather than only punishing it: clear sightlines, fewer blind spots, and tidy shelves where gaps are obvious.",
   "make theft harder rather than only punishing it", "Situational crime prevention, Ronald V. Clarke"),
 ]),
-"lead": ("Leadership", "The good jobs strategy", "Zeynep Ton", [
+"lead": ("Management", "The good jobs strategy", "Zeynep Ton", [
  ("Cheap labour can be expensive",
   "Ton studied retailers such as Costco, Mercadona, QuikTrip and Trader Joe's, which invest more in their staff and still keep prices low. Well-paid, well-trained teams make fewer mistakes and sell more.",
   "make fewer mistakes and sell more", "The Good Jobs Strategy, Zeynep Ton"),
@@ -216,7 +216,7 @@ WEEKLY = [
   "Shrink is usually split between shoplifting, employee theft, process and paperwork errors, and vendor fraud. Surveys such as the NRF's tend to find theft the biggest share, but errors are often the easiest to fix.",
   "errors are often the easiest to fix", "National Retail Security Survey, National Retail Federation"),
 ]),
-("2026-10-11", "huddle", "Leadership", "Lead the shift", "Sam Walton, Ken Blanchard and Spencer Johnson", [
+("2026-10-11", "huddle", "Management", "Lead the shift", "Sam Walton, Ken Blanchard and Spencer Johnson", [
  ("Huddle every shift",
   "Five minutes covering yesterday's results, today's goal and one focus point aligns a team better than a long monthly meeting.",
   "aligns a team better than a long monthly meeting", "Retail management practice"),
@@ -326,7 +326,7 @@ WEEKLY = [
   "Deliveries, rubbish removal and staff exits are common routes for stock to leave unseen. Check them as carefully as the front door.",
   "as carefully as the front door", "Loss prevention practice"),
 ]),
-("2026-11-20", "stay", "Leadership", "Build a team people stay in", "Zeynep Ton and Joan C. Williams", [
+("2026-11-20", "stay", "Management", "Build a team people stay in", "Zeynep Ton and Joan C. Williams", [
  ("Turnover costs more than it looks",
   "Every leaver means hiring, training and weeks of lower productivity, and the store loses what that person knew about its customers and stock.",
   "what that person knew about its customers and stock", "The Good Jobs Strategy, Zeynep Ton"),

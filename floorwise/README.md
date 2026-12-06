@@ -15,7 +15,7 @@ python3 tools/build.py
 The script checks every read and writes `reads.json`. Built-in reads (`BUILTIN`) are written into `index.html` so the app still works if `reads.json` can't load. New reads show under **New this week** for 7 days after their `added` date.
 
 Rules the build enforces:
-- `topic` must be one of: Store Ops, Inventory, Visual Merch, Buying, Retail Math, Customer, Selling, Psychology, Loss Prevention, Supply Chain, Strategy, Stories, Leadership, Coaching.
+- `topic` must be one of: Store Ops, Inventory, Visual Merch, Buying, Retail Math, Customer, Selling, Psychology, Loss Prevention, Supply Chain, Strategy, Stories, Management, Leadership, Coaching.
 - Every id is unique. Read ids are `<added>-<slug>`; idea ids are `<read id>-<n>`.
 - `key` (the highlighted phrase) must match words in the body exactly.
 - Bodies are 1 to 4 sentences, at most 400 characters.

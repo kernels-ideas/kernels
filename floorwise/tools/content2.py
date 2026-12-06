@@ -299,7 +299,7 @@ BATCH2 = [
   "Walton urged controlling costs better than competitors and going the other way when everyone does the same thing. Ignore the conventional wisdom, he said, if you have a better way.",
   "going the other way when everyone does the same thing", "Made in America, Sam Walton"),
 ]),
-("2026-07-25", "staffing-pays", "Leadership", "Staffing is an investment", "Marshall Fisher, Santiago Gallino and Serguei Netessine", [
+("2026-07-25", "staffing-pays", "Management", "Staffing is an investment", "Marshall Fisher, Santiago Gallino and Serguei Netessine", [
  ("Cutting hours can cut sales",
   "Labour costs are easy to see; the sales lost to an understaffed floor are not. That makes payroll the first thing cut and often the wrong one.",
   "the sales lost to an understaffed floor are not", "Setting Retail Staffing Levels, Fisher, Gallino and Netessine (2021)"),
@@ -310,7 +310,7 @@ BATCH2 = [
   "The stores that gained most had high demand, nearby competitors and experienced managers. Add hours where the evidence says they pay, not evenly everywhere.",
   "Add hours where the evidence says they pay", "Setting Retail Staffing Levels, Fisher, Gallino and Netessine (2021)"),
 ]),
-("2026-07-27", "hire", "Leadership", "Hire for attitude", "Herb Kelleher and retail practice", [
+("2026-07-27", "hire", "Management", "Hire for attitude", "Herb Kelleher and retail practice", [
  ("Hire for attitude, train for skill",
   "Southwest Airlines' Herb Kelleher popularised the idea that you can teach someone the till, but not how to care about customers. Look for warmth and reliability first.",
   "Look for warmth and reliability first", "Southwest Airlines, Herb Kelleher"),
@@ -321,7 +321,7 @@ BATCH2 = [
   "New starters decide quickly whether a job is worth staying in. A planned first week, a buddy and a check-in at the end of it cut early leavers.",
   "cut early leavers", "Retail management practice"),
 ]),
-("2026-07-29", "coach-floor", "Leadership", "Coach on the floor", "Retail practice", [
+("2026-07-29", "coach-floor", "Management", "Coach on the floor", "Retail practice", [
  ("Coach in the moment",
   "Feedback given on the shop floor, straight after something happens, is remembered far better than a note in a monthly review.",
   "remembered far better than a note in a monthly review", "Retail management practice"),

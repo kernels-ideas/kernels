@@ -13,7 +13,8 @@ from content5 import BATCH3C  # noqa: E402
 import datetime as _dt
 # Book reads have no fixed date: mix them across topics, then date them one a day back from 2026-05-31.
 _books, _by = [], {}
-for r in BATCH3A + BATCH3B + BATCH3C: _by.setdefault(r[0], []).append(r)
+# Management was split out of Leadership later; group it as Leadership here so read dates (and ids) stay the same.
+for r in BATCH3A + BATCH3B + BATCH3C: _by.setdefault("Leadership" if r[0] == "Management" else r[0], []).append(r)
 while any(_by.values()):
     for t in list(_by):
         if _by[t]: _books.append(_by[t].pop(0))
