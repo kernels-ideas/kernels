@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Floorwise is a pocket library for retail. Store operations, inventory control, visual merchandising, buying, retail math and leadership, distilled into bite-sized cards you can read in a minute. Pick your topics, swipe through short reads, save what sticks and get a new idea every day.">
+<meta property="og:title" content="Floorwise: retail know-how in bite-sized cards">
+<meta property="og:description" content="The best ideas in retail operations, merchandising and management, a few minutes a day.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#060912">
+<title>Floorwise</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%278%27%20fill=%27%23060912%27/%3E%3Cpath%20d=%27M9%2019C5%2019%204%2014%207%2013C6%209%2010%206%2014%208C16%204%2022%204%2024%208C28%207%2030%2010%2029%2013C32%2014%2031%2019%2028%2019C27%2022%2023%2022%2022%2021C20%2023%2015%2023%2014%2021C12%2022%2010%2021%209%2019Z%27%20fill=%27none%27%20stroke=%27%235ef2ff%27%20stroke-width=%271.8%27%20stroke-linejoin=%27round%27/%3E%3Cpath%20d=%27M11%2015L15%2011L19%2015L24%2012%27%20fill=%27none%27%20stroke=%27%23f472b6%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27/%3E%3Ccircle%20cx=%279%27%20cy=%2725%27%20r=%272%27%20fill=%27%235ef2ff%27/%3E%3Ccircle%20cx=%275.5%27%20cy=%2728.5%27%20r=%271.2%27%20fill=%27%235ef2ff%27/%3E%3C/svg%3E">
+<style>html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a phone-shaped app column with a bottom tab bar; each "read" is a stack of colour-coded idea cards you swipe through like stories */
+:root {
+  --bg: #f1f3f6;
+  --surface: #ffffff;
+  --ink: #14191f;
+  --muted: #5d6773;
+  --line: #dde2e8;
+  --accent: #14191f;
+  --accent-ink: #ffffff;
+  --mark: rgba(255,255,255,.75);
+  --good: #1d8a5b;
+  --danger: #b23a3a;
+  --shadow: 0 1px 2px rgba(20,25,31,.06), 0 8px 24px rgba(20,25,31,.07);
+  --card-ink: #111418;
+  --t-store-ops: #ffd166; --t-inventory: #7fdcd0; --t-visual-merch: #f2b5d4; --t-buying: #c9b6f2;
+  --t-retail-math: #9dc3ff; --t-customer: #ffa8a0; --t-selling: #f4a261; --t-loss-prevention: #b5d0d9;
+  --t-leadership: #a8e6b8; --t-supply-chain: #d4e77a; --t-psychology: #c7d3f5; --t-strategy: #e0c9a6;
+  --t-stories: #f6c89f; --t-coaching: #9fd8f0; --t-yours: #e9e4d8;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1116; --surface: #171d25; --ink: #e8edf2; --muted: #95a0ad; --line: #27303b;
+  --accent: #e8edf2; --accent-ink: #0d1116; --good: #4cc38f; --danger: #f07a7a;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1116; --surface: #171d25; --ink: #e8edf2; --muted: #95a0ad; --line: #27303b;
+  --accent: #e8edf2; --accent-ink: #0d1116; --good: #4cc38f; --danger: #f07a7a;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.app { max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px calc(96px + env(safe-area-inset-bottom, 0px)); }
+.view[hidden] { display: none; }
+
+/* Bottom tab bar */
+nav.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+nav.bar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+nav.bar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 0 8px; text-decoration: none; color: var(--muted); font-size: .72rem; font-weight: 600; }
+nav.bar a[aria-current="page"] { color: var(--ink); }
+nav.bar a.create svg { background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 3px; width: 30px; height: 26px; }
+
+/* Shared bits */
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.top h1 { font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; margin: 0; margin-right: auto; line-height: 1.1; }
+.pill { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); box-shadow: var(--shadow); border-radius: 999px; padding: 5px 11px 5px 8px; font-weight: 600; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.pill svg { width: 18px; height: 18px; color: #f08a24; }
+h2.sec { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; margin: 26px 0 10px; display: flex; align-items: baseline; gap: 8px; }
+h2.sec small { font-family: var(--f-body); font-weight: 500; color: var(--muted); font-size: .85rem; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 16px; font-weight: 600; font-size: .92rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.small { padding: 6px 12px; font-size: .85rem; border-radius: 10px; }
+.btn.danger { color: var(--danger); }
+.btn:disabled { opacity: .4; cursor: default; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 13px; font-size: .88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.chip .sw { width: 10px; height: 10px; border-radius: 50%; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.empty { text-align: center; color: var(--muted); padding: 32px 16px; border: 1.5px dashed var(--line); border-radius: 16px; }
+.empty strong { display: block; color: var(--ink); font-family: var(--f-display); font-size: 1.1rem; margin-bottom: 4px; }
+
+/* Goal bar */
+.goalbox { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: grid; gap: 8px; }
+.goalbox .row { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 600; }
+.goalbox .row span:last-child { font-family: var(--f-mono); font-weight: 500; color: var(--muted); }
+.track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--good); border-radius: 99px; transition: width .3s; }
+
+/* Idea of the day */
+.iod { border-radius: 22px; padding: 22px 22px 16px; color: var(--card-ink); display: grid; gap: 10px; position: relative; }
+.eyebrow { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.iod h3 { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; line-height: 1.12; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.iod p { margin: 0; }
+.iod .foot { display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(17,20,24,.15); padding-top: 10px; margin-top: 4px; }
+.iod .foot .src { font-size: .85rem; opacity: .75; margin-right: auto; min-width: 0; }
+.ib { border: 0; background: rgba(255,255,255,.55); color: var(--card-ink); width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; }
+.ib[aria-pressed="true"] { background: var(--card-ink); color: #fff; }
+.ib svg.i { width: 19px; height: 19px; }
+.ib[aria-pressed="true"] svg.i { fill: currentColor; }
+mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Read covers */
+.reads { display: grid; gap: 12px; }
+.read { text-align: left; border: 0; border-radius: 20px; padding: 0; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); display: grid; grid-template-columns: 104px 1fr; min-height: 128px; }
+.read .cover { color: var(--card-ink); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.read .cover b { font-family: var(--f-display); font-weight: 800; font-size: 2.2rem; line-height: 1; }
+.read .cover span { font-family: var(--f-mono); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
+.read .cover::after { content: ""; position: absolute; width: 90px; height: 90px; border-radius: 50%; right: -36px; top: -30px; background: rgba(255,255,255,.35); }
+.read .info { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.read .info .t { font-family: var(--f-display); font-weight: 700; font-size: 1.08rem; line-height: 1.2; letter-spacing: -.01em; }
+.read .info .a { font-size: .85rem; color: var(--muted); }
+.read .info .m { margin-top: auto; font-family: var(--f-mono); font-size: .72rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.read .info .m .track { flex: 1; height: 5px; }
+.read .info .m .fin { color: var(--good); }
+
+/* Explore */
+.search { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 0 14px; margin-bottom: 16px; }
+.search input { border: 0; background: transparent; padding: 12px 0; width: 100%; outline: none; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tile { border: 0; border-radius: 14px; padding: 10px 12px; text-align: left; color: var(--card-ink); min-height: 58px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; outline-offset: 3px; cursor: pointer; }
+.tile b { font-family: var(--f-display); font-weight: 700; font-size: 1rem; }
+#exList { scroll-margin-top: 12px; }
+.back { border: 0; background: var(--ink); color: var(--bg, #fff); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .8rem; margin-left: auto; cursor: pointer; }
+.tile span { font-family: var(--f-mono); font-size: .7rem; opacity: .7; }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.irow { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 10px 12px; text-align: left; border: 0; width: 100%; }
+.irow .sq { width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; color: var(--card-ink); }
+.irow .tx { min-width: 0; flex: 1; }
+.irow .tx b { display: block; font-weight: 600; line-height: 1.25; }
+.irow .tx span { font-size: .82rem; color: var(--muted); }
+.list { display: grid; gap: 8px; }
+
+/* Library */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 12px; }
+.stat .v { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .k { font-size: .78rem; color: var(--muted); }
+.settings { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; display: grid; gap: 12px; }
+.settings .line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 10px; font-family: var(--f-mono); }
+.stepper button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); padding: 0; }
+.rowbtns { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+.inline { display: flex; gap: 8px; margin: 8px 0; align-items: center; flex-wrap: wrap; }
+.inline input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+
+/* Create */
+form.write { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 14px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-weight: 600; font-size: .9rem; }
+.field .hint { font-size: .8rem; color: var(--muted); }
+.field input, .field select, .field textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+.field textarea { min-height: 120px; resize: vertical; }
+.counter { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); text-align: right; }
+.counter.over { color: var(--danger); }
+
+/* Reader */
+.reader { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+.reader[hidden] { display: none; }
+.reader .rin { max-width: 520px; width: 100%; margin: 0 auto; flex: 1; display: flex; flex-direction: column; min-height: 0; padding-block: 10px 12px; gap: 10px; }
+.segs { display: flex; gap: 4px; }
+.segs i { flex: 1; height: 4px; border-radius: 9px; background: var(--line); }
+.segs i.on { background: var(--ink); }
+.rhead { display: flex; align-items: center; gap: 10px; }
+.rhead .rt { flex: 1; min-width: 0; }
+.rhead .rt b { display: block; font-family: var(--f-display); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rhead .rt span { font-size: .8rem; color: var(--muted); }
+.x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow); display: grid; place-items: center; }
+.stage { flex: 1; min-height: 0; position: relative; touch-action: pan-y; user-select: none; }
+.icard { position: absolute; inset: 0; border-radius: 26px; color: var(--card-ink); padding: 26px 24px 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; transition: transform .25s ease, opacity .25s; }
+.icard.drag { transition: none; }
+.icard .num { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; display: flex; justify-content: space-between; }
+.icard h3 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.6rem, 6.5vw, 2.1rem); line-height: 1.08; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.icard p { font-size: 1.1rem; line-height: 1.55; margin: 0; }
+.icard .src { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(17,20,24,.15); font-size: .88rem; opacity: .8; }
+.icard.end { align-items: flex-start; justify-content: center; }
+.icard.end .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.icard.end .btn { border-color: transparent; }
+.icard.end .btn.primary { background: var(--card-ink); color: #fff; }
+.icard.end .btn:not(.primary) { background: rgba(255,255,255,.6); color: var(--card-ink); }
+.rfoot { display: flex; align-items: center; gap: 8px; }
+.rfoot .nav { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+.rfoot .nav:disabled { opacity: .35; cursor: default; }
+.rfoot .mid { flex: 1; display: flex; justify-content: center; gap: 8px; }
+.act { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 10px 16px; font-weight: 600; font-size: .9rem; }
+.act[aria-pressed="true"] svg.i { fill: currentColor; }
+.hint-swipe { text-align: center; font-size: .78rem; color: var(--muted); }
+
+/* Onboarding */
+.onboard { position: fixed; inset: 0; z-index: 40; overflow-y: auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); color: #e6f4ff; color-scheme: dark;
+  background: radial-gradient(90% 50% at 50% 0%, rgba(56,120,255,.20) 0%, rgba(120,60,255,.08) 45%, transparent 75%), linear-gradient(180deg, #060912 0%, #03050b 100%); }
+.onboard::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .3;
+  background-image: linear-gradient(rgba(94,242,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(94,242,255,.07) 1px, transparent 1px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 60%); mask-image: linear-gradient(180deg, #000 0%, transparent 60%); }
+.onboard[hidden] { display: none; }
+.onboard .in { position: relative; max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 32px; display: grid; gap: 18px; }
+.onboard .eyebrow { color: #8fd9ff; letter-spacing: .22em; opacity: .85; }
+.onboard h1 { font-family: var(--f-display); font-weight: 800; font-size: 2.1rem; line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  background: linear-gradient(90deg, #5ef2ff 0%, #a78bfa 60%, #f472b6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.onboard p { color: #9fb3c8; margin: 0; }
+.onboard .foot { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-top: 6px; }
+.onboard .btn { background: rgba(255,255,255,.04); border: 1px solid rgba(143,217,255,.3); color: #cfe9ff; border-radius: 999px; padding: 10px 18px; }
+.onboard .btn.primary { border-color: rgba(94,242,255,.8); color: #e9fbff; background: linear-gradient(90deg, rgba(94,242,255,.2), rgba(167,139,250,.25));
+  box-shadow: 0 0 0 4px rgba(94,242,255,.08), 0 0 22px rgba(94,242,255,.35), inset 0 0 12px rgba(94,242,255,.2); }
+.onboard .btn.primary:disabled { opacity: .45; box-shadow: none; cursor: default; }
+
+/* Cover: a glowing cloud of neurons with signals running through it */
+.kcover { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; color: #e6f4ff;
+  background: radial-gradient(90% 60% at 50% 38%, rgba(56,120,255,.22) 0%, rgba(120,60,255,.10) 40%, transparent 70%), linear-gradient(180deg, #060912 0%, #03050b 100%);
+  padding: max(24px, env(safe-area-inset-top, 0px)) 16px max(24px, env(safe-area-inset-bottom, 0px)); transition: opacity .5s ease; }
+.kcover::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background-image: linear-gradient(rgba(94,242,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(94,242,255,.07) 1px, transparent 1px);
+  background-size: 28px 28px; -webkit-mask-image: radial-gradient(70% 55% at 50% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(70% 55% at 50% 40%, #000 30%, transparent 75%); }
+.kcover.gone { opacity: 0; pointer-events: none; }
+.kcover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 38%, #bff8ff 0%, rgba(94,242,255,.5) 25%, transparent 60%); opacity: 0; transition: opacity .5s ease; }
+.kcover.boom::after { opacity: .9; }
+.cv-in { position: relative; display: grid; justify-items: center; gap: 18px; width: 100%; max-width: 440px; }
+.brain { position: relative; width: min(88vw, 380px); aspect-ratio: 300 / 240; cursor: pointer; outline-offset: 8px; transition: transform .9s cubic-bezier(.5,0,.2,1), filter .9s; }
+.brain canvas { width: 100%; height: 100%; display: block; }
+.brain:focus-visible { outline: none; }
+.kcover.boom .brain { transform: scale(1.18); filter: brightness(1.6) saturate(1.3); }
+.cv-title { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 11vw, 3rem); letter-spacing: .28em; padding-left: .28em; line-height: 1;
+  background: linear-gradient(90deg, #5ef2ff 0%, #a78bfa 55%, #f472b6 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(94,242,255,.35)); }
+.cv-sub { margin: -8px 0 0; font-family: var(--f-mono); font-size: .66rem; letter-spacing: .22em; color: #8fd9ff; opacity: .8; text-align: center; }
+.cv-tag { margin: 0; text-align: center; font-family: var(--f-display); font-size: 1.1rem; line-height: 1.3; max-width: 24ch; color: #dceaff; text-wrap: balance; }
+.cv-btn { position: relative; border: 1px solid rgba(94,242,255,.7); border-radius: 999px; padding: 12px 26px; font-weight: 700; letter-spacing: .04em;
+  background: linear-gradient(90deg, rgba(94,242,255,.18), rgba(167,139,250,.22)); color: #e9fbff; display: inline-flex; gap: 8px; align-items: center;
+  box-shadow: 0 0 0 4px rgba(94,242,255,.08), 0 0 24px rgba(94,242,255,.35), inset 0 0 12px rgba(94,242,255,.25); animation: cvpulse 2.4s ease-in-out infinite; }
+.cv-btn:focus-visible { outline: 2px solid #5ef2ff; outline-offset: 4px; }
+@keyframes cvpulse { 50% { box-shadow: 0 0 0 8px rgba(94,242,255,.04), 0 0 36px rgba(167,139,250,.45), inset 0 0 14px rgba(94,242,255,.35); } }
+.cv-signin { margin-top: 6px; background: none; border: 0; color: #8ea3bd; font-size: .86rem; padding: 8px 12px; }
+.cv-signin .hl { color: #e6f4ff; font-weight: 700; }
+.cv-signin { max-width: 300px; line-height: 1.45; }
+.cv-signin b { color: #8fe9ff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.cv-hint { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .18em; color: #8fd9ff; opacity: .5; margin: -6px 0 0; }
+@media (prefers-reduced-motion: reduce) { .brain, .kcover, .kcover::after { transition: none; } .cv-btn { animation: none; } }
+
+/* Library picker: topics as glowing data cells on light rails */
+.shelves { display: grid; gap: 30px; margin-top: 8px; }
+.shelf-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; padding: 0 4px; position: relative; }
+.shelf-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #5ef2ff 15%, #a78bfa 50%, #f472b6 85%, transparent); box-shadow: 0 0 12px rgba(94,242,255,.7), 0 0 28px rgba(167,139,250,.4); }
+.spine { --c: #5ef2ff; position: relative; border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); border-radius: 10px; padding: 10px 0 8px; color: var(--c);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, transparent), rgba(8,12,22,.85) 70%);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 25%, transparent), inset 0 0 10px color-mix(in srgb, var(--c) 12%, transparent);
+  transition: transform .22s cubic-bezier(.3,.7,.3,1.3), box-shadow .25s, background .25s, color .25s; }
+.spine::before { content: ""; position: absolute; left: 50%; top: 8px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); opacity: .5; }
+.spine .nm { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-display); font-weight: 700; font-size: .82rem; letter-spacing: .04em; margin-top: 14px; white-space: nowrap; text-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); }
+.spine .n { font-family: var(--f-mono); font-size: .62rem; opacity: .75; }
+.spine[aria-pressed="true"] { transform: translateY(-14px); color: #061018; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 65%, #0b1020));
+  box-shadow: 0 0 0 1px var(--c), 0 0 22px var(--c), 0 0 46px color-mix(in srgb, var(--c) 45%, transparent); }
+.spine[aria-pressed="true"] .nm { text-shadow: none; }
+.spine[aria-pressed="true"]::before { opacity: 1; background: #fff; box-shadow: 0 0 10px #fff; }
+.spine[aria-pressed="true"]::after { content: "✓"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: #061018; color: var(--c); border: 1px solid var(--c); box-shadow: 0 0 10px var(--c); font-size: .7rem; display: grid; place-items: center; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .spine { transition: none; } }
+
+/* Dialog */
+dialog { border: 0; border-radius: 20px; padding: 0; width: min(420px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(10,15,22,.5); }
+.dlg { padding: 20px; display: grid; gap: 12px; }
+.dlg h2 { font-family: var(--f-display); margin: 0; font-size: 1.25rem; }
+.dlg .sub { color: var(--muted); font-size: .9rem; margin-top: -6px; }
+.pick { display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.pick label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg); cursor: pointer; font-weight: 500; }
+.pick label span.c { margin-left: auto; font-family: var(--f-mono); font-size: .75rem; color: var(--muted); }
+.pick input { accent-color: var(--ink); width: 18px; height: 18px; }
+.newrow { display: flex; gap: 8px; }
+.newrow input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(16px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 500; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 380px) { .read { grid-template-columns: 84px 1fr; } .act .t { display: none; } }
+
+/* ===== Neon theme: the whole app matches the neural cover ===== */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #060912; --surface: #0d1526; --ink: #e6f4ff; --muted: #8ea3bd; --line: rgba(120,200,255,.16);
+  --accent: #5ef2ff; --accent-ink: #03121a; --good: #5ef2ff; --danger: #ff7a9a; --mark: rgba(94,242,255,.22);
+  --shadow: 0 0 0 1px rgba(120,200,255,.10), 0 10px 30px rgba(0,0,0,.45);
+  --card-ink: #eaf6ff; --neon: linear-gradient(90deg, #5ef2ff 0%, #a78bfa 55%, #f472b6 100%);
+  color-scheme: dark;
+}
+html { background: #060912; }
+body { background: radial-gradient(90% 45% at 50% -8%, rgba(56,120,255,.20), transparent 70%), radial-gradient(70% 40% at 110% 105%, rgba(167,139,250,.12), transparent 70%), #060912; min-height: 100vh; }
+.neuro { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .75; }
+.neuro canvas { display: block; }
+@keyframes sig { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -145; } }
+.grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .28;
+  background-image: linear-gradient(rgba(94,242,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(94,242,255,.07) 1px, transparent 1px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%); mask-image: linear-gradient(180deg, #000, transparent 55%); }
+.app { position: relative; z-index: 1; }
+
+/* Brand header */
+.brand { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.brand svg { width: 34px; height: 28px; filter: drop-shadow(0 0 6px rgba(94,242,255,.6)); }
+.brand b { font-family: var(--f-display); font-weight: 800; letter-spacing: .26em; font-size: .9rem; background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand .live { margin-left: auto; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .16em; color: #8fd9ff; opacity: .75; display: inline-flex; align-items: center; gap: 6px; }
+.brand .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5ef2ff; box-shadow: 0 0 8px #5ef2ff; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.brand .bpulse, .nudge-ico .bpulse { stroke-dasharray: 5 40; animation: sig 2.6s linear infinite; }
+
+/* Headings and chrome */
+.top h1 { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2.sec { color: #dff1ff; }
+h2.sec::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #5ef2ff; box-shadow: 0 0 8px #5ef2ff; align-self: center; }
+.pill { background: rgba(255,255,255,.04); border: 1px solid var(--line); box-shadow: 0 0 14px rgba(240,138,36,.15); }
+nav.bar { background: rgba(6,9,18,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid rgba(94,242,255,.18); box-shadow: 0 -10px 30px rgba(0,0,0,.4); }
+nav.bar a[aria-current="page"] { color: #5ef2ff; text-shadow: 0 0 10px rgba(94,242,255,.6); }
+nav.bar a[aria-current="page"] svg { filter: drop-shadow(0 0 6px rgba(94,242,255,.7)); }
+nav.bar a.create svg { background: var(--neon); color: #03121a; box-shadow: 0 0 14px rgba(94,242,255,.5); }
+.btn { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--ink); }
+.btn.primary { border-color: rgba(94,242,255,.8); color: #e9fbff; background: linear-gradient(90deg, rgba(94,242,255,.22), rgba(167,139,250,.28)); box-shadow: 0 0 18px rgba(94,242,255,.3), inset 0 0 10px rgba(94,242,255,.2); }
+.chip { background: rgba(255,255,255,.04); border-color: var(--line); }
+.chip[aria-pressed="true"] { background: rgba(94,242,255,.18); color: #e9fbff; border-color: #5ef2ff; box-shadow: 0 0 12px rgba(94,242,255,.35); }
+.back { background: rgba(94,242,255,.15); color: #e9fbff; border: 1px solid rgba(94,242,255,.6); box-shadow: 0 0 12px rgba(94,242,255,.3); }
+.goalbox, .stat, .settings, form.write, .search, .irow, .read { background: linear-gradient(160deg, rgba(20,32,58,.78), rgba(10,16,30,.82)); border: 1px solid var(--line); box-shadow: 0 8px 26px rgba(0,0,0,.35); }
+.track { background: rgba(255,255,255,.07); }
+.track i { background: var(--neon); box-shadow: 0 0 10px rgba(94,242,255,.6); }
+.stat .v { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.field input, .field select, .field textarea, .inline input, .stepper button, .pick label { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--ink); }
+.empty { border-color: rgba(94,242,255,.25); }
+dialog { background: #0d1526; border: 1px solid rgba(94,242,255,.25); box-shadow: 0 0 40px rgba(94,242,255,.15), 0 20px 60px rgba(0,0,0,.6); }
+dialog::backdrop { background: rgba(3,5,11,.7); }
+.toast { background: #0d1526; color: #e9fbff; border: 1px solid rgba(94,242,255,.5); box-shadow: 0 0 18px rgba(94,242,255,.3); }
+.segs i { background: rgba(255,255,255,.1); }
+.segs i.on { background: #5ef2ff; box-shadow: 0 0 8px #5ef2ff; }
+.reader { background: radial-gradient(90% 45% at 50% -8%, rgba(56,120,255,.18), transparent 70%), #060912; }
+.x, .rfoot .nav, .act { background: rgba(255,255,255,.05); border: 1px solid var(--line); box-shadow: none; color: var(--ink); }
+.act[aria-pressed="true"] { color: #5ef2ff; border-color: rgba(94,242,255,.6); box-shadow: 0 0 12px rgba(94,242,255,.3); }
+
+/* Topic-coloured cards become dark glass that glows in the topic colour */
+.iod, .read .cover, .tile, .irow .sq, .icard {
+  --c: #5ef2ff;
+  background: radial-gradient(130% 90% at 0% 0%, color-mix(in srgb, var(--c) 24%, transparent), transparent 62%), linear-gradient(160deg, rgba(18,28,52,.96), rgba(7,11,22,.97));
+  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--c) 16%, transparent), inset 0 0 22px color-mix(in srgb, var(--c) 7%, transparent);
+  color: var(--card-ink); }
+.iod .eyebrow, .icard .num, .icard .eyebrow, .tile span, .read .cover span { color: var(--c); opacity: 1; }
+.iod h3, .icard h3 { text-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); }
+.iod .foot, .icard .src { border-top-color: rgba(255,255,255,.1); }
+.iod mark, .icard mark { background: color-mix(in srgb, var(--c) 26%, transparent); color: #fff; box-shadow: 0 0 10px color-mix(in srgb, var(--c) 25%, transparent); }
+.ib { background: rgba(255,255,255,.07); color: var(--card-ink); border: 1px solid rgba(255,255,255,.12); }
+.ib[aria-pressed="true"] { background: var(--c); color: #061018; border-color: var(--c); }
+.read .cover { border: 0; border-right: 1px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius: 0; box-shadow: none; }
+.read .cover b { color: var(--c); text-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); }
+.read .cover::after { background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--c), 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
+.irow .sq { color: var(--c); border-radius: 10px; box-shadow: none; }
+.icard.end .btn.primary { background: var(--neon); color: #03121a; border: 0; box-shadow: 0 0 18px rgba(94,242,255,.4); }
+.icard.end .btn:not(.primary) { background: rgba(255,255,255,.07); color: var(--ink); border: 1px solid var(--line); }
+
+/* Book and author links on idea cards */
+.links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.links a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--c, #5ef2ff); font-size: .82rem; font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--c, #5ef2ff) 55%, transparent); border-radius: 999px; padding: 6px 12px; background: color-mix(in srgb, var(--c, #5ef2ff) 10%, transparent); }
+.links a svg.i { width: 15px; height: 15px; }
+.links a:active { background: color-mix(in srgb, var(--c, #5ef2ff) 25%, transparent); }
+@media (prefers-reduced-motion: reduce) { .brand .bpulse, .brand .live::before { animation: none; } }
+.legal{margin:28px 4px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.legal p{margin:0 0 6px}.legal p:first-child{color:var(--ink);opacity:.8;letter-spacing:.04em}
+/* 7-day level-up */
+dialog.mile { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0; background: #060912; color: #e6f4ff; }
+dialog.mile::backdrop { background: #060912; }
+.lvl { position: absolute; inset: 0; overflow: hidden; background: #060912; color: #e6f4ff; z-index: 60; }
+.lvl canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lvl-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 12px; padding: 24px 24px max(36px, env(safe-area-inset-bottom)); }
+.lvl-num { display: grid; line-height: 1; margin-bottom: 4px; }
+.lvl-num b { height: 6.4rem; display: flex; align-items: flex-end; justify-content: center; }
+.lvl-num b { font-family: var(--f-display); font-weight: 800; font-size: 3.2rem; color: #5ef2ff; opacity: .55; transition: font-size .45s cubic-bezier(.2,1.6,.4,1), opacity .3s; text-shadow: 0 0 18px rgba(94,242,255,.5); }
+.lvl.burst .lvl-num b { font-size: 6.2rem; opacity: 1; color: transparent; background: linear-gradient(90deg, #f472b6, #fbbf24 60%, #fde68a); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 0 22px rgba(251,191,36,.55)); }
+.lvl-num span { font-family: var(--f-mono); font-size: .76rem; letter-spacing: .26em; text-transform: uppercase; color: #8fd9ff; margin-top: 8px; }
+.lvl.burst .lvl-num span { color: #fde68a; }
+.lvl-msg, .lvl-go, .lvl-later { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+.lvl.settle .lvl-msg, .lvl.settle .lvl-go, .lvl.settle .lvl-later { opacity: 1; transform: none; }
+.lvl.settle .lvl-go { transition-delay: .15s; } .lvl.settle .lvl-later { transition-delay: .3s; }
+.lvl-msg h2 { font-family: var(--f-display); font-size: 1.55rem; margin: 0 0 6px; }
+.lvl-msg p { margin: 0 auto; max-width: 320px; color: #c4d2e4; line-height: 1.5; }
+.lvl-go { width: min(320px, 100%); padding: 14px 18px; border-radius: 999px; font-weight: 700; font-size: 1rem; color: #1a1205; border: 0;
+  background: linear-gradient(90deg, #f472b6, #fbbf24); box-shadow: 0 0 26px rgba(251,191,36,.45); margin-top: 6px; }
+.lvl-later { background: none; border: 0; color: #8ea3bd; font-size: .9rem; padding: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.lvl-tag { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #1a1205; background: linear-gradient(90deg, #fbbf24, #fde68a);
+  padding: 5px 12px; border-radius: 999px; box-shadow: 0 0 16px rgba(251,191,36,.5); opacity: 0; transform: scale(.8); transition: opacity .4s .1s, transform .4s .1s cubic-bezier(.2,1.6,.4,1); }
+.lvl.settle .lvl-tag { opacity: 1; transform: none; }
+/* Streak bar on Home, days 3 to 6 */
+.sbar { margin: 2px 0 14px; padding: 12px 14px; border-radius: 16px; display: grid; gap: 8px;
+  background: linear-gradient(135deg, rgba(94,242,255,.08), rgba(251,191,36,.07)); border: 1px solid rgba(94,242,255,.22); box-shadow: 0 0 18px rgba(94,242,255,.08); }
+.sb-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; font-size: .93rem; }
+.sb-brain { width: 32px; height: 27px; flex: none; filter: drop-shadow(0 0 6px rgba(251,191,36,.55)); }
+.sb-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+.sb-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5ef2ff, #a78bfa, #fbbf24); box-shadow: 0 0 10px rgba(251,191,36,.5); transition: width .6s; }
+.sb-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sb-sub { color: var(--muted); font-size: .82rem; }
+.sb-save { font-size: .84rem; }
+/* No accounts: hide every sign-in entry point */
+.noacct #acctBtn, .noacct #cvSignin, .noacct #acctSec, .noacct #acctBox { display: none !important; }
+/* Gold header mark, unlocked at 7 days */
+.brand.gold svg { filter: drop-shadow(0 0 8px rgba(251,191,36,.8)); }
+.brand.gold svg path:first-child { stroke: #fbbf24; fill: rgba(251,191,36,.14); }
+.brand.gold svg circle { fill: #fbbf24; }
+.brand.gold svg circle:nth-child(3) { fill: #f472b6; }
+.brand.gold b { background: linear-gradient(90deg, #f472b6, #fbbf24); -webkit-background-clip: text; background-clip: text; }
+/* Sign-up prompt */
+dialog.nudge { margin-bottom: max(16px, env(safe-area-inset-bottom)); }
+.nudge .dlg { text-align: center; gap: 10px; }
+.nudge .sub { margin-top: 0; line-height: 1.5; }
+.nudge-ico { display: grid; place-items: center; }
+.nudge-ico svg { width: 64px; height: 54px; filter: drop-shadow(0 0 10px rgba(94,242,255,.6)); }
+.nudge-row { display: flex; gap: 8px; }
+.nudge-row .btn { flex: 1; }
+/* Accounts */
+.brand .acct { margin-left: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(94,242,255,.35); background: rgba(94,242,255,.06); color: #bfefff; display: grid; place-items: center; flex: none; }
+.brand .acct .i { width: 18px; height: 18px; }
+.brand .acct.on { background: linear-gradient(135deg, rgba(94,242,255,.35), rgba(167,139,250,.45)); box-shadow: 0 0 12px rgba(94,242,255,.4); color: #fff; font-weight: 800; font-family: var(--f-display); }
+#acctBox .acct-note { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+#acctBox .acct-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+#acctBox .acct-btns .btn { flex: 1; min-width: 120px; }
+#acctBox .muted { color: var(--muted); font-weight: 500; }
+.acct-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.acct-who > div { flex: 1; min-width: 0; display: grid; }
+.acct-who b { font-size: .95rem; }
+.acct-who small { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-who .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; color: #fff; background: linear-gradient(135deg, rgba(94,242,255,.4), rgba(167,139,250,.5)); box-shadow: 0 0 14px rgba(94,242,255,.35); flex: none; }
+.acct-who .sync { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: #5ef2ff; display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.acct-who .sync::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+.acct-who .sync.warn { color: #fbbf24; }
+.dlg.auth, .dlg.priv { position: relative; }
+.xbtn { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); display: grid; place-items: center; }
+.xbtn .i { width: 16px; height: 16px; }
+.dlg.auth h2, .dlg.priv h2 { padding-right: 40px; }
+.gbtn { background: #fff !important; color: #1f2430 !important; border-color: #fff !important; gap: 10px; padding: 12px 16px; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .8rem; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.fld { display: grid; gap: 6px; font-weight: 600; font-size: .88rem; }
+.fld input { background: rgba(255,255,255,.04); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; font-size: 1rem; }
+.fld input:focus { outline: none; border-color: rgba(94,242,255,.7); box-shadow: 0 0 0 3px rgba(94,242,255,.15); }
+.aerr { color: #fca5a5; font-size: .88rem; min-height: 0; }
+.aerr:empty { display: none; }
+.arow { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.linkbtn { background: none; border: 0; padding: 0; color: #8fe9ff; font: inherit; font-size: .86rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fine { margin: 0; color: var(--muted); font-size: .78rem; }
+.fine .linkbtn { font-size: inherit; }
+.dlg.priv { max-height: 80vh; overflow-y: auto; }
+.dlg.priv h3 { margin: 6px 0 -6px; font-size: .95rem; color: #bfefff; }
+.dlg.priv p { margin: 0; color: var(--ink); opacity: .85; font-size: .9rem; line-height: 1.5; }
+.dlg.priv a { color: #8fe9ff; }
+.legal .linkbtn { font-size: 12px; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-stash" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.3-5.6-3.6-7.6-.5 2-1.6 3.1-2.6 3.4.3-3.3-1-6.6-3.8-9 .2 3.4-1.8 5.6-3.4 7.6A8.4 8.4 0 0 0 5 15.2C5 19.3 8 22 12 22z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="neuro" id="neuro" aria-hidden="true"></div>
+<div class="app">
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M9 19C4 19 3 13 7 12C6 7 11 4 15 6C17 2 24 2 26 6C30 4 35 7 34 11C38 12 38 18 34 19C33 22 29 23 27 21C25 24 19 24 17 22C14 24 10 23 9 19Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="1.6" stroke-linejoin="round"/><path class="bpulse" d="M11 15L17 10L22 15L29 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><g><circle cx="11" cy="15" r="1.6" fill="#5ef2ff"/><circle cx="17" cy="10" r="1.6" fill="#5ef2ff"/><circle cx="22" cy="15" r="1.8" fill="#f472b6"/><circle cx="29" cy="11" r="1.6" fill="#a78bfa"/><circle cx="8" cy="25" r="2" fill="#5ef2ff"/><circle cx="4" cy="28.5" r="1.2" fill="#5ef2ff"/></g></svg><b>FLOORWISE</b><span class="live">ONLINE</span><button class="acct" id="acctBtn" type="button" aria-label="Sign in"></button></div>
+    <div class="top">
+      <h1 id="greet">Good morning</h1>
+      <span class="pill" title="Days in a row with at least one idea read"><svg class="i"><use href="#i-flame"/></svg><span id="streakTxt">0</span></span>
+    </div>
+    <div class="sbar" id="sbar" hidden></div>
+    <div class="goalbox">
+      <div class="row"><span>Today's ideas</span><span id="goalTxt">0 / 5</span></div>
+      <div class="track"><i id="goalBar" style="width:0"></i></div>
+    </div>
+    <h2 class="sec">Idea of the day</h2>
+    <div id="iod"></div>
+    <div id="newWrap" hidden><h2 class="sec">New this week <small id="newSub"></small></h2><div class="reads" id="newReads"></div></div>
+    <h2 class="sec">For you <small id="forYouSub"></small></h2>
+    <div class="reads" id="forYou"></div>
+    <h2 class="sec">Keep exploring</h2>
+    <div class="reads" id="more"></div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="view" id="v-explore" hidden>
+    <div class="top"><h1>Explore</h1></div>
+    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ideas, topics, books" aria-label="Search ideas"></label>
+    <div id="exploreBody"></div>
+  </section>
+
+  <!-- CREATE -->
+  <section class="view" id="v-create" hidden>
+    <div class="top"><h1>Create an idea</h1></div>
+    <form class="write" id="writeForm" autocomplete="off">
+      <div class="field"><label for="wTitle">Title</label><input id="wTitle" maxlength="90" required placeholder="e.g. Face up the shelves before you open"></div>
+      <div class="field"><label for="wBody">The idea</label><textarea id="wBody" required maxlength="500" placeholder="Explain it in two to four sentences."></textarea><div class="counter" id="wCount">0 / 400 suggested</div></div>
+      <div class="field"><label for="wTopic">Topic</label><select id="wTopic"></select></div>
+      <div class="field"><label for="wSource">Source</label><input id="wSource" maxlength="90" placeholder="Book, author, or leave blank"></div>
+      <div class="field"><label for="wKey">Highlight</label><input id="wKey" maxlength="120" placeholder="Copy a phrase from the idea"><span class="hint">Optional. Must match words in the idea exactly.</span></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="reset">Clear</button><button class="btn primary" type="submit">Publish to My ideas</button></div>
+    </form>
+    <h2 class="sec">Preview</h2>
+    <div id="wPreview"></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="v-library" hidden>
+    <div class="top"><h1>Library</h1></div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="sStreak">0</div><div class="k">day streak</div></div>
+      <div class="stat"><div class="v" id="sRead">0</div><div class="k">ideas read</div></div>
+      <div class="stat"><div class="v" id="sStashed">0</div><div class="k">ideas stashed</div></div>
+    </div>
+    <h2 class="sec">Stashes</h2>
+    <div class="chips" id="stashChips"></div>
+    <div class="rowbtns" id="stashTools">
+      <button class="btn small" id="renameStash" type="button">Rename</button>
+      <button class="btn small danger" id="deleteStash" type="button">Delete</button>
+    </div>
+    <div class="inline" id="renameRow" hidden><input id="renameInput" maxlength="40" aria-label="Stash name"><button class="btn small primary" id="renameSave" type="button">Save</button><button class="btn small" id="renameCancel" type="button">Cancel</button></div>
+    <div class="inline" id="confirmDel" hidden><span style="flex:1">Delete this stash? The ideas stay in the app.</span><button class="btn small danger" id="delYes" type="button">Delete</button><button class="btn small" id="delNo" type="button">Keep</button></div>
+    <div class="list" id="stashList"></div>
+    <h2 class="sec" id="acctSec">Account</h2>
+    <div class="settings" id="acctBox"></div>
+    <h2 class="sec">Settings</h2>
+    <div class="settings">
+      <div class="line"><span>Daily goal</span><div class="stepper"><button type="button" id="gMinus" aria-label="Lower daily goal">−</button><span id="gVal">5</span><button type="button" id="gPlus" aria-label="Raise daily goal">+</button></div></div>
+      <div class="line"><span>Your topics</span><button class="btn small" id="editTopics" type="button">Edit</button></div>
+    </div>
+    <footer class="legal">
+      <p>© <span id="cYear">2026</span> Floorwise. All rights reserved.</p>
+      <p>Idea summaries are written by Floorwise and are general guidance, not professional advice. Book titles, names and trademarks belong to their owners. Floorwise is not affiliated with them, Goodreads or Wikipedia.</p>
+      <p><button class="linkbtn" type="button" data-priv>Privacy policy</button></p>
+    </footer>
+  </section>
+</div>
+
+<nav class="bar" aria-label="Main">
+  <div class="in">
+    <a href="#home" data-view="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="#explore" data-view="explore"><svg class="i"><use href="#i-explore"/></svg>Explore</a>
+    <a href="#create" data-view="create" class="create"><svg class="i"><use href="#i-plus"/></svg>Create</a>
+    <a href="#library" data-view="library"><svg class="i"><use href="#i-lib"/></svg>Library</a>
+  </div>
+</nav>
+
+<!-- READER -->
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="rin">
+    <div class="segs" id="segs"></div>
+    <div class="rhead">
+      <div class="rt"><b id="rTitle"></b><span id="rAuthor"></span></div>
+      <button class="x" id="rClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="rfoot">
+      <button class="nav" id="rPrev" type="button" aria-label="Previous idea"><svg class="i"><use href="#i-left"/></svg></button>
+      <div class="mid" id="rActs">
+        <button class="act" id="rStash" type="button" aria-pressed="false"><svg class="i"><use href="#i-stash"/></svg><span class="t">Stash</span></button>
+        <button class="act" id="rLike" type="button" aria-pressed="false"><svg class="i"><use href="#i-heart"/></svg><span class="t">Like</span></button>
+        <button class="act" id="rCopy" type="button"><svg class="i"><use href="#i-copy"/></svg><span class="t">Copy</span></button>
+      </div>
+      <button class="nav" id="rNext" type="button" aria-label="Next idea"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="hint-swipe">Swipe or use the arrow keys</div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="kcover" id="cover" hidden>
+  <div class="cv-in">
+    <div class="brain" id="book" role="button" tabindex="0" aria-label="Open Floorwise"><canvas id="brainCv" aria-hidden="true"></canvas></div>
+    <h2 class="cv-title">FLOORWISE</h2>
+    <p class="cv-sub" id="cvCount">RETAIL LIBRARY · BIG IDEAS</p>
+    <p class="cv-tag">Retail know-how from the shop floor and the best books, a few minutes a day.</p>
+    <button class="cv-btn" id="openBook" type="button">Power up</button>
+    <p class="cv-hint">TAP TO START</p>
+    <button class="cv-signin" id="cvSignin" type="button" data-auth="in">Already have an account? <b>Sign in</b></button>
+  </div>
+</div>
+
+<div class="onboard" id="onboard" hidden>
+  <div class="in">
+    <div class="eyebrow">Step one · Calibrate</div>
+    <h1>Choose your library</h1>
+    <p>Switch on the topics you want to get sharper at. Your home feed starts with these, and you can change them any time in Library.</p>
+    <div class="shelves" id="obChips"></div>
+    <div class="foot"><button class="btn" id="obSkip" type="button">Skip</button><button class="btn primary" id="obGo" type="button">Continue</button></div>
+  </div>
+</div>
+
+<dialog id="stashDlg">
+  <form class="dlg" method="dialog">
+    <h2>Stash this idea</h2>
+    <div class="sub" id="dlgSub"></div>
+    <div class="pick" id="pick"></div>
+    <div class="newrow"><input id="newStash" placeholder="New stash name" maxlength="40" aria-label="New stash name"><button class="btn" id="addStash" type="button">Create</button></div>
+    <div style="display:flex;justify-content:flex-end"><button class="btn primary" value="done">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="authDlg">
+  <form class="dlg auth" id="authForm" novalidate>
+    <button class="xbtn" type="button" id="authClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2 id="authTitle">Sign in</h2>
+    <div class="sub" id="authSub">Keep your streak, stashes and ideas safe, and pick up on any device.</div>
+    <button class="btn gbtn" type="button" id="gSign"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>Continue with Google</button>
+    <div class="or"><span>or use email</span></div>
+    <label class="fld">Email<input id="aEmail" type="email" autocomplete="email" inputmode="email" required></label>
+    <label class="fld">Password<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <div class="aerr" id="aErr" role="alert"></div>
+    <button class="btn primary" id="aGo" type="submit">Sign in</button>
+    <div class="arow"><button class="linkbtn" type="button" id="aSwap">New here? Create an account</button><button class="linkbtn" type="button" id="aForgot">Forgot password?</button></div>
+    <p class="fine">By continuing you agree to the <button class="linkbtn" type="button" data-priv>privacy policy</button>.</p>
+  </form>
+</dialog>
+
+<dialog id="mileDlg" class="mile" aria-labelledby="mileHead">
+  <div class="lvl" id="lvl">
+    <canvas id="lvlCv" aria-hidden="true"></canvas>
+    <form class="lvl-in" method="dialog">
+      <div class="lvl-num"><b id="mileNum">1</b><span>days in a row</span></div>
+      <div class="lvl-tag">Gold status unlocked</div>
+      <div class="lvl-msg"><h2 id="mileHead">You've built a real habit</h2><p id="mileText"></p></div>
+      <button class="lvl-go" type="button" id="mileSave">Save my streak</button>
+      <button class="lvl-later" value="later" id="mileLater">Not now, keep reading</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="nudgeDlg" class="nudge">
+  <form class="dlg" method="dialog">
+    <div class="nudge-ico" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M9 19C4 19 3 13 7 12C6 7 11 4 15 6C17 2 24 2 26 6C30 4 35 7 34 11C38 12 38 18 34 19C33 22 29 23 27 21C25 24 19 24 17 22C14 24 10 23 9 19Z" fill="rgba(94,170,255,.12)" stroke="#5ef2ff" stroke-width="1.6" stroke-linejoin="round"/><path class="bpulse" d="M11 15L17 10L22 15L29 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><g><circle cx="11" cy="15" r="1.6" fill="#5ef2ff"/><circle cx="17" cy="10" r="1.6" fill="#5ef2ff"/><circle cx="22" cy="15" r="1.8" fill="#f472b6"/><circle cx="29" cy="11" r="1.6" fill="#a78bfa"/><circle cx="8" cy="25" r="2" fill="#5ef2ff"/><circle cx="4" cy="28.5" r="1.2" fill="#5ef2ff"/></g></svg></div>
+    <h2 id="nudgeTitle">Keep your progress</h2>
+    <div class="sub" id="nudgeText"></div>
+    <button class="btn primary" type="button" id="nudgeUp">Create a free account</button>
+    <div class="nudge-row"><button class="btn" type="button" id="nudgeIn">I have an account</button><button class="btn" value="later" id="nudgeLater">Not now</button></div>
+  </form>
+</dialog>
+
+<dialog id="privDlg">
+  <form class="dlg priv" method="dialog">
+    <button class="xbtn" value="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <h2>Privacy policy</h2>
+    <div class="sub">Last updated December 2026</div>
+    <h3>Your data stays on your device</h3>
+    <p>Floorwise has no accounts. Your topics, streak, stashes, likes and your own ideas are stored only in this browser. Nothing is sent to us.</p>
+    <h3>What we don't do</h3>
+    <p>No ads, no tracking, no analytics. We never collect, sell or share your data.</p>
+    <h3>Deleting your data</h3>
+    <p>Clear this site's data in your browser settings and everything Floorwise stored is gone.</p>
+    <h3>Links to other sites</h3>
+    <p>The book and author links open Goodreads and Wikipedia, which have their own privacy policies.</p>
+    <h3>Questions</h3>
+    <p>Contact us through the <a href="https://github.com/kernels-ideas/kernels/issues" target="_blank" rel="noopener">Floorwise project page</a>.</p>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TOPICS = ["Store Ops","Inventory","Visual Merch","Buying","Retail Math","Customer","Selling","Psychology","Loss Prevention","Supply Chain","Strategy","Stories","Leadership","Coaching"];
+const tslug = t => t.toLowerCase().replace(/[^a-z]+/g, "-");
+const tcolor = t => TOPICS.includes(t) ? `var(--t-${tslug(t)})` : "var(--t-yours)";
+let DBREADS = [];
+
+const READS = [
+ {"id": "ops", "topic": "Store Ops", "title": "Standard work for every shift", "author": "Retail practice", "ideas": [{"id": "ops1", "title": "Open and close by checklist", "body": "Opening and closing involve dozens of small steps: alarms, tills, lights, safes, doors and signs. A written checklist means the store runs the same way no matter who is on shift, and a missed step becomes visible.", "key": "the store runs the same way no matter who is on shift", "source": "The Checklist Manifesto, Atul Gawande"}, {"id": "ops2", "title": "Plan the day before it starts", "body": "Spend ten minutes before opening matching tasks to people and hours: deliveries, replenishment, a floor set, breaks. A short huddle that shares the plan and yesterday's numbers stops the day from running you.", "key": "stops the day from running you", "source": "Retail practice"}, {"id": "ops3", "title": "Sort, set, shine", "body": "5S (sort, set in order, shine, standardise, sustain) began in Japanese factories but suits stockrooms well. When every item has a labelled home, finding stock takes seconds and missing stock stands out.", "key": "missing stock stands out", "source": "5S, from the Toyota Production System"}]},
+ {"id": "inv", "topic": "Inventory", "title": "Your stock records are probably wrong", "author": "Nicole DeHoratius and Ananth Raman", "ideas": [{"id": "inv1", "title": "Most records are off", "body": "In a study of nearly 370,000 inventory records at a large retailer, about 65% did not match what was physically in the store. Treat the system figure as an estimate until a count proves otherwise.", "key": "Treat the system figure as an estimate", "source": "Inventory Record Inaccuracy, DeHoratius and Raman (Management Science, 2008)"}, {"id": "inv2", "title": "Phantom stock stops replenishment", "body": "When the system thinks there are three on hand but the shelf is empty, automatic ordering never triggers. The item can sit out of stock for weeks while the screen says all is fine.", "key": "the screen says all is fine", "source": "Inventory Record Inaccuracy, DeHoratius and Raman (Management Science, 2008)"}, {"id": "inv3", "title": "Fix the process, not just the number", "body": "Correcting a count fixes today. Finding out why it drifted, whether unscanned damages, receiving errors or theft, fixes tomorrow. Record the cause every time you adjust.", "key": "Record the cause every time you adjust", "source": "Retail practice"}]},
+ {"id": "vm", "topic": "Visual Merch", "title": "How shoppers really move", "author": "Paco Underhill", "ideas": [{"id": "vm1", "title": "The decompression zone", "body": "Shoppers entering a store need a few steps to slow down and adjust. Anything placed right inside the door, such as offers, baskets or leaflets, is largely missed. Start the selling a little further in.", "key": "Start the selling a little further in", "source": "Why We Buy, Paco Underhill"}, {"id": "vm2", "title": "The butt-brush effect", "body": "Underhill's cameras showed that shoppers, especially women, often abandon a product they are looking at if they are brushed from behind in a narrow aisle. Give browsing areas room to stand.", "key": "Give browsing areas room to stand", "source": "Why We Buy, Paco Underhill"}, {"id": "vm3", "title": "Free the shopper's hands", "body": "People carrying things buy less, because they can only hold so much. Offer baskets deep inside the store, where hands fill up, not just at the entrance.", "key": "where hands fill up", "source": "Why We Buy, Paco Underhill"}]},
+ {"id": "buy", "topic": "Buying", "title": "Mark down early", "author": "Retail buying practice", "ideas": [{"id": "buy1", "title": "The first markdown is the cheapest", "body": "A small markdown taken early, while the product is still in season, clears stock at a modest loss. Waiting means a deeper cut later, on a product fewer people want.", "key": "Waiting means a deeper cut later", "source": "Retail buying adage"}, {"id": "buy2", "title": "Let sell-through decide", "body": "Sell-through is units sold divided by units received. If a line is well behind the pace it needs to clear by the end of the season, act now rather than hope.", "key": "act now rather than hope", "source": "Retail merchandise planning"}, {"id": "buy3", "title": "Markdowns are information", "body": "Every markdown says something was bought wrong: too much, too late, the wrong sizes or the wrong price. Record the reason, so next season's buy is better.", "key": "Record the reason", "source": "Retail merchandise planning"}]},
+ {"id": "math", "topic": "Retail Math", "title": "The sales equation", "author": "Retail practice", "ideas": [{"id": "math1", "title": "Sales = traffic × conversion × average sale", "body": "Every sales figure breaks down into how many people came in, what share of them bought, and how much each spent. Know which of the three moved before deciding what to fix.", "key": "Know which of the three moved", "source": "Retail KPI basics"}, {"id": "math2", "title": "Conversion belongs to the store", "body": "Conversion is transactions divided by visitors. Footfall is mostly set by location and marketing; conversion is mostly set by the store: its staff, its stock and its layout.", "key": "conversion is mostly set by the store", "source": "Retail KPI basics"}, {"id": "math3", "title": "Average sale and units per transaction", "body": "Average transaction value is sales divided by transactions; units per transaction is units divided by transactions. Good add-on selling and cross-merchandising raise both.", "key": "raise both", "source": "Retail KPI basics"}]},
+ {"id": "cx", "topic": "Customer", "title": "Make it effortless", "author": "Matthew Dixon, Nick Toman and Rick DeLisi", "ideas": [{"id": "cx1", "title": "Effort beats delight", "body": "Research across tens of thousands of customers found that exceeding expectations did little for loyalty, while making things hard drove people away. Remove hassle before adding wow.", "key": "Remove hassle before adding wow", "source": "The Effortless Experience, Matthew Dixon, Nick Toman and Rick DeLisi"}, {"id": "cx2", "title": "Fix it the first time", "body": "Being passed between people or asked to come back later is the biggest drain on a customer's goodwill. Give front-line staff the power to solve common problems on the spot.", "key": "solve common problems on the spot", "source": "The Effortless Experience, Matthew Dixon, Nick Toman and Rick DeLisi"}, {"id": "cx3", "title": "Head off the next problem", "body": "When you solve one issue, think about what the customer will run into next, such as how to set it up or how to return it, and tell them now.", "key": "tell them now", "source": "The Effortless Experience, Matthew Dixon, Nick Toman and Rick DeLisi"}]},
+ {"id": "sell", "topic": "Selling", "title": "Open, ask, suggest", "author": "Retail practice", "ideas": [{"id": "sell1", "title": "Greet, but don't ask the dead-end question", "body": "A warm greeting soon after someone walks in tells them they are seen. Avoid \"Can I help you?\", which invites \"Just looking\". Open with something about the product, the season or their visit instead.", "key": "which invites \"Just looking\"", "source": "Retail selling practice"}, {"id": "sell2", "title": "Ask before you show", "body": "Ask what it's for, who it's for and what they have tried before. Two or three good questions let you show one right product instead of five wrong ones.", "key": "one right product instead of five wrong ones", "source": "Retail selling practice"}, {"id": "sell3", "title": "Suggest the add-on that solves something", "body": "An add-on works when it completes the purchase: the case for the phone, the protector spray for suede shoes. Offer it as help, not a push.", "key": "Offer it as help, not a push", "source": "Retail selling practice"}]},
+ {"id": "lp", "topic": "Loss Prevention", "title": "Hot products", "author": "Ronald V. Clarke", "ideas": [{"id": "lp1", "title": "Thieves want CRAVED items", "body": "Items that are Concealable, Removable, Available, Valuable, Enjoyable and Disposable (easy to sell on) are stolen most. The more of these boxes a product ticks, the more often it walks out.", "key": "the more often it walks out", "source": "Hot Products, Ronald V. Clarke (1999)"}, {"id": "lp2", "title": "Protect the hot few", "body": "Most theft hits a small set of items. Keep them in sight of staff or the tills, use secure displays, and count them more often than the rest.", "key": "count them more often than the rest", "source": "Hot Products, Ronald V. Clarke (1999)"}, {"id": "lp3", "title": "Remove the opportunity", "body": "Situational crime prevention aims to make theft harder rather than only punishing it: clear sightlines, fewer blind spots, and tidy shelves where gaps are obvious.", "key": "make theft harder rather than only punishing it", "source": "Situational crime prevention, Ronald V. Clarke"}]},
+ {"id": "lead", "topic": "Leadership", "title": "The good jobs strategy", "author": "Zeynep Ton", "ideas": [{"id": "lead1", "title": "Cheap labour can be expensive", "body": "Ton studied retailers such as Costco, Mercadona, QuikTrip and Trader Joe's, which invest more in their staff and still keep prices low. Well-paid, well-trained teams make fewer mistakes and sell more.", "key": "make fewer mistakes and sell more", "source": "The Good Jobs Strategy, Zeynep Ton"}, {"id": "lead2", "title": "Operate with slack", "body": "Staffing a little above the bare minimum lets people serve customers and fix problems instead of always rushing. Understaffing shows up later as empty shelves, messy stores and lost sales.", "key": "Understaffing shows up later", "source": "The Good Jobs Strategy, Zeynep Ton"}, {"id": "lead3", "title": "Cross-train everyone", "body": "Staff who can do several jobs can move to where the customers are: the tills during a rush, the shop floor in a lull, the stockroom when it's quiet.", "key": "move to where the customers are", "source": "The Good Jobs Strategy, Zeynep Ton"}]},
+ {"id": "sc", "topic": "Supply Chain", "title": "The bullwhip effect", "author": "Hau Lee, V. Padmanabhan and Seungjin Whang", "ideas": [{"id": "sc1", "title": "Small wobbles become big swings", "body": "A small change in shopper demand grows at each step back up the chain, as stores, warehouses and suppliers each over-react to the orders they receive.", "key": "each over-react to the orders they receive", "source": "The Bullwhip Effect in Supply Chains, Lee, Padmanabhan and Whang (1997)"}, {"id": "sc2", "title": "What cracks the whip", "body": "Ordering in big batches, forecasting from orders rather than sales, price promotions and over-ordering when stock is rationed all amplify the swing.", "key": "forecasting from orders rather than sales", "source": "The Bullwhip Effect in Supply Chains, Lee, Padmanabhan and Whang (1997)"}, {"id": "sc3", "title": "Share the real sales", "body": "When suppliers see actual till data rather than just orders, the whip calms down. Walmart's sharing of sales data with suppliers such as P&G is the classic example.", "key": "the whip calms down", "source": "The Bullwhip Effect in Supply Chains, Lee, Padmanabhan and Whang (1997)"}]}
+];
+READS.forEach(r => r.ideas.forEach(i => i.topic = r.topic));
+
+const KEY = "floorwise.v1";
+const dayKey = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today = () => dayKey(new Date());
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ico = (n, cls = "i") => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+
+/* Idea of the day: a new pick each calendar day, never one already shown or read until every idea has had a turn. */
+function ideaOfTheDay() {
+  const pool = DBREADS.concat(READS).flatMap(r => r.ideas);
+  const t = today();
+  const kept = S.iod && S.iod.date === t && pool.find(x => x.id === S.iod.id);
+  if (kept) return kept;
+  let shown = Array.isArray(S.iodShown) ? S.iodShown : [];
+  let cand = pool.filter(x => !shown.includes(x.id) && !isSeen(x.id));
+  if (!cand.length) cand = pool.filter(x => !shown.includes(x.id));
+  if (!cand.length) { shown = S.iod ? [S.iod.id] : []; cand = pool.filter(x => !shown.includes(x.id)); }
+  if (!cand.length) cand = pool;
+  const pick = cand[Math.floor(Math.random() * cand.length)];
+  S.iod = { date: t, id: pick.id };
+  S.iodShown = shown.concat(pick.id);
+  save();
+  return pick;
+}
+function defaults() { return { onboarded: false, topics: [], stashes: [{id:"s-saved",name:"Saved",ids:["inv1","lp1"]},{id:"s-later",name:"Read later",ids:[]}], seen: {}, liked: [], mine: [], goal: 5 }; }
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { S = defaults(); }
+S = Object.assign(defaults(), S);
+function save() { S.rev = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (typeof queuePush === "function") queuePush(); }
+
+function allReads() {
+  const ids = new Set(READS.map(x => x.id));
+  const r = DBREADS.filter(x => !ids.has(x.id)).concat(READS);
+  if (S.mine.length) r.unshift({ id: "mine", topic: "Yours", title: "My ideas", author: "Written by you", ideas: S.mine });
+  return r;
+}
+function findIdea(id) { for (const r of allReads()) { const k = r.ideas.findIndex(i => i.id === id); if (k > -1) return { read: r, idea: r.ideas[k], index: k }; } return null; }
+const allIdeas = () => allReads().flatMap(r => r.ideas);
+const seenToday = () => S.seen[today()] || [];
+const isSeen = id => Object.values(S.seen).some(l => l.includes(id));
+const isStashed = id => S.stashes.some(s => s.ids.includes(id));
+const totalSeen = () => new Set(Object.values(S.seen).flat()).size;
+function streak() {
+  let n = 0; const d = new Date();
+  if (!seenToday().length) d.setDate(d.getDate() - 1);
+  while ((S.seen[dayKey(d)] || []).length) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function markSeen(id) {
+  if (isSeen(id)) return;
+  const t = today(); (S.seen[t] = S.seen[t] || []).push(id); save();
+  if (S.seen[t].length === S.goal) toast("Daily goal reached. Nice work.");
+}
+function bodyHtml(i) { const b = esc(i.body), k = i.key ? esc(i.key) : ""; return k && b.includes(k) ? b.replace(k, "<mark>" + k + "</mark>") : b; }
+const mins = r => Math.max(1, Math.round(r.ideas.reduce((n, i) => n + i.body.split(/\s+/).length + 8, 0) / 200));
+const progress = r => r.ideas.filter(i => isSeen(i.id)).length;
+
+/* ---------- Components ---------- */
+function readCard(r) {
+  const p = progress(r), n = r.ideas.length;
+  const status = p === n ? `<span class="fin">Finished</span>` : p ? `<span class="track"><i style="width:${p / n * 100}%"></i></span><span>${p}/${n}</span>` : `<span>${mins(r)} min read</span>`;
+  return `<button class="read" type="button" data-open="${esc(r.id)}">
+    <div class="cover" style="--c:${tcolor(r.topic)}"><span>${esc(r.topic)}</span><b>${n}</b><span>ideas</span></div>
+    <div class="info"><span class="t">${esc(r.title)}</span><span class="a">${esc(r.author)}</span><span class="m">${status}</span></div>
+  </button>`;
+}
+function ideaRow(i, extra = "") {
+  const f = findIdea(i.id);
+  return `<div style="display:flex;gap:6px;align-items:center"><button class="irow" type="button" data-idea="${esc(i.id)}">
+    <span class="sq" style="--c:${tcolor(i.topic)}">${esc(i.topic[0])}</span>
+    <span class="tx"><b>${esc(i.title)}</b><span>${esc(f ? f.read.title : "")}</span></span></button>${extra}</div>`;
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  const h = new Date().getHours();
+  document.getElementById("greet").textContent = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  document.getElementById("streakTxt").textContent = streak();
+  const n = seenToday().length;
+  document.getElementById("goalTxt").textContent = n + " / " + S.goal;
+  document.getElementById("goalBar").style.width = Math.min(100, n / S.goal * 100) + "%";
+
+  const i = ideaOfTheDay();
+  document.getElementById("iod").innerHTML = `<div class="iod" style="--c:${tcolor(i.topic)}">
+    <div class="eyebrow">${esc(i.topic)}</div><h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p>
+    <div class="foot"><span class="src">${esc(i.source)}</span>
+      <button class="ib" type="button" data-stash="${esc(i.id)}" aria-pressed="${isStashed(i.id)}" aria-label="Stash">${ico("stash")}</button>
+      <button class="ib" type="button" data-idea="${esc(i.id)}" aria-label="Open in read">${ico("right")}</button></div></div>`;
+
+  const weekAgo = dayKey(new Date(Date.now() - 7 * 864e5));
+  const fresh = DBREADS.filter(r => r.added >= weekAgo);
+  document.getElementById("newWrap").hidden = !fresh.length;
+  document.getElementById("newSub").textContent = fresh.length ? fresh.length + " fresh read" + (fresh.length === 1 ? "" : "s") : "";
+  document.getElementById("newReads").innerHTML = fresh.map(readCard).join("");
+  const freshIds = new Set(fresh.map(r => r.id));
+  const reads = allReads().filter(r => !freshIds.has(r.id));
+  const mineFirst = r => S.topics.includes(r.topic) || r.id === "mine";
+  const order = (a, b) => (progress(a) === a.ideas.length) - (progress(b) === b.ideas.length);
+  let fy = reads.filter(mineFirst).sort(order), more = reads.filter(r => !mineFirst(r)).sort(order);
+  if (!S.topics.length) { fy = reads.slice(0, 4); more = reads.slice(4); }
+  document.getElementById("forYouSub").textContent = S.topics.length ? "from your topics" : "popular reads";
+  document.getElementById("forYou").innerHTML = fy.map(readCard).join("") || `<div class="empty"><strong>No reads yet</strong>Pick topics in Library.</div>`;
+  document.getElementById("more").innerHTML = more.map(readCard).join("");
+}
+
+/* ---------- Explore ---------- */
+let exTopic = null;
+function renderExplore() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const el = document.getElementById("exploreBody");
+  if (q) {
+    const hits = allIdeas().filter(i => (i.title + " " + i.body + " " + (i.source || "") + " " + i.topic).toLowerCase().includes(q));
+    const rh = allReads().filter(r => (r.title + " " + r.author).toLowerCase().includes(q));
+    el.innerHTML = (rh.length ? `<h2 class="sec">Reads</h2><div class="reads">${rh.map(readCard).join("")}</div>` : "") +
+      `<h2 class="sec">Ideas <small>${hits.length}</small></h2>` +
+      (hits.length ? `<div class="list">${hits.map(i => ideaRow(i)).join("")}</div>` : `<div class="empty"><strong>No matches</strong>Try a different word, a topic or an author.</div>`);
+    return;
+  }
+  const lib = allReads().filter(r => r.id !== "mine");
+  const counts = t => lib.filter(r => r.topic === t).reduce((n, r) => n + r.ideas.length, 0);
+  el.innerHTML = `<div class="tiles">${TOPICS.map(t => `<button class="tile" type="button" data-topic="${t}" aria-pressed="${exTopic === t}" style="--c:${tcolor(t)}"><b>${t}</b><span>${counts(t)} ideas</span></button>`).join("")}</div>` +
+    (exTopic ? `<h2 class="sec" id="exList">${exTopic} <small>${lib.filter(r => r.topic === exTopic).length} reads</small><button class="back" type="button" data-alltopics>All topics</button></h2><div class="reads">${lib.filter(r => r.topic === exTopic).map(readCard).join("")}</div>
+      <h2 class="sec">All ${exTopic.toLowerCase()} ideas</h2><div class="list">${lib.filter(r => r.topic === exTopic).flatMap(r => r.ideas).map(i => ideaRow(i)).join("")}</div>`
+      : `<h2 class="sec">All reads <small>${lib.length}</small></h2><div class="reads">${lib.map(readCard).join("")}</div>`);
+}
+
+/* ---------- Library ---------- */
+let activeStash = S.stashes[0] ? S.stashes[0].id : null;
+function renderLibrary() {
+  document.getElementById("sStreak").textContent = streak();
+  document.getElementById("sRead").textContent = totalSeen();
+  document.getElementById("sStashed").textContent = new Set(S.stashes.flatMap(s => s.ids)).size;
+  document.getElementById("gVal").textContent = S.goal;
+  if (!S.stashes.find(s => s.id === activeStash)) activeStash = S.stashes[0] ? S.stashes[0].id : null;
+  document.getElementById("stashChips").innerHTML = S.stashes.map(s => `<button class="chip" type="button" data-sel="${s.id}" aria-pressed="${s.id === activeStash}">${esc(s.name)} <span style="font-family:var(--f-mono);font-size:.75rem;opacity:.65">${s.ids.length}</span></button>`).join("") +
+    `<button class="chip" type="button" id="newStashBtn">+ New</button>`;
+  document.getElementById("renameRow").hidden = true;
+  document.getElementById("confirmDel").hidden = true;
+  const st = S.stashes.find(s => s.id === activeStash);
+  document.getElementById("stashTools").hidden = !st;
+  const list = st ? st.ids.map(findIdea).filter(Boolean).map(f => f.idea) : [];
+  document.getElementById("stashList").innerHTML = !st ? `<div class="empty"><strong>No stashes</strong>Create one with + New.</div>` :
+    list.length ? list.map(i => ideaRow(i, `<button class="x" type="button" data-unstash="${esc(i.id)}" aria-label="Remove from stash">${ico("x")}</button>`)).join("") :
+    `<div class="empty"><strong>Nothing stashed here yet</strong>Tap the bookmark on any idea to save it.</div>`;
+}
+
+/* ---------- Create ---------- */
+function draft() {
+  return { id: "preview", topic: document.getElementById("wTopic").value,
+    title: document.getElementById("wTitle").value.trim() || "Your title appears here",
+    body: document.getElementById("wBody").value.trim() || "Your idea appears here as you type.",
+    key: document.getElementById("wKey").value.trim(), source: document.getElementById("wSource").value.trim() || "My own note" };
+}
+function renderPreview() {
+  const d = draft();
+  document.getElementById("wPreview").innerHTML = `<div class="iod" style="--c:${tcolor(d.topic)}"><div class="eyebrow">${esc(d.topic)}</div><h3>${esc(d.title)}</h3><p>${bodyHtml(d)}</p><div class="foot"><span class="src">${esc(d.source)}</span></div></div>`;
+  const len = document.getElementById("wBody").value.length, c = document.getElementById("wCount");
+  c.textContent = len + " / 400 suggested"; c.classList.toggle("over", len > 400);
+}
+
+/* ---------- Reader ---------- */
+const R = { read: null, i: 0 };
+const reader = document.getElementById("reader"), stage = document.getElementById("stage");
+function openRead(id, at = 0) {
+  const r = allReads().find(x => x.id === id); if (!r) return;
+  if (at === -1) { at = r.ideas.findIndex(i => !isSeen(i.id)); if (at < 0) at = 0; }
+  R.read = r; R.i = at; reader.hidden = false; document.body.style.overflow = "hidden";
+  renderReader(); document.getElementById("rClose").focus();
+}
+function closeRead() { reader.hidden = true; document.body.style.overflow = ""; renderAll(); if (typeof nudge === "function") setTimeout(() => nudge("close"), 400); }
+function nextUnfinished() {
+  const pool = allReads().filter(r => r.id !== R.read.id && progress(r) < r.ideas.length);
+  return pool.find(r => S.topics.includes(r.topic)) || pool[0];
+}
+/* Split an idea's source ("Book, Author" or "Author, Book") into book and author for the links. */
+function bookAndAuthor(r, i) {
+  const src = i.source.replace(/\s*\([^)]*\)\s*$/, "").trim(), p = src.split(", ");
+  const words = (r.author || "").toLowerCase().split(/[^a-z]+/).filter(w => w.length > 2);
+  const isAuthor = x => words.some(w => x.toLowerCase().includes(w));
+  let book = src, who = "";
+  if (p.length > 1 && isAuthor(p[p.length - 1])) { who = p.pop(); book = p.join(", "); }
+  else if (p.length > 1 && isAuthor(p[0])) { who = p.shift(); book = p.join(", "); }
+  else if (!/^(classic|traditional)/i.test(r.author || "")) who = r.author || "";
+  return { book, who: who.split(/ \(| and | & /)[0].trim() };
+}
+/* Sources that are methods or rules of thumb, not books: no Goodreads/Wikipedia links. */
+const PRACTICE = /(practice|principle|basics|planning|adage|theory)$/i;
+function bookLinks(r, i) {
+  if (r.id === "mine" || !i.source || PRACTICE.test(i.source)) return "";
+  const { book, who } = bookAndAuthor(r, i);
+  const bq = encodeURIComponent((book + " " + who).trim()), aq = encodeURIComponent(who);
+  return `<div class="links"><a href="https://www.goodreads.com/search?q=${bq}" target="_blank" rel="noopener">${ico("book")} The book</a>` +
+    (who ? `<a href="https://en.wikipedia.org/wiki/Special:Search?search=${aq}" target="_blank" rel="noopener">${ico("user")} The author</a>` : "") + "</div>";
+}
+function renderReader() {
+  const r = R.read, n = r.ideas.length, atEnd = R.i >= n;
+  document.getElementById("rTitle").textContent = r.title;
+  document.getElementById("rAuthor").textContent = r.author;
+  document.getElementById("segs").innerHTML = r.ideas.map((_, k) => `<i class="${k <= R.i ? "on" : ""}"></i>`).join("");
+  document.getElementById("rPrev").disabled = R.i === 0;
+  document.getElementById("rNext").disabled = atEnd;
+  document.getElementById("rActs").style.visibility = atEnd ? "hidden" : "visible";
+  if (atEnd) {
+    const nx = nextUnfinished();
+    stage.innerHTML = `<div class="icard end" style="--c:${tcolor(r.topic === "Yours" ? "yours" : r.topic)}">
+      <div class="eyebrow">Read finished</div><h3>You finished ${esc(r.title)}</h3>
+      <p>${n} idea${n === 1 ? "" : "s"} read. ${seenToday().length} of ${S.goal} for today.</p>
+      <div class="btns">${nx ? `<button class="btn primary" type="button" data-next="${nx.id}">Next: ${esc(nx.title)}</button>` : ""}<button class="btn" type="button" id="rDone">Back to home</button></div></div>`;
+    if (typeof nudge === "function") setTimeout(() => nudge(seenToday().length >= S.goal ? "goal" : "read"), 700);
+    return;
+  }
+  const i = r.ideas[R.i]; markSeen(i.id);
+  stage.innerHTML = `<article class="icard" id="icard" style="--c:${tcolor(i.topic)}">
+    <div class="num"><span>Idea ${R.i + 1} of ${n}</span><span>${esc(i.topic)}</span></div>
+    <h3>${esc(i.title)}</h3><p>${bodyHtml(i)}</p><div class="src">${esc(i.source || "")}${bookLinks(r, i)}</div></article>`;
+  const st = isStashed(i.id), lk = S.liked.includes(i.id);
+  const sb = document.getElementById("rStash"); sb.setAttribute("aria-pressed", st); sb.querySelector(".t").textContent = st ? "Stashed" : "Stash";
+  document.getElementById("rLike").setAttribute("aria-pressed", lk);
+}
+function go(d) {
+  const n = R.read.ideas.length, k = R.i + d;
+  if (k < 0 || k > n) { const c = document.getElementById("icard"); if (c) c.style.transform = ""; return; }
+  const c = document.getElementById("icard");
+  if (c) { c.style.transform = `translateX(${d > 0 ? -110 : 110}%)`; c.style.opacity = "0"; }
+  setTimeout(() => { R.i = k; renderReader(); }, c ? 160 : 0);
+}
+let drag = null;
+stage.addEventListener("pointerdown", e => { const c = document.getElementById("icard"); if (!c || e.button) return; drag = { x: e.clientX, y: e.clientY, dx: 0, c }; });
+stage.addEventListener("pointermove", e => {
+  if (!drag) return; drag.dx = e.clientX - drag.x;
+  if (Math.abs(drag.dx) > 6) { drag.c.classList.add("drag"); drag.c.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 28}deg)`; }
+});
+function endDrag() {
+  if (!drag) return; const { dx, c } = drag; drag = null; c.classList.remove("drag");
+  if (dx < -70) go(1); else if (dx > 70) go(-1); else c.style.transform = "";
+}
+stage.addEventListener("pointerup", endDrag); stage.addEventListener("pointercancel", endDrag); stage.addEventListener("pointerleave", endDrag);
+document.getElementById("rPrev").addEventListener("click", () => go(-1));
+document.getElementById("rNext").addEventListener("click", () => go(1));
+document.getElementById("rClose").addEventListener("click", closeRead);
+stage.addEventListener("click", e => {
+  const nx = e.target.closest("[data-next]"); if (nx) { openRead(nx.dataset.next, -1); return; }
+  if (e.target.closest("#rDone")) { closeRead(); location.hash = "#home"; }
+});
+document.addEventListener("keydown", e => {
+  if (reader.hidden || document.getElementById("stashDlg").open) return;
+  if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "Escape") closeRead();
+});
+const curIdea = () => R.read.ideas[R.i];
+document.getElementById("rStash").addEventListener("click", () => openStash(curIdea().id));
+document.getElementById("rLike").addEventListener("click", () => { const id = curIdea().id; S.liked = S.liked.includes(id) ? S.liked.filter(x => x !== id) : S.liked.concat(id); save(); renderReader(); });
+document.getElementById("rCopy").addEventListener("click", () => {
+  const i = curIdea(), text = `${i.title}\n\n${i.body}${i.source ? "\n\n— " + i.source : ""}`;
+  const p = navigator.clipboard && navigator.clipboard.writeText(text);
+  if (p) p.then(() => toast("Copied"), () => toast("Copy isn't available here")); else toast("Copy isn't available here");
+});
+
+/* ---------- Stash dialog ---------- */
+const dlg = document.getElementById("stashDlg"); let dlgIdea = null;
+function renderPick() {
+  document.getElementById("pick").innerHTML = S.stashes.map(s => `<label><input type="checkbox" data-s="${s.id}" ${s.ids.includes(dlgIdea) ? "checked" : ""}> ${esc(s.name)}<span class="c">${s.ids.length}</span></label>`).join("") || `<div class="sub">No stashes yet. Create one below.</div>`;
+}
+function openStash(id) {
+  dlgIdea = id; const f = findIdea(id);
+  document.getElementById("dlgSub").textContent = f ? f.idea.title : "";
+  renderPick(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}
+document.getElementById("pick").addEventListener("change", e => {
+  const s = S.stashes.find(x => x.id === e.target.dataset.s); if (!s) return;
+  if (e.target.checked) { if (!s.ids.includes(dlgIdea)) s.ids.unshift(dlgIdea); toast("Stashed in " + s.name); }
+  else { s.ids = s.ids.filter(i => i !== dlgIdea); toast("Removed from " + s.name); }
+  save(); renderPick();
+});
+function createStash(name, withIdea) { name = name.trim(); if (!name) return null; const s = { id: "s-" + uid(), name, ids: withIdea ? [withIdea] : [] }; S.stashes.push(s); save(); return s; }
+document.getElementById("addStash").addEventListener("click", () => { const inp = document.getElementById("newStash"); const s = createStash(inp.value, dlgIdea); if (s) { inp.value = ""; renderPick(); toast("Created " + s.name); } });
+document.getElementById("newStash").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("addStash").click(); } });
+dlg.addEventListener("close", () => { if (!reader.hidden) renderReader(); renderAll(); });
+
+/* ---------- Global clicks ---------- */
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) { openRead(o.dataset.open, -1); return; }
+  const i = e.target.closest("[data-idea]"); if (i) { const f = findIdea(i.dataset.idea); if (f) openRead(f.read.id, f.index); return; }
+  const s = e.target.closest("[data-stash]"); if (s) { openStash(s.dataset.stash); return; }
+  const u = e.target.closest("[data-unstash]"); if (u) { const st = S.stashes.find(x => x.id === activeStash); st.ids = st.ids.filter(x => x !== u.dataset.unstash); save(); renderLibrary(); toast("Removed from " + st.name); return; }
+  if (e.target.closest("[data-alltopics]")) { exTopic = null; renderExplore(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const t = e.target.closest("[data-topic]"); if (t) { exTopic = exTopic === t.dataset.topic ? null : t.dataset.topic; renderExplore(); requestAnimationFrame(() => { const l = document.getElementById("exList"); if (l) window.scrollTo(0, l.getBoundingClientRect().top + window.scrollY - 12); }); return; }
+  const sel = e.target.closest("[data-sel]"); if (sel) { activeStash = sel.dataset.sel; renderLibrary(); return; }
+  if (e.target.closest("#newStashBtn")) { const st = createStash("New stash"); activeStash = st.id; renderLibrary(); document.getElementById("renameRow").hidden = false; const ri = document.getElementById("renameInput"); ri.value = st.name; ri.focus(); ri.select(); }
+});
+document.getElementById("q").addEventListener("input", renderExplore);
+
+/* ---------- Library controls ---------- */
+document.getElementById("renameStash").addEventListener("click", () => { document.getElementById("renameRow").hidden = false; const ri = document.getElementById("renameInput"); ri.value = S.stashes.find(x => x.id === activeStash).name; ri.focus(); });
+document.getElementById("renameSave").addEventListener("click", () => { const v = document.getElementById("renameInput").value.trim(); if (!v) return; S.stashes.find(x => x.id === activeStash).name = v; save(); renderLibrary(); toast("Renamed"); });
+document.getElementById("renameInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("renameSave").click(); });
+document.getElementById("renameCancel").addEventListener("click", () => document.getElementById("renameRow").hidden = true);
+document.getElementById("deleteStash").addEventListener("click", () => document.getElementById("confirmDel").hidden = false);
+document.getElementById("delNo").addEventListener("click", () => document.getElementById("confirmDel").hidden = true);
+document.getElementById("delYes").addEventListener("click", () => { S.stashes = S.stashes.filter(x => x.id !== activeStash); save(); renderLibrary(); toast("Stash deleted"); });
+document.getElementById("gMinus").addEventListener("click", () => { S.goal = Math.max(1, S.goal - 1); save(); renderAll(); });
+document.getElementById("gPlus").addEventListener("click", () => { S.goal = Math.min(30, S.goal + 1); save(); renderAll(); });
+document.getElementById("editTopics").addEventListener("click", showOnboard);
+
+/* ---------- Onboarding ---------- */
+let obSel = [];
+function renderOb() {
+  const lib = allReads().filter(r => r.id !== "mine"), H = [150, 132, 162, 140, 126, 156, 138];
+  const spine = (t, k) => `<button class="spine" type="button" data-ob="${t}" aria-pressed="${obSel.includes(t)}" aria-label="${t}, ${lib.filter(r => r.topic === t).length} reads" style="--c:${tcolor(t)};height:${Math.max(H[k % 7], t.length * 9 + 62)}px"><span class="nm">${t}</span><span class="n">${lib.filter(r => r.topic === t).length}</span></button>`;
+  const half = Math.ceil(TOPICS.length / 2);
+  document.getElementById("obChips").innerHTML = [TOPICS.slice(0, half), TOPICS.slice(half)].map((row, r) => `<div class="shelf-row">${row.map((t, k) => spine(t, k + r * 3)).join("")}</div>`).join("");
+  const go = document.getElementById("obGo"); go.disabled = !obSel.length; go.textContent = obSel.length ? `Continue with ${obSel.length}` : "Pick at least one";
+}
+function showOnboard() { obSel = S.topics.slice(); renderOb(); document.getElementById("onboard").hidden = false; }
+function finishOb(topics) { S.topics = topics; S.onboarded = true; save(); document.getElementById("onboard").hidden = true; renderAll(); location.hash = "#home"; }
+document.getElementById("obChips").addEventListener("click", e => { const c = e.target.closest("[data-ob]"); if (!c) return; const t = c.dataset.ob; obSel = obSel.includes(t) ? obSel.filter(x => x !== t) : obSel.concat(t); renderOb(); });
+document.getElementById("obGo").addEventListener("click", () => finishOb(obSel));
+document.getElementById("obSkip").addEventListener("click", () => finishOb(S.topics));
+
+/* ---------- Create controls ---------- */
+document.getElementById("wTopic").innerHTML = TOPICS.map(t => `<option>${t}</option>`).join("");
+["wTitle","wBody","wKey","wSource","wTopic"].forEach(id => document.getElementById(id).addEventListener("input", renderPreview));
+document.getElementById("writeForm").addEventListener("reset", () => setTimeout(renderPreview));
+document.getElementById("writeForm").addEventListener("submit", e => {
+  e.preventDefault(); const d = draft(); d.id = "u-" + uid();
+  S.mine.unshift(d); save(); e.target.reset(); renderPreview(); renderAll(); toast("Added to My ideas"); openRead("mine", 0);
+});
+
+/* ---------- Routing ---------- */
+const VIEWS = ["home","explore","create","library"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  VIEWS.forEach(x => document.getElementById("v-" + x).hidden = x !== v);
+  document.querySelectorAll("nav.bar a").forEach(a => a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  renderAll(); window.scrollTo(0, 0);
+}
+let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), Math.max(1800, m.length * 55)); }
+function renderAll() { if (typeof renderStreakBar === "function") renderStreakBar(); renderHome(); renderExplore(); renderLibrary(); renderCover(); if (!document.getElementById("onboard").hidden) renderOb(); }
+
+document.getElementById("cYear").textContent = new Date().getFullYear();
+/* ---------- Background: living neurons ----------
+   Soft glowing cells with little dendrites drift slowly. Signals shoot between neighbours along
+   curved paths, light up the cell they reach and sometimes fire onwards in a chain. Runs at about
+   30fps, pauses when the page is hidden, and draws a still picture for reduced motion. */
+const NeuroBg = (() => {
+  const el = document.getElementById("neuro"); if (!el) return null;
+  const cv = document.createElement("canvas"); el.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  const COLS = [[94, 242, 255], [167, 139, 250], [244, 114, 182]];
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1, cells = [], sigs = [], raf = 0, last = 0, acc = 0, nextFire = 0, D = 170;
+
+  function make() {
+    const n = Math.max(14, Math.min(64, Math.round(W * H / 26000)));
+    D = Math.max(140, Math.min(220, Math.sqrt(W * H / n) * 1.35));
+    cells = [...Array(n)].map((_, i) => {
+      const c = COLS[Math.random() < .6 ? 0 : Math.random() < .6 ? 1 : 2];
+      return { i, x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .012, vy: (Math.random() - .5) * .012, r: 1.6 + Math.random() * 1.6, c, glow: 0,
+        dend: [...Array(3 + Math.floor(Math.random() * 3))].map(() => ({ a: Math.random() * 6.28, l: 10 + Math.random() * 22, k: (Math.random() - .5) * .9 })) };
+    });
+  }
+  function size() {
+    const oldW = W; dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
+    if (!cells.length || Math.abs(W - oldW) > 40) make();   /* a phone hiding its address bar keeps the same neurons */
+  }
+  // a gently bowed path between two cells, so signals curve like nerve fibres
+  const bend = (a, b) => { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, k = ((a.i + b.i) % 2 ? 1 : -1) * .18; return [mx - dy * k, my + dx * k]; };
+  const at = (a, b, q, t) => { const u = 1 - t; return [u * u * a.x + 2 * u * t * q[0] + t * t * b.x, u * u * a.y + 2 * u * t * q[1] + t * t * b.y]; };
+  const near = a => cells.filter(b => b !== a && Math.hypot(b.x - a.x, b.y - a.y) < D);
+
+  function fire(from, depth) {
+    const ns = near(from); if (!ns.length) return;
+    const to = ns[Math.floor(Math.random() * ns.length)];
+    from.glow = Math.max(from.glow, .6);
+    sigs.push({ a: from, b: to, p: 0, v: 1 / (500 + Math.random() * 500), depth, c: Math.random() < .7 ? from.c : COLS[Math.floor(Math.random() * 3)] });
+  }
+
+  function draw(dt) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    // drift
+    cells.forEach(c => { c.x += c.vx * dt; c.y += c.vy * dt; if (c.x < -30) c.x = W + 30; if (c.x > W + 30) c.x = -30; if (c.y < -30) c.y = H + 30; if (c.y > H + 30) c.y = -30; c.glow *= Math.pow(.997, dt); });
+    // fibres between neighbours
+    ctx.lineWidth = .8;
+    for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) {
+      const a = cells[i], b = cells[j], d = Math.hypot(b.x - a.x, b.y - a.y); if (d > D) continue;
+      const q = bend(a, b); ctx.strokeStyle = rgba([120, 200, 255], .17 * (1 - d / D) + .2 * Math.max(a.glow, b.glow) * (1 - d / D));
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(q[0], q[1], b.x, b.y); ctx.stroke();
+    }
+    // cells with dendrites
+    cells.forEach(c => {
+      ctx.strokeStyle = rgba(c.c, .24 + .45 * c.glow); ctx.lineWidth = 1;
+      c.dend.forEach(d => { const ex = c.x + Math.cos(d.a) * d.l, ey = c.y + Math.sin(d.a) * d.l, mx = c.x + Math.cos(d.a + d.k) * d.l * .55, my = c.y + Math.sin(d.a + d.k) * d.l * .55;
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke(); });
+      const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r * (5 + 6 * c.glow));
+      g.addColorStop(0, rgba(c.c, .55 + .45 * c.glow)); g.addColorStop(1, rgba(c.c, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c.x, c.y, c.r * (5 + 6 * c.glow), 0, 6.283); ctx.fill();
+      ctx.fillStyle = rgba([230, 250, 255], .5 + .5 * c.glow); ctx.beginPath(); ctx.arc(c.x, c.y, c.r * .7, 0, 6.283); ctx.fill();
+    });
+    // signals shooting along the fibres, with a glowing tail
+    ctx.globalCompositeOperation = "lighter";
+    sigs = sigs.filter(s => {
+      s.p += s.v * dt; const q = bend(s.a, s.b);
+      if (s.p >= 1) { s.b.glow = 1; if (s.depth < 4 && Math.random() < .62) fire(s.b, s.depth + 1); return false; }
+      for (let k = 0; k < 9; k++) {
+        const tt = s.p - k * .028; if (tt < 0) break;
+        const [x, y] = at(s.a, s.b, q, tt), f = 1 - k / 9;
+        ctx.fillStyle = rgba(s.c, .85 * f); ctx.beginPath(); ctx.arc(x, y, .6 + 2.1 * f, 0, 6.283); ctx.fill();
+      }
+      const [hx, hy] = at(s.a, s.b, q, s.p), hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 12);
+      hg.addColorStop(0, rgba(s.c, .55)); hg.addColorStop(1, rgba(s.c, 0)); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy, 12, 0, 6.283); ctx.fill();
+      return true;
+    });
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(80, now - (last || now)); last = now; acc += dt;
+    if (acc < 32) return;                                   // ~30fps is plenty for a background
+    if (now > nextFire && sigs.length < 12) { fire(cells[Math.floor(Math.random() * cells.length)], 0); nextFire = now + 260 + Math.random() * 520; }
+    draw(acc); acc = 0;
+  }
+  function start() { if (!raf && !still) { last = 0; raf = requestAnimationFrame(loop); } }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  size();
+  if (still) { cells.forEach(c => c.glow = Math.random() < .2 ? .7 : 0); draw(0); }
+  else start();
+  addEventListener("resize", () => { size(); if (still) draw(0); });
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  return { start, stop };
+})();
+
+/* ---------- Cover: a thought bubble of neurons with signals running through it ---------- */
+const cover = document.getElementById("cover"), book = document.getElementById("book"), bcv = document.getElementById("brainCv");
+function renderCover() {
+  const n = DBREADS.length ? allReads().filter(r => r.id !== "mine").length : 0;
+  document.getElementById("cvCount").textContent = n ? `${n} READS · ${TOPICS.length} TOPICS · ONLINE` : "RETAIL LIBRARY · BIG IDEAS";
+}
+const Brain = (() => {
+  const W = 300, H = 240;
+  /* No outline any more: the neurons float in a soft cloud. Empty paths keep the drawing code simple. */
+  /* A thought bubble made of neurons: a puffy cloud plus the trailing bubbles. */
+  const shell = new Path2D("M80 152C52 152 44 116 70 106C64 74 98 56 122 70C132 42 174 36 190 62C212 48 248 62 246 92C272 98 274 142 246 150C240 168 214 174 198 164C184 178 154 178 142 166C126 176 98 174 92 160C86 158 82 156 80 152Z"), cereb = new Path2D("M108 186m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M80 210m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M60 228m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"), stem = new Path2D();
+  const inCloud = (c, x, y) => c.isPointInPath(shell, x, y) || c.isPointInPath(cereb, x, y);
+  const folds = [];
+  let ctx, nodes = [], edges = [], sparks = [], raf = 0, t0 = 0, boost = 0;
+  function build() {
+    const c = document.createElement("canvas").getContext("2d");
+    let tries = 0;
+    while (nodes.length < 84 && tries++ < 8000) {
+      const x = 40 + Math.random() * 240, y = 36 + Math.random() * 200;
+      if (!inCloud(c, x, y)) continue;
+      if (nodes.some(n => (n.x - x) ** 2 + (n.y - y) ** 2 < 250)) continue;
+      nodes.push({ x, y, hx: x, hy: y, ph: Math.random() * 6.28, sp: .6 + Math.random() * .8, glow: 0, links: [] });
+    }
+    nodes.forEach((n, i) => {
+      nodes.map((m, j) => [j, (m.x - n.x) ** 2 + (m.y - n.y) ** 2]).filter(([j]) => j !== i).sort((a, b) => a[1] - b[1]).slice(0, 3).forEach(([j]) => {
+        if (!edges.some(e => (e[0] === i && e[1] === j) || (e[0] === j && e[1] === i))) { edges.push([i, j]); n.links.push(j); nodes[j].links.push(i); }
+      });
+    });
+  }
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), r = bcv.getBoundingClientRect();
+    bcv.width = Math.max(1, Math.round(r.width * dpr)); bcv.height = Math.max(1, Math.round(r.height * dpr)); ctx = bcv.getContext("2d");
+  }
+  function spawn(p = 0) {
+    const a = Math.floor(Math.random() * nodes.length), n = nodes[a]; if (!n || !n.links.length) return;
+    sparks.push({ a, b: n.links[Math.floor(Math.random() * n.links.length)], p, v: .014 + Math.random() * .02, hops: 3 + Math.floor(Math.random() * 6), hue: Math.random() < .65 ? 188 : 260 + Math.random() * 70 });
+  }
+  function draw(now, dt) {
+    const s = bcv.width / W; ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, W, H);
+    const pulse = .5 + .5 * Math.sin(now / 900);
+    const g = ctx.createRadialGradient(160, 110, 8, 160, 110, 150); g.addColorStop(0, `rgba(94,170,255,${.18 + .25 * boost})`); g.addColorStop(1, "rgba(94,170,255,0)");
+    ctx.fillStyle = g; ctx.fill(shell); ctx.fill(cereb);
+    nodes.forEach(n => { n.x = n.hx + Math.sin(now / 2400 * n.sp + n.ph) * 2.5; n.y = n.hy + Math.cos(now / 3100 * n.sp + n.ph * 1.3) * 2.5; });   /* drifting */
+    ctx.save(); ctx.shadowColor = "rgba(94,242,255,.9)"; ctx.shadowBlur = 12 + 14 * boost;
+    ctx.strokeStyle = `rgba(94,242,255,${.5 + .3 * pulse + .2 * boost})`; ctx.lineWidth = 1.6; [shell, cereb, stem].forEach(p => ctx.stroke(p)); ctx.restore();
+    ctx.strokeStyle = "rgba(167,139,250,.3)"; ctx.lineWidth = 1; folds.forEach(p => ctx.stroke(p));
+    ctx.lineWidth = .6; ctx.strokeStyle = `rgba(120,200,255,${.15 + .25 * boost})`; ctx.beginPath();
+    edges.forEach(([i, j]) => { ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); }); ctx.stroke();
+    if (Math.random() < (1 + boost * 3) * dt / 16) spawn();
+    ctx.globalCompositeOperation = "lighter";
+    sparks = sparks.filter(k => {
+      k.p += k.v * dt / 16 * (1 + boost * 2);
+      if (k.p >= 1) {
+        const B = nodes[k.b]; B.glow = 1; if (--k.hops <= 0) return false;
+        const nx = B.links.filter(x => x !== k.a), pool = nx.length ? nx : B.links;
+        k.a = k.b; k.b = pool[Math.floor(Math.random() * pool.length)]; k.p = 0;
+      }
+      const A = nodes[k.a], B = nodes[k.b], x = A.x + (B.x - A.x) * k.p, y = A.y + (B.y - A.y) * k.p, tp = Math.max(0, k.p - .55);
+      const tx = A.x + (B.x - A.x) * tp, ty = A.y + (B.y - A.y) * tp;
+      const lg = ctx.createLinearGradient(tx, ty, x, y); lg.addColorStop(0, `hsla(${k.hue},100%,70%,0)`); lg.addColorStop(1, `hsla(${k.hue},100%,75%,.95)`);
+      ctx.strokeStyle = lg; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = `hsl(${k.hue},100%,88%)`; ctx.shadowColor = `hsl(${k.hue},100%,62%)`; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+      return true;
+    });
+    nodes.forEach(n => { n.glow *= .94; ctx.fillStyle = `rgba(${150 + 105 * n.glow},235,255,${.45 + .55 * n.glow})`; ctx.beginPath(); ctx.arc(n.x, n.y, 1.3 + n.glow * 2.4, 0, 7); ctx.fill(); });
+    ctx.globalCompositeOperation = "source-over";
+  }
+  function frame(now) { const dt = t0 ? Math.min(50, now - t0) : 16; t0 = now; draw(now, dt); raf = requestAnimationFrame(frame); }
+  return {
+    start() {
+      if (!nodes.length) build(); size(); cancelAnimationFrame(raf); t0 = 0;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { for (let i = 0; i < 24; i++) spawn(Math.random()); draw(0, 0); raf = 0; }
+      else raf = requestAnimationFrame(frame);
+    },
+    stop() { cancelAnimationFrame(raf); raf = 0; sparks = []; boost = 0; },
+    surge() { boost = 1; for (let i = 0; i < 36; i++) spawn(); },
+    resize() { if (raf) size(); }
+  };
+})();
+function showCover() { renderCover(); cover.hidden = false; Brain.start(); book.focus({ preventScroll: true }); }
+function openBook() {
+  if (cover.classList.contains("boom")) return;
+  try { sessionStorage.setItem("floorwise.opened", "1"); } catch (e) {}
+  const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  cover.classList.add("boom"); Brain.surge();
+  setTimeout(() => {
+    if (!S.onboarded) showOnboard();
+    cover.classList.add("gone");
+    setTimeout(() => { cover.hidden = true; cover.classList.remove("gone", "boom"); Brain.stop(); }, quick ? 0 : 520);
+  }, quick ? 0 : 950);
+}
+book.addEventListener("click", openBook);
+book.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBook(); } });
+document.getElementById("openBook").addEventListener("click", openBook);
+window.addEventListener("resize", () => Brain.resize());
+
+/* ---------- New reads from reads.json (added weekly) ---------- */
+function cleanRead(x) {
+  if (!x || !Array.isArray(x.ideas) || typeof x.id !== "string") return null;
+  const d = { id: x.id };
+  const str = v => typeof v === "string" ? v : "";
+  const topic = TOPICS.includes(x.topic) ? x.topic : "Store Ops";
+  const ideas = x.ideas.filter(i => i && str(i.title) && str(i.body)).map((i, k) => ({
+    id: str(i.id) || d.id + "-" + k, title: str(i.title), body: str(i.body), key: str(i.key), source: str(i.source), topic }));
+  if (!ideas.length || !str(x.title)) return null;
+  return { id: "db-" + d.id, topic, title: str(x.title), author: str(x.author), added: str(x.added), ideas };
+}
+(async () => {
+  try {
+    const res = await fetch("reads.json", { cache: "no-cache" });
+    if (!res.ok) return;
+    const json = await res.json();
+    DBREADS = (Array.isArray(json.reads) ? json.reads : []).map(cleanRead).filter(Boolean)
+      .sort((a, b) => b.added.localeCompare(a.added));
+    renderAll();
+  } catch (e) {}
+})();
+
+window.addEventListener("hashchange", route);
+renderPreview(); route();
+let opened = false; try { opened = sessionStorage.getItem("floorwise.opened") === "1"; } catch (e) {}
+if (!opened) showCover();
+else if (!S.onboarded) showOnboard();
+</script>
+<script>
+/* ---------- Accounts: Firebase sign-in, with progress synced to Firestore ----------
+   Signing in is optional. Progress lives in localStorage; a signed-in user's copy is
+   mirrored to users/{uid} as a JSON string, and the newest revision wins. */
+const FB_CONFIG = null;   /* accounts are off; paste a Firebase web config here to turn on sign-in and sync */
+const FB_VER = "10.12.2";
+const AC = { state: "loading", user: null, mode: "in", confirmDel: false, busy: false, pushT: 0, unsub: null };
+let fbAuth = null, fbDb = null;
+
+const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+(async function initAccounts() {
+  if (!FB_CONFIG) { AC.state = "off"; document.documentElement.classList.add("noacct"); return; }
+  try {
+    for (const m of ["app", "auth", "firestore"]) await loadJs(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${m}-compat.js`);
+    firebase.initializeApp(FB_CONFIG);
+    fbAuth = firebase.auth(); fbDb = firebase.firestore();
+    fbAuth.onAuthStateChanged(onUser);
+  } catch (e) { AC.state = "offline"; renderAccount(); }
+})();
+
+const userDoc = () => fbDb.collection("users").doc(AC.user.uid);
+function queuePush() {
+  if (!AC.user || AC.state !== "in") return;
+  clearTimeout(AC.pushT); AC.pushT = setTimeout(pushState, 1200);
+}
+function pushState() {
+  if (!AC.user) return Promise.resolve();
+  return userDoc().set({ state: JSON.stringify(S), rev: S.rev || 0, updated: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+}
+
+/* First sign-in on a device: combine what is here with what the account already has. */
+function mergeState(a, b) {
+  const uniq = x => [...new Set(x)], m = Object.assign(defaults(), b, a);
+  m.onboarded = !!(a.onboarded || b.onboarded);
+  m.topics = a.onboarded && b.onboarded ? uniq([...(b.topics || []), ...(a.topics || [])]) : (b.onboarded ? b.topics : a.topics) || [];
+  m.goal = b.goal || a.goal || 5;
+  m.liked = uniq([...(b.liked || []), ...(a.liked || [])]);
+  m.iodShown = uniq([...(b.iodShown || []), ...(a.iodShown || [])]);
+  m.iod = b.iod || a.iod;
+  m.seen = {};
+  for (const src of [b.seen || {}, a.seen || {}]) for (const [d, l] of Object.entries(src)) m.seen[d] = uniq([...(m.seen[d] || []), ...l]);
+  const st = new Map();
+  for (const s of [...(b.stashes || []), ...(a.stashes || [])]) { const x = st.get(s.id); st.set(s.id, x ? { ...x, ids: uniq([...x.ids, ...s.ids]) } : { ...s, ids: [...s.ids] }); }
+  m.stashes = [...st.values()];
+  const mine = new Map(); for (const i of [...(b.mine || []), ...(a.mine || [])]) if (!mine.has(i.id)) mine.set(i.id, i);
+  m.mine = [...mine.values()];
+  return m;
+}
+function applyState(next) {
+  S = Object.assign(defaults(), next);
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (S.onboarded) document.getElementById("onboard").hidden = true;
+  renderAll();
+}
+
+async function onUser(u) {
+  if (AC.unsub) { AC.unsub(); AC.unsub = null; }
+  AC.user = u; AC.confirmDel = false; AC.syncErr = false;
+  if (!u) { AC.state = "out"; renderAccount(); return; }
+  AC.state = "syncing"; renderAccount();
+  try {
+    const snap = await userDoc().get();
+    const remote = snap.exists ? JSON.parse(snap.data().state || "{}") : null;
+    const local = JSON.parse(JSON.stringify(S));
+    const next = remote ? mergeState(local, remote) : local;
+    next.rev = Date.now();
+    applyState(next);
+    AC.state = "in"; await pushState();
+    AC.unsub = userDoc().onSnapshot(d => {
+      if (!d.exists || d.metadata.hasPendingWrites) return;
+      const r = JSON.parse(d.data().state || "{}");
+      if ((r.rev || 0) > (S.rev || 0)) applyState(r);
+    }, () => {});
+  } catch (e) {
+    console.warn("Floorwise sync:", e);
+    AC.state = "in"; AC.syncErr = true;
+  }
+  renderAccount();
+}
+
+/* ---------- Account UI ---------- */
+const AUTH_ERR = {
+  "auth/invalid-credential": "That email and password don't match.",
+  "auth/wrong-password": "That email and password don't match.",
+  "auth/user-not-found": "There's no account with that email yet. Create one instead.",
+  "auth/email-already-in-use": "There's already an account with that email. Sign in instead.",
+  "auth/weak-password": "Use at least 6 characters for your password.",
+  "auth/invalid-email": "That email address doesn't look right.",
+  "auth/missing-password": "Enter your password.",
+  "auth/too-many-requests": "Too many tries. Wait a few minutes and try again.",
+  "auth/network-request-failed": "No connection. Check your internet and try again.",
+  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+  "auth/operation-not-allowed": "This sign-in method isn't switched on yet.",
+  "auth/configuration-not-found": "Sign-in isn't set up yet. Please try again later.",
+  "auth/unauthorized-domain": "This site isn't approved for sign-in yet.",
+  "auth/requires-recent-login": "For your safety, sign out, sign back in, then delete your account."
+};
+const authMsg = e => (e && e.code === "auth/popup-closed-by-user") || (e && e.code === "auth/cancelled-popup-request") ? "" : (AUTH_ERR[e && e.code] || "Something went wrong. Please try again.");
+const $ = id => document.getElementById(id);
+
+function renderAccount() {
+  const box = $("acctBox"), btn = $("acctBtn");
+  const u = AC.user, name = u && (u.displayName || u.email || "You");
+  const cvs = $("cvSignin");
+  if (cvs) {
+    const k = streak(); cvs.hidden = !!u;
+    if (k >= 2) { cvs.dataset.auth = "up"; cvs.innerHTML = `Your <span class="hl">${k}-day streak</span> is only on this device. <b>Save it free</b>`; }
+    else { cvs.dataset.auth = "in"; cvs.innerHTML = "Already have an account? <b>Sign in</b>"; }
+  }
+  if (btn) {
+    btn.classList.toggle("on", !!u);
+    btn.innerHTML = u ? `<span>${esc(name.trim()[0].toUpperCase())}</span>` : ico("user");
+    btn.setAttribute("aria-label", u ? "Your account" : "Sign in");
+  }
+  if (typeof renderStreakBar === "function") renderStreakBar();
+  if (!box) return;
+  if (AC.state === "off") { box.innerHTML = ""; return; }
+  if (AC.state === "loading") { box.innerHTML = `<div class="line"><span class="muted">Connecting…</span></div>`; return; }
+  if (AC.state === "offline") { box.innerHTML = `<div class="acct-note">Accounts can't connect right now. Your progress is still saved on this device.</div>`; return; }
+  if (!u) {
+    box.innerHTML = `<div class="acct-note">Sign in to keep your streak, stashes and ideas safe and use them on any device.</div>
+      <div class="acct-btns"><button class="btn primary" type="button" data-auth="in">Sign in</button><button class="btn" type="button" data-auth="up">Create account</button></div>`;
+    return;
+  }
+  const status = AC.state === "syncing" ? "Syncing…" : AC.syncErr ? "Sync paused" : "Synced";
+  box.innerHTML = `<div class="acct-who"><span class="av">${esc(name.trim()[0].toUpperCase())}</span><div><b>${esc(u.displayName || "Signed in")}</b><small>${esc(u.email || "")}</small></div><span class="sync${AC.syncErr ? " warn" : ""}">${status}</span></div>` +
+    (AC.confirmDel
+      ? `<div class="acct-note">Delete your account and everything saved with it? This can't be undone.</div>
+         <div class="acct-btns"><button class="btn danger" type="button" id="delAcctYes"${AC.busy ? " disabled" : ""}>Delete for good</button><button class="btn" type="button" id="delAcctNo">Keep it</button></div>
+         <div class="aerr" id="delErr" role="alert"></div>`
+      : `<div class="acct-btns"><button class="btn" type="button" id="signOut">Sign out</button><button class="btn danger" type="button" id="delAcct">Delete account</button></div>`);
+}
+
+function openAuth(mode) {
+  if (!fbAuth) { toast(AC.state === "offline" ? "Accounts can't connect right now" : "Still connecting, try again in a moment"); return; }
+  AC.mode = mode || "in"; setAuthMode(); $("aErr").textContent = "";
+  $("authDlg").showModal();
+}
+function setAuthMode() {
+  const up = AC.mode === "up";
+  $("authTitle").textContent = up ? "Create your account" : "Welcome back";
+  $("aGo").textContent = up ? "Create account" : "Sign in";
+  $("aSwap").textContent = up ? "Have an account? Sign in" : "New here? Create an account";
+  $("aForgot").hidden = up;
+  $("aPass").autocomplete = up ? "new-password" : "current-password";
+}
+function authBusy(on) { AC.busy = on; ["aGo", "gSign"].forEach(id => $(id).disabled = on); }
+async function afterSignIn(created) {
+  $("authDlg").close(); $("authForm").reset();
+  if (!cover.hidden) openBook();
+  toast(created ? "Account created. Your progress is now saved." : "Signed in. Your progress is synced.");
+}
+
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("aEmail").value.trim(), pass = $("aPass").value;
+  $("aErr").textContent = "";
+  if (!email) { $("aErr").textContent = "Enter your email."; return; }
+  authBusy(true);
+  try {
+    if (AC.mode === "up") await fbAuth.createUserWithEmailAndPassword(email, pass);
+    else await fbAuth.signInWithEmailAndPassword(email, pass);
+    afterSignIn(AC.mode === "up");
+  } catch (err) { $("aErr").textContent = authMsg(err); }
+  authBusy(false);
+});
+$("gSign").addEventListener("click", async () => {
+  $("aErr").textContent = ""; authBusy(true);
+  try {
+    const res = await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    afterSignIn(res.additionalUserInfo && res.additionalUserInfo.isNewUser);
+  } catch (err) { $("aErr").textContent = authMsg(err); }
+  authBusy(false);
+});
+$("aSwap").addEventListener("click", () => { AC.mode = AC.mode === "up" ? "in" : "up"; $("aErr").textContent = ""; setAuthMode(); });
+$("aForgot").addEventListener("click", async () => {
+  const email = $("aEmail").value.trim();
+  if (!email) { $("aErr").textContent = "Enter your email above, then tap Forgot password again."; return; }
+  try { await fbAuth.sendPasswordResetEmail(email); } catch (err) { if (err.code !== "auth/user-not-found") { $("aErr").textContent = authMsg(err); return; } }
+  $("aErr").textContent = ""; toast("If there's an account for that email, a reset link is on its way.");
+});
+$("authClose").addEventListener("click", () => $("authDlg").close());
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-priv]")) { $("privDlg").showModal(); return; }
+  const a = e.target.closest("[data-auth]"); if (a) { openAuth(a.dataset.auth); return; }
+  if (e.target.closest("#acctBtn")) {
+    if (AC.user) { location.hash = "#library"; setTimeout(() => $("acctBox").scrollIntoView({ block: "center" }), 60); }
+    else openAuth("in");
+    return;
+  }
+  if (e.target.closest("#signOut")) {
+    clearTimeout(AC.pushT);
+    pushState().finally(() => fbAuth.signOut().then(() => {
+      const keep = { onboarded: true, topics: S.topics, goal: S.goal };
+      applyState(Object.assign(defaults(), keep));
+      toast("Signed out. Your progress is safe in your account.");
+    }));
+    return;
+  }
+  if (e.target.closest("#delAcct")) { AC.confirmDel = true; renderAccount(); return; }
+  if (e.target.closest("#delAcctNo")) { AC.confirmDel = false; renderAccount(); return; }
+  if (e.target.closest("#delAcctYes")) { deleteAccount(); return; }
+});
+async function deleteAccount() {
+  const u = AC.user; if (!u) return;
+  AC.busy = true; renderAccount(); clearTimeout(AC.pushT);
+  if (AC.unsub) { AC.unsub(); AC.unsub = null; }
+  try {
+    await userDoc().delete();
+    await u.delete();
+    applyState(Object.assign(defaults(), { onboarded: true, topics: S.topics }));
+    toast("Your account and its data have been deleted.");
+  } catch (err) {
+    AC.busy = false; renderAccount();
+    pushState();
+    const el = $("delErr"); if (el) el.textContent = authMsg(err);
+  }
+  AC.busy = false;
+}
+
+/* ---------- Level-up animation for the 7-day streak ----------
+   The neuron cloud charges up from bottom to top as the count reaches 7, then it surges: the cloud expands,
+   turns magenta-to-gold, shockwaves ripple out and a burst of sparks fades away. */
+const LevelUp = (() => {
+  const shell = new Path2D("M80 152C52 152 44 116 70 106C64 74 98 56 122 70C132 42 174 36 190 62C212 48 248 62 246 92C272 98 274 142 246 150C240 168 214 174 198 164C184 178 154 178 142 166C126 176 98 174 92 160C86 158 82 156 80 152Z"), cereb = new Path2D("M108 186m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M80 210m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M60 228m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"), folds = [];   /* the thought bubble */
+  const inCloud = (c, x, y) => c.isPointInPath(shell, x, y) || c.isPointInPath(cereb, x, y);
+  const BX = 158, BY = 136;                       // bubble centre in path space
+  const T = { node0: 200, step: 170, burst: 1450, settle: 2300, end: 2700 };
+  const CY = [94, 242, 255], MG = [244, 114, 182], GD = [251, 191, 36], VI = [167, 139, 250];
+  const mix = (a, b, m) => a.map((v, i) => Math.round(v + (b[i] - v) * m));
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  let cv, ctx, W = 0, H = 0, dpr = 1, raf = 0, t0 = 0, cb = {}, inner = [], edges = [], sparks = [], rings = [], lit = 0, fill = 0, sc = .32, sv = 0, burst = false, settled = false, still = false;
+
+  function build() {
+    const c = document.createElement("canvas").getContext("2d"); inner = []; edges = [];
+    let tries = 0;
+    while (inner.length < 54 && tries++ < 6000) {
+      const x = 40 + Math.random() * 240, y = 36 + Math.random() * 200;
+      if (!inCloud(c, x, y)) continue;
+      if (inner.some(n => (n.x - x) ** 2 + (n.y - y) ** 2 < 300)) continue;
+      inner.push({ x, y, ph: Math.random() * 6.28 });
+    }
+    inner.forEach((n, i) => inner.map((m, j) => [j, (m.x - n.x) ** 2 + (m.y - n.y) ** 2]).filter(([j, d]) => j > i && d < 2200).sort((a, b) => a[1] - b[1]).slice(0, 2).forEach(([j]) => edges.push([i, j])));
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx = cv.getContext("2d");
+  }
+  /* The cloud fills the space above the text; cb.space() says where the text starts. */
+  const geo = () => { const top = Math.max(40, cb.space ? cb.space() : H * .6); const s = Math.max(.12, Math.min(W * .62 / 300, top * .62 / 240, 1.25)); return { s, cx: W / 2, cy: top / 2 + 6 }; };
+
+  function doBurst(g) {
+    burst = true; sv += .0026; cb.burst && cb.burst();
+    for (let i = 0; i < 3; i++) rings.push({ t: T.burst + i * 150, c: [GD, MG, CY][i] });
+    for (let i = 0; i < 120; i++) {
+      const a = Math.random() * 6.28, v = .15 + Math.random() * .55;
+      sparks.push({ x: g.cx, y: g.cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: [GD, MG, CY, VI][i % 4], r: 1 + Math.random() * 1.8, ph: Math.random() * 6.28 });
+    }
+  }
+  function toOrbit(g) {
+    settled = true; cb.settle && cb.settle();
+  }
+
+  function frame(now, dt) {
+    const t = now - t0, g = geo();
+    while (lit < 7 && t >= T.node0 + lit * T.step) { lit++; sv += .0012; rings.push({ t: T.node0 + (lit - 1) * T.step, c: CY, small: true }); cb.count && cb.count(lit); }
+    fill += ((burst ? 1 : lit / 7) - fill) * Math.min(1, dt / 120);
+    if (!burst && t >= T.burst) doBurst(g);
+    if (burst && !settled && t >= T.settle) toOrbit(g);
+    const m = burst ? Math.min(1, (t - T.burst) / 700) : 0;                 // colour shift
+    /* Size runs on a spring: a third of full size at the start, a pop bigger on each count, then a big bouncy swell on 7. */
+    const target = burst ? 1 : .32 + .3 * lit / 7;
+    for (let k = 0; k < dt; k += 4) { sv += (target - sc) * .00016 * 4; sv *= Math.pow(.9935, 4); sc += sv * 4; }
+    const scale = sc * (settled ? 1 + .025 * Math.sin(t / 600) : 1);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    // background glow
+    const bg = ctx.createRadialGradient(g.cx, g.cy, 10, g.cx, g.cy, Math.max(W, H) * .8);
+    bg.addColorStop(0, rgba(mix(CY, MG, m), .16 + .16 * m)); bg.addColorStop(.45, rgba(mix([18, 35, 74], [60, 20, 70], m), .35)); bg.addColorStop(1, "rgba(6,9,18,0)");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // flash
+    if (burst && t - T.burst < 420) { ctx.fillStyle = `rgba(255,214,150,${.28 * (1 - (t - T.burst) / 420)})`; ctx.fillRect(0, 0, W, H); }
+    // shockwave rings
+    const diag = Math.hypot(W, H);
+    rings.forEach(r => { const rt = t - r.t; if (rt < 0) return;
+      const rad = r.small ? 130 * g.s * .78 + rt * .12 : rt * .75, a = r.small ? .55 * (1 - rt / 650) : 1 - rad / diag; if (a <= 0) return;
+      ctx.beginPath(); ctx.arc(g.cx, g.cy, rad, 0, 6.283); ctx.strokeStyle = rgba(r.c, a * .8); ctx.lineWidth = 3 * a + .5; ctx.shadowColor = rgba(r.c, a); ctx.shadowBlur = 16; ctx.stroke(); ctx.shadowBlur = 0; });
+
+    // the neuron cloud
+    ctx.save(); ctx.translate(g.cx, g.cy); ctx.scale(g.s * scale, g.s * scale); ctx.translate(-BX, -BY);
+    const fillA = .1 + .05 * lit / 7 + .18 * m;
+    const fg = ctx.createLinearGradient(40, 20, 280, 200); fg.addColorStop(0, rgba(mix(CY, MG, m), fillA)); fg.addColorStop(1, rgba(mix(VI, GD, m), fillA));
+    ctx.fillStyle = fg; ctx.fill(shell); ctx.fill(cereb);
+    const fy = 206 - fill * 192;                                             // charge level, bottom to top
+    if (m < 1) {
+      ctx.save(); ctx.beginPath(); ctx.rect(0, fy, 320, 240); ctx.clip();
+      const cg = ctx.createLinearGradient(0, fy, 0, 210); cg.addColorStop(0, rgba(CY, .42 * (1 - m))); cg.addColorStop(1, rgba(VI, .18 * (1 - m)));
+      ctx.fillStyle = cg; ctx.fill(shell); ctx.fill(cereb); ctx.restore();
+      ctx.save(); ctx.clip(shell); ctx.strokeStyle = rgba([220, 250, 255], .85 * (1 - m)); ctx.lineWidth = 2.4; ctx.shadowColor = rgba(CY, 1); ctx.shadowBlur = 14;
+      ctx.beginPath(); for (let x = 30; x <= 290; x += 6) { const y = fy + Math.sin(x / 14 + t / 160) * 2.2; x === 30 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); ctx.restore();
+    }
+    ctx.lineWidth = .8; ctx.strokeStyle = rgba(mix(CY, GD, m), .18 + .12 * lit / 7 + .3 * m); ctx.beginPath();
+    edges.forEach(([i, j]) => { ctx.moveTo(inner[i].x, inner[i].y); ctx.lineTo(inner[j].x, inner[j].y); }); ctx.stroke();
+    inner.forEach(n => { const tw = .5 + .5 * Math.sin(t / 400 + n.ph), on = n.y >= fy; ctx.beginPath(); ctx.arc(n.x, n.y, (on ? 2.2 : 1.4) + 1.2 * m * tw, 0, 6.283); ctx.fillStyle = on && m < 1 ? rgba([200, 248, 255], .9) : rgba(mix(CY, m > .5 ? GD : MG, m), .25 + .55 * m * tw); ctx.fill(); });
+    ctx.strokeStyle = rgba(VI, .35 + .2 * m); ctx.lineWidth = 1.4; folds.forEach(p => ctx.stroke(p));
+    const sg = ctx.createLinearGradient(40, 20, 280, 200); sg.addColorStop(0, rgba(mix(CY, MG, m), 1)); sg.addColorStop(1, rgba(mix(CY, GD, m), 1));
+    ctx.strokeStyle = sg; ctx.lineWidth = 3.2 + 1.2 * m; ctx.shadowColor = rgba(mix(CY, MG, m), .9); ctx.shadowBlur = 14 + 22 * m + 8 * lit / 7;
+    ctx.stroke(shell); ctx.stroke(cereb); ctx.restore();
+
+    // sparks: burst outwards, then settle into orbit
+    ctx.globalCompositeOperation = "lighter";
+    sparks.forEach(p => {
+      let px = p.x, py = p.y;
+      const d = Math.pow(.985, dt / 16); p.vx *= d; p.vy *= d; p.x += p.vx * dt; p.y += p.vy * dt;
+      const life = 1 - (t - T.burst) / (1100 + p.r * 300); if (life <= 0) return;   /* sparks fly out and fade away */
+      const tw = (.55 + .45 * Math.sin(t / 260 + p.ph)) * life;
+      ctx.strokeStyle = rgba(p.c, .5 * tw); ctx.lineWidth = p.r; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = rgba(p.c, .9 * tw); ctx.fill();
+    });
+    ctx.globalCompositeOperation = "source-over";
+    if (settled && sparks.length && t > T.burst + 2200) sparks = [];
+  }
+
+  let last = 0;
+  function loop(now) { const dt = Math.min(48, now - (last || now)); last = now; frame(now, dt); raf = requestAnimationFrame(loop); }
+  function skip() {
+    if (still) return;
+    const now = performance.now(), g = geo();
+    if (now - t0 >= T.settle) return;
+    t0 = now - T.settle - 1; lit = 0;
+    if (!burst) doBurst(g);
+    sparks = []; rings = []; sc = 1; sv = 0; toOrbit(g);
+  }
+  return {
+    play(canvas, callbacks = {}) {
+      this.stop(); cv = canvas; cb = callbacks; size(); build();
+      sparks = []; rings = []; lit = 0; fill = 0; sc = .32; sv = 0; burst = settled = false; last = 0;
+      still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (still) {                                     // no motion: draw the finished picture once
+        t0 = performance.now() - 6000; const g = geo(); doBurst(g); rings = []; sparks = []; sc = 1; sv = 0; fill = 1;
+        toOrbit(g); frame(performance.now(), 16); return;
+      }
+      t0 = performance.now(); raf = requestAnimationFrame(loop);
+    },
+    skip, stop() { cancelAnimationFrame(raf); raf = 0; },
+    resize() { if (cv) size(); }
+  };
+})();
+
+/* ---------- 7-day level-up, and the streak bar that leads to it ----------
+   The level-up plays once per account (or device), for everyone, the first time the streak reaches 7.
+   Signed-out readers are invited to save their streak; it never blocks reading. It also unlocks the gold header mark. */
+function celebrate() {
+  if (S.lvl7 || document.querySelector("dialog[open]")) return false;
+  const k = streak(); if (k < 7) return false;
+  S.lvl7 = true; save(); nudgedThisVisit = true;
+  const signedIn = !!AC.user, lvl = $("lvl");
+  $("mileText").textContent = !FB_CONFIG ? "Seven days of retail know-how in a row. Keep it going." : signedIn ? "Your streak is saved to your account. Keep it going." : "Don't lose it. A free account keeps your streak, stashes and ideas safe on any device.";
+  $("mileSave").hidden = signedIn || !FB_CONFIG; $("mileLater").textContent = signedIn ? "Keep reading" : "Not now, keep reading";
+  lvl.classList.remove("burst", "settle"); $("mileNum").textContent = "1";
+  $("mileDlg").showModal();
+  LevelUp.play($("lvlCv"), {
+    space: () => lvl.querySelector(".lvl-num").getBoundingClientRect().top - 12,
+    count: n => $("mileNum").textContent = n,
+    burst: () => { lvl.classList.add("burst"); $("mileNum").textContent = k; renderStreakBar(); },
+    settle: () => lvl.classList.add("settle")
+  });
+  return true;
+}
+$("lvl").addEventListener("click", e => { if (!e.target.closest("button")) LevelUp.skip(); });
+$("mileDlg").addEventListener("close", () => LevelUp.stop());
+$("mileSave").addEventListener("click", () => { $("mileDlg").close(); openAuth("up"); });
+addEventListener("resize", () => LevelUp.resize());
+
+const SB_MSG = { 3: "3 days in a row. 4 more to level up", 4: "Halfway to your 7-day level-up", 5: "5 days. Just 2 more to go", 6: "One more day to level up. Don't break it now" };
+function renderStreakBar() {
+  const el = $("sbar"), brand = document.querySelector(".brand"), k = streak();
+  if (brand) brand.classList.toggle("gold", !!S.lvl7);
+  if (!el) return;
+  if (!SB_MSG[k]) { el.hidden = true; el.innerHTML = ""; return; }
+  const todayDone = seenToday().length > 0, saveLink = !AC.user && AC.state === "out";
+  el.hidden = false;
+  el.innerHTML = `<div class="sb-top"><span>${SB_MSG[k]}</span><svg class="sb-brain" viewBox="0 0 40 30" aria-hidden="true"><path d="M9 19C4 19 3 13 7 12C6 7 11 4 15 6C17 2 24 2 26 6C30 4 35 7 34 11C38 12 38 18 34 19C33 22 29 23 27 21C25 24 19 24 17 22C14 24 10 23 9 19Z" fill="rgba(251,191,36,.14)" stroke="#fbbf24" stroke-width="1.6" stroke-linejoin="round"/><path class="bpulse" d="M11 15L17 10L22 15L29 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><g><circle cx="11" cy="15" r="1.6" fill="#fbbf24"/><circle cx="17" cy="10" r="1.6" fill="#fbbf24"/><circle cx="22" cy="15" r="1.8" fill="#f472b6"/><circle cx="29" cy="11" r="1.6" fill="#a78bfa"/><circle cx="8" cy="25" r="2" fill="#fbbf24"/><circle cx="4" cy="28.5" r="1.2" fill="#fbbf24"/></g></svg></div>
+    <div class="sb-track" role="progressbar" aria-label="Streak towards 7 days" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${k}"><i style="width:${(k / 7 * 100).toFixed(1)}%"></i></div>` +
+    (todayDone && !saveLink ? "" : `<div class="sb-foot"><span class="sb-sub">${todayDone ? "" : "Read one idea today to keep it going."}</span>${saveLink ? '<button class="linkbtn sb-save" type="button" data-auth="up">Save your streak free</button>' : ""}</div>`);
+}
+
+/* ---------- Sign-up prompt ----------
+   Shown to signed-out readers at good moments (a finished read, a stash, the daily goal).
+   At most once per visit, two days apart, and three times in total; each reason only once.
+   After that, readers on a 5-day streak or longer get one reminder a month. */
+const NUDGE_KEY = "floorwise.nudge";
+const NUDGE_COPY = {
+  read: ["Nice, that's a read done", "Create a free account so your reads and streak are saved, even if you change phones."],
+  goal: ["You hit your daily goal", "Make a free account so your streak is never lost, and pick up on any device."],
+  streak: ["", "That streak is worth keeping. Create a free account so it is saved and follows you to any device."],
+  stash: ["Keep your stashes safe", "Right now your stashes live only on this device. A free account keeps them safe and with you everywhere."]
+};
+let nudgedThisVisit = false;
+function nudge(reason) {
+  if (celebrate()) return;
+  if (AC.user || AC.state !== "out" || nudgedThisVisit || !NUDGE_COPY[reason]) return;
+  if (document.querySelector("dialog[open]")) return;
+  let n; try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) { n = {}; }
+  n.done = n.done || {};
+  const since = Date.now() - (n.last || 0);
+  const firstRound = (n.count || 0) < 3 && !n.done[reason] && since >= 2 * 864e5;
+  const monthly = streak() >= 5 && since >= 30 * 864e5;   /* regular readers get a gentle reminder once a month */
+  if (!firstRound && !monthly) return;
+  if (monthly && !firstRound) { reason = "streak"; NUDGE_COPY.streak[0] = `${streak()} days in a row`; }
+  n.count = (n.count || 0) + 1; n.last = Date.now(); n.done[reason] = true;
+  try { localStorage.setItem(NUDGE_KEY, JSON.stringify(n)); } catch (e) {}
+  nudgedThisVisit = true;
+  $("nudgeTitle").textContent = NUDGE_COPY[reason][0];
+  $("nudgeText").textContent = NUDGE_COPY[reason][1];
+  $("nudgeDlg").showModal();
+}
+$("nudgeUp").addEventListener("click", () => { $("nudgeDlg").close(); openAuth("up"); });
+$("nudgeIn").addEventListener("click", () => { $("nudgeDlg").close(); openAuth("in"); });
+let stashedNow = false;
+$("pick").addEventListener("change", e => { if (e.target.checked) stashedNow = true; });
+$("stashDlg").addEventListener("close", () => { if (stashedNow) { stashedNow = false; setTimeout(() => nudge("stash"), 350); } });
+renderAccount();
+</script>
+</body>
+</html>
