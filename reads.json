@@ -9846,6 +9846,66 @@
           "source": "Moneyball, Michael Lewis (2003)"
         }
       ]
+    },
+    {
+      "id": "2026-12-08-speed-of-trust",
+      "topic": "Relationships",
+      "title": "Build trust on purpose",
+      "author": "Stephen M.R. Covey",
+      "added": "2026-12-08",
+      "ideas": [
+        {
+          "id": "2026-12-08-speed-of-trust-1",
+          "title": "Low trust is a hidden tax",
+          "body": "When people do not trust each other, everything slows down. Extra checks, sign-offs and defensive emails pile up, and the cost goes up with them. When trust is high, the same work moves faster and costs less. Covey treats trust as a practical economic factor, not just a nice feeling.",
+          "key": "everything slows down",
+          "source": "The Speed of Trust, Stephen M.R. Covey (2006)"
+        },
+        {
+          "id": "2026-12-08-speed-of-trust-2",
+          "title": "Trust needs character and competence",
+          "body": "People trust you when they believe in both who you are and what you can do. Covey breaks this into four parts: integrity, good intent, real capability and a track record of results. A kind person who never delivers loses trust, and so does a skilled person with a hidden agenda.",
+          "key": "both who you are and what you can do",
+          "source": "The Speed of Trust, Stephen M.R. Covey (2006)"
+        },
+        {
+          "id": "2026-12-08-speed-of-trust-3",
+          "title": "Extend trust, but with your eyes open",
+          "body": "Leaders who never trust anyone get timid, checked-out teams. Covey argues for giving trust first, then adjusting based on the situation, the risk and the person's record. He calls this smart trust: a generous starting point, balanced by clear thinking about what is at stake.",
+          "key": "giving trust first",
+          "source": "The Speed of Trust, Stephen M.R. Covey (2006)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-talking-to-strangers",
+      "topic": "Communication",
+      "title": "Read strangers with humility",
+      "author": "Malcolm Gladwell",
+      "added": "2026-12-08",
+      "ideas": [
+        {
+          "id": "2026-12-08-talking-to-strangers-1",
+          "title": "We default to believing people",
+          "body": "Drawing on psychologist Tim Levine's work, Gladwell says we start from the assumption that others are telling the truth. We only change our minds once doubts become overwhelming. This keeps everyday life running smoothly, but it is also why skilled liars can fool smart people for years.",
+          "key": "start from the assumption that others are telling the truth",
+          "source": "Talking to Strangers, Malcolm Gladwell (2019)"
+        },
+        {
+          "id": "2026-12-08-talking-to-strangers-2",
+          "title": "Faces do not always match feelings",
+          "body": "We expect a person's outward manner to reveal what is going on inside: nervous people look nervous, honest people look sincere. Gladwell calls this the illusion of transparency. People whose expressions do not fit the script are often badly misjudged, even when they are innocent.",
+          "key": "illusion of transparency",
+          "source": "Talking to Strangers, Malcolm Gladwell (2019)"
+        },
+        {
+          "id": "2026-12-08-talking-to-strangers-3",
+          "title": "Meeting someone can mislead you",
+          "body": "Gladwell cites a study where a computer model predicted which defendants would reoffend better than judges who saw them in person. Face-to-face impressions added confidence but not accuracy. The lesson: hold first impressions loosely and lean on evidence, not on how well you think you read people.",
+          "key": "added confidence but not accuracy",
+          "source": "Talking to Strangers, Malcolm Gladwell (2019)"
+        }
+      ]
     }
   ]
 }
