@@ -9906,6 +9906,66 @@
           "source": "Talking to Strangers, Malcolm Gladwell (2019)"
         }
       ]
+    },
+    {
+      "id": "2026-12-09-leadership-on-the-line",
+      "topic": "Leadership",
+      "title": "Lead through real change",
+      "author": "Ronald Heifetz and Marty Linsky",
+      "added": "2026-12-09",
+      "ideas": [
+        {
+          "id": "2026-12-09-leadership-on-the-line-1",
+          "title": "Tell technical problems from adaptive ones",
+          "body": "Some problems have a known fix that an expert can apply. Others can only be solved when the people involved change their habits, priorities or beliefs. Leaders often fail by treating that second kind as if a clever answer from the top could settle it.",
+          "key": "treating that second kind as if a clever answer from the top could settle it",
+          "source": "Leadership on the Line, Ronald Heifetz and Marty Linsky (2002)"
+        },
+        {
+          "id": "2026-12-09-leadership-on-the-line-2",
+          "title": "Get on the balcony",
+          "body": "In the middle of a meeting or a crisis, you only see what is right in front of you. Step back now and then, as if watching a dance floor from above, to notice patterns, alliances and what is being avoided. Then go back in and act on what you saw.",
+          "key": "Step back now and then",
+          "source": "Leadership on the Line, Ronald Heifetz and Marty Linsky (2002)"
+        },
+        {
+          "id": "2026-12-09-leadership-on-the-line-3",
+          "title": "Give the work back",
+          "body": "When people bring you a hard problem, taking it off their hands feels helpful but keeps them dependent. Hand the hard choices back to the people who must live with them, and keep the pressure high enough to force progress but low enough that they do not shut down.",
+          "key": "Hand the hard choices back to the people who must live with them",
+          "source": "Leadership on the Line, Ronald Heifetz and Marty Linsky (2002)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-sports-gene",
+      "topic": "Sport",
+      "title": "Genes, training and talent",
+      "author": "David Epstein",
+      "added": "2026-12-09",
+      "ideas": [
+        {
+          "id": "2026-12-09-sports-gene-1",
+          "title": "Elite anticipation is learned",
+          "body": "Top baseball hitters can look helpless against an elite softball pitcher. Their speed comes from reading cues they have studied for years, not from faster reflexes. Change the cues and the edge disappears, which shows how much expert skill is trained pattern-spotting.",
+          "key": "expert skill is trained pattern-spotting",
+          "source": "The Sports Gene, David Epstein (2013)"
+        },
+        {
+          "id": "2026-12-09-sports-gene-2",
+          "title": "People respond to training differently",
+          "body": "In the HERITAGE Family Study, people followed the same endurance programme, yet their fitness gains ranged from large to almost none, and the pattern ran in families. If a plan is not working for you, the answer may be a different plan rather than more willpower.",
+          "key": "the answer may be a different plan rather than more willpower",
+          "source": "The Sports Gene, David Epstein (2013)"
+        },
+        {
+          "id": "2026-12-09-sports-gene-3",
+          "title": "Find the sport that fits your body",
+          "body": "Over the twentieth century, elite athletes’ bodies became more specialised as each sport drew in the shapes that suited it best. Height, limb length and build matter a great deal at the top. Matching your natural frame to the right sport can matter as much as effort.",
+          "key": "Matching your natural frame to the right sport",
+          "source": "The Sports Gene, David Epstein (2013)"
+        }
+      ]
     }
   ]
 }
