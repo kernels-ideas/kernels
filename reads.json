@@ -9966,6 +9966,66 @@
           "source": "The Sports Gene, David Epstein (2013)"
         }
       ]
+    },
+    {
+      "id": "2026-12-10-first-90-days",
+      "topic": "Leadership",
+      "title": "Win your first 90 days",
+      "author": "Michael D. Watkins",
+      "added": "2026-12-10",
+      "ideas": [
+        {
+          "id": "2026-12-10-first-90-days-1",
+          "title": "Promote yourself before you start",
+          "body": "A new role needs a new mindset, not just a new title. The skills that got you promoted are often not the ones the next level needs. Consciously let go of your old job, decide what you must learn, and stop doing work that now belongs to your team.",
+          "key": "let go of your old job",
+          "source": "The First 90 Days, Michael D. Watkins (2003)"
+        },
+        {
+          "id": "2026-12-10-first-90-days-2",
+          "title": "Agree on success with your new boss",
+          "body": "Do not assume you know what your manager wants. Early on, talk openly about the situation, their expectations, how they like to communicate and what resources you will get. Clear agreements up front prevent nasty surprises at your first review.",
+          "key": "Do not assume you know what your manager wants",
+          "source": "The First 90 Days, Michael D. Watkins (2003)"
+        },
+        {
+          "id": "2026-12-10-first-90-days-3",
+          "title": "Secure early wins",
+          "body": "People form opinions of a new leader fast. Pick a few visible problems you can fix in the first weeks, ideally ones that matter to your team and your boss. Small early wins build credibility and momentum, which buys you room for bigger changes later.",
+          "key": "Small early wins build credibility and momentum",
+          "source": "The First 90 Days, Michael D. Watkins (2003)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-epicurus",
+      "topic": "Philosophy",
+      "title": "Simple pleasures, calm mind",
+      "author": "Epicurus",
+      "added": "2026-12-10",
+      "ideas": [
+        {
+          "id": "2026-12-10-epicurus-1",
+          "title": "Pleasure means peace, not excess",
+          "body": "Epicurus is often mistaken for a party philosopher. His goal was a body free of pain and a mind free of worry. Plain food, good company and a quiet mind gave more lasting pleasure than luxury, which tends to bring new cravings and new anxieties.",
+          "key": "a body free of pain and a mind free of worry",
+          "source": "Letter to Menoeceus, Epicurus (c. 300 BC)"
+        },
+        {
+          "id": "2026-12-10-epicurus-2",
+          "title": "Sort your desires",
+          "body": "Epicurus split desires into three kinds: natural and necessary, like food and shelter; natural but unnecessary, like fancy meals; and empty ones, like fame and endless wealth. Meet the first, enjoy the second lightly, and drop the third. Fewer wants means fewer ways to be disappointed.",
+          "key": "Fewer wants means fewer ways to be disappointed",
+          "source": "Letter to Menoeceus, Epicurus (c. 300 BC)"
+        },
+        {
+          "id": "2026-12-10-epicurus-3",
+          "title": "Friendship is the greatest good",
+          "body": "Of everything that makes a whole life happy, Epicurus ranked friendship highest. He lived with his friends in a shared garden community. Knowing people have your back gives a security that money cannot buy.",
+          "key": "Epicurus ranked friendship highest",
+          "source": "Principal Doctrines, Epicurus (c. 300 BC)"
+        }
+      ]
     }
   ]
 }
