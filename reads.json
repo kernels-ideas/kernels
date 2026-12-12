@@ -10086,6 +10086,66 @@
           "source": "A Technique for Producing Ideas, James Webb Young (1940)"
         }
       ]
+    },
+    {
+      "id": "2026-12-12-whos-got-the-monkey",
+      "topic": "Leadership",
+      "title": "Don't take your team's monkeys",
+      "author": "William Oncken Jr. and Donald L. Wass",
+      "added": "2026-12-12",
+      "ideas": [
+        {
+          "id": "2026-12-12-whos-got-the-monkey-1",
+          "title": "Spot the monkey changing backs",
+          "body": "A \"monkey\" is the next move on a problem. When someone stops you in the corridor and you say \"let me think about it\", the next move is now yours. Do that often and you end up working for your team instead of the other way round.",
+          "key": "the next move is now yours",
+          "source": "William Oncken Jr. and Donald L. Wass, \"Management Time: Who's Got the Monkey?\", Harvard Business Review, 1974"
+        },
+        {
+          "id": "2026-12-12-whos-got-the-monkey-2",
+          "title": "Hand the next step back",
+          "body": "When a report brings you a problem, end the conversation with the next action still on their side. Ask them to come back with a recommendation, not a question. You stay involved and supportive, but they keep ownership of the work.",
+          "key": "a recommendation, not a question",
+          "source": "William Oncken Jr. and Donald L. Wass, \"Management Time: Who's Got the Monkey?\", Harvard Business Review, 1974"
+        },
+        {
+          "id": "2026-12-12-whos-got-the-monkey-3",
+          "title": "Agree how much freedom each task gets",
+          "body": "Not every task needs the same leash. Some people should act and report later; others should check in before acting. Agree the level of initiative up front and set a check-in time, so you neither micromanage nor lose track.",
+          "key": "Agree the level of initiative up front",
+          "source": "William Oncken Jr. and Donald L. Wass, \"Management Time: Who's Got the Monkey?\", Harvard Business Review, 1974"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-boys-in-the-boat",
+      "topic": "Sport",
+      "title": "Find your swing as a team",
+      "author": "Daniel James Brown",
+      "added": "2026-12-12",
+      "ideas": [
+        {
+          "id": "2026-12-12-boys-in-the-boat-1",
+          "title": "Swing beats raw strength",
+          "body": "The University of Washington eight that won gold at the 1936 Berlin Olympics were not simply the strongest crew. Rowers call it swing: the rare state when every stroke moves in perfect unison and the boat seems to run by itself. Harmony mattered more than any single star.",
+          "key": "Harmony mattered more than any single star",
+          "source": "Daniel James Brown, The Boys in the Boat, 2013"
+        },
+        {
+          "id": "2026-12-12-boys-in-the-boat-2",
+          "title": "Trust is the hidden muscle",
+          "body": "Joe Rantz, a rower who had largely fended for himself since childhood, held back from his crewmates. Boatbuilder George Pocock told him the crew would only click once he trusted and cared for the men around him. When Joe let them in, the boat got faster.",
+          "key": "When Joe let them in, the boat got faster",
+          "source": "Daniel James Brown, The Boys in the Boat, 2013"
+        },
+        {
+          "id": "2026-12-12-boys-in-the-boat-3",
+          "title": "Give up your ego to the crew",
+          "body": "In an eight, a rower who pulls harder than the rest can upset the boat. Each one has to match the others, even if it means holding back. Real teamwork means fitting your effort to the group, not showing off what you alone can do.",
+          "key": "fitting your effort to the group",
+          "source": "Daniel James Brown, The Boys in the Boat, 2013"
+        }
+      ]
     }
   ]
 }
