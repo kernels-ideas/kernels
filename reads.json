@@ -10146,6 +10146,66 @@
           "source": "Daniel James Brown, The Boys in the Boat, 2013"
         }
       ]
+    },
+    {
+      "id": "2026-12-13-peopleware",
+      "topic": "Leadership",
+      "title": "Manage people, not machines",
+      "author": "Tom DeMarco and Timothy Lister",
+      "added": "2026-12-13",
+      "ideas": [
+        {
+          "id": "2026-12-13-peopleware-1",
+          "title": "Your job is to clear the way",
+          "body": "DeMarco and Lister argue that most failed projects fail for human reasons, not technical ones. A manager is not there to push people into working. The real job is to remove the obstacles, noise and nonsense that stop capable people from doing good work.",
+          "key": "remove the obstacles, noise and nonsense",
+          "source": "Peopleware: Productive Projects and Teams, Tom DeMarco and Timothy Lister (1987)"
+        },
+        {
+          "id": "2026-12-13-peopleware-2",
+          "title": "Pressure buys speed by selling quality",
+          "body": "Squeezing people with tighter deadlines rarely makes them think faster. Instead they quietly cut corners, and the cost shows up later as rework and lost pride. People care deeply about doing work they can be proud of, so protecting quality protects morale too.",
+          "key": "protecting quality protects morale too",
+          "source": "Peopleware: Productive Projects and Teams, Tom DeMarco and Timothy Lister (1987)"
+        },
+        {
+          "id": "2026-12-13-peopleware-3",
+          "title": "You can't build a team, only stop killing it",
+          "body": "The authors say a team that truly gels is hard to manufacture but easy to destroy. They list team killers such as defensive micromanagement, phoney deadlines, needless paperwork and splitting people across too many projects. Trust people, keep them together and let the team form on its own.",
+          "key": "easy to destroy",
+          "source": "Peopleware: Productive Projects and Teams, Tom DeMarco and Timothy Lister (1987)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-russell-happiness",
+      "topic": "Philosophy",
+      "title": "Look outward to be happy",
+      "author": "Bertrand Russell",
+      "added": "2026-12-13",
+      "ideas": [
+        {
+          "id": "2026-12-13-russell-happiness-1",
+          "title": "Forget yourself a little",
+          "body": "Russell noticed he grew happier as he worried less about his own failings and paid more attention to the world. Constant self-focus breeds boredom and gloom. Wide, friendly interest in people and things outside yourself gives life its zest.",
+          "key": "Wide, friendly interest in people and things",
+          "source": "The Conquest of Happiness, Bertrand Russell (1930)"
+        },
+        {
+          "id": "2026-12-13-russell-happiness-2",
+          "title": "Think it through once, then drop it",
+          "body": "Russell advised giving a worry your full attention when a decision is actually due, then refusing to chew on it again until something new turns up. For a fear that keeps returning, picture the worst realistic outcome and notice that you could survive it. The dread usually shrinks.",
+          "key": "picture the worst realistic outcome",
+          "source": "The Conquest of Happiness, Bertrand Russell (1930)"
+        },
+        {
+          "id": "2026-12-13-russell-happiness-3",
+          "title": "Envy steals what you already have",
+          "body": "Russell saw envy as one of the strongest causes of unhappiness. Comparing yourself with others has no end, because someone always has more. Enjoying what is in front of you, rather than measuring it against others, is the practical cure.",
+          "key": "Comparing yourself with others has no end",
+          "source": "The Conquest of Happiness, Bertrand Russell (1930)"
+        }
+      ]
     }
   ]
 }
