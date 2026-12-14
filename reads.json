@@ -10206,6 +10206,66 @@
           "source": "The Conquest of Happiness, Bertrand Russell (1930)"
         }
       ]
+    },
+    {
+      "id": "2026-12-14-tuckman-team-stages",
+      "topic": "Leadership",
+      "title": "Guide a team through its stages",
+      "author": "Bruce Tuckman",
+      "added": "2026-12-14",
+      "ideas": [
+        {
+          "id": "2026-12-14-tuckman-team-stages-1",
+          "title": "Every new team goes through stages",
+          "body": "Psychologist Bruce Tuckman reviewed studies of small groups and saw a common pattern. Teams start by forming, move into storming, settle through norming and only then reach performing. Knowing where your team is helps you give it what it needs next.",
+          "key": "forming, move into storming, settle through norming",
+          "source": "Developmental Sequence in Small Groups, Bruce Tuckman (1965)"
+        },
+        {
+          "id": "2026-12-14-tuckman-team-stages-2",
+          "title": "Friction is a stage, not a failure",
+          "body": "Once politeness wears off, people push back on goals, roles and each other. Many leaders panic and smooth it over, but this storming is how a group works out how it will really operate. Bring the disagreements into the open and settle them, rather than burying them.",
+          "key": "Bring the disagreements into the open",
+          "source": "Developmental Sequence in Small Groups, Bruce Tuckman (1965)"
+        },
+        {
+          "id": "2026-12-14-tuckman-team-stages-3",
+          "title": "Mark the ending too",
+          "body": "In 1977 Tuckman and Mary Ann Jensen added a fifth stage, adjourning, for when a group finishes its work and breaks up. Endings affect people too. Take time to recognise what the team achieved and what it learned before everyone moves on.",
+          "key": "recognise what the team achieved",
+          "source": "Stages of Small-Group Development Revisited, Bruce Tuckman and Mary Ann Jensen (1977)"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-kelley-creative-confidence",
+      "topic": "Creativity",
+      "title": "Build creative confidence",
+      "author": "Tom Kelley and David Kelley",
+      "added": "2026-12-14",
+      "ideas": [
+        {
+          "id": "2026-12-14-kelley-creative-confidence-1",
+          "title": "Everyone has creative ability",
+          "body": "The Kelley brothers, founders of the design firm IDEO and Stanford's d.school, argue that creativity is not a rare gift. Many people decide early on that they are \"not creative\" and stop trying. The ability is still there; what is missing is the confidence to use it.",
+          "key": "what is missing is the confidence to use it",
+          "source": "Creative Confidence, Tom Kelley and David Kelley (2013)"
+        },
+        {
+          "id": "2026-12-14-kelley-creative-confidence-2",
+          "title": "Beat fear with small, guided steps",
+          "body": "The authors draw on psychologist Albert Bandura, who helped people overcome a snake phobia through a series of small steps with support. Each success built belief in their own ability. Creative courage grows the same way: start with low-risk attempts and build up.",
+          "key": "start with low-risk attempts and build up",
+          "source": "Creative Confidence, Tom Kelley and David Kelley (2013)"
+        },
+        {
+          "id": "2026-12-14-kelley-creative-confidence-3",
+          "title": "Act first, then refine",
+          "body": "Instead of planning an idea to perfection in your head, make a rough version and test it with real people. Quick, cheap prototypes show what works far faster than debate does. Treat early failures as information, not verdicts on your talent.",
+          "key": "make a rough version and test it with real people",
+          "source": "Creative Confidence, Tom Kelley and David Kelley (2013)"
+        }
+      ]
     }
   ]
 }
