@@ -6,4 +6,14 @@ Format matches WEEKLY in content.py:
   ]),
 Append new entries at the end. Run python3 tools/build.py afterwards."""
 DAILY = [
+("2026-12-17", "broken-windows", "Loss Prevention", "Fix the broken windows", "James Q. Wilson and George L. Kelling", [
+    ("Disorder sends a signal", "Wilson and Kelling argued that one broken window left unrepaired tells people nobody is in charge, and more damage follows. In a shop, a torn display or a pile of empty packaging sends the same message. Clear signs of neglect the moment you spot them.", "Clear signs of neglect the moment you spot them", "James Q. Wilson and George L. Kelling, \"Broken Windows\", The Atlantic, 1982"),
+    ("Small things first", "The article's point is that minor disorder, left alone, invites bigger problems. Make tidying, facing up and removing stripped packaging part of every walk of the floor, not a job for closing time.", "not a job for closing time", "James Q. Wilson and George L. Kelling, \"Broken Windows\", The Atlantic, 1982"),
+    ("Be seen on the floor", "The idea grew from a foot patrol study in Newark, where residents felt safer when officers walked the streets. On the shop floor, visible staff who greet people and keep the space cared for show that someone is watching.", "show that someone is watching", "James Q. Wilson and George L. Kelling, \"Broken Windows\", The Atlantic, 1982"),
+]),
+("2026-12-17", "resilient-enterprise", "Supply Chain", "Plan before the disruption", "Yossi Sheffi", [
+    ("Recovery starts before the crisis", "Sheffi argues that how a firm copes with a shock depends more on choices made beforehand than on what it does during it. List the lines you could not trade without and agree now what you would do if they stopped arriving.", "List the lines you could not trade without", "Yossi Sheffi, The Resilient Enterprise (2005)"),
+    ("Speed wins the scarce supply", "When a fire hit a Philips chip plant in 2000, Nokia spotted the problem fast, escalated it and secured alternative supply. Ericsson had no plan B and suffered badly. If a key delivery is late, raise it at once rather than waiting.", "raise it at once rather than waiting", "Yossi Sheffi, The Resilient Enterprise (2005)"),
+    ("Let people act locally", "Sheffi found that resilient firms share information widely and let people close to the problem make decisions. Tell your team what to do when stock fails to arrive, and trust them to substitute, re-merchandise or reorder.", "trust them to substitute, re-merchandise or reorder", "Yossi Sheffi, The Resilient Enterprise (2005)"),
+]),
 ]
