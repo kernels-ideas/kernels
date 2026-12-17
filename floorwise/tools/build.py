@@ -10,6 +10,7 @@ from content2 import BATCH2  # noqa: E402
 from content3 import BATCH3A  # noqa: E402
 from content4 import BATCH3B  # noqa: E402
 from content5 import BATCH3C  # noqa: E402
+from content_daily import DAILY  # noqa: E402
 import datetime as _dt
 # Book reads have no fixed date: mix them across topics, then date them one a day back from 2026-05-31.
 _books, _by = [], {}
@@ -21,7 +22,7 @@ while any(_by.values()):
 _d0 = _dt.date(2026, 5, 31)
 BATCH3 = [((_d0 - _dt.timedelta(days=k)).isoformat(), slug, topic, title, author, ideas)
           for k, (topic, slug, title, author, ideas) in enumerate(_books)]
-WEEKLY = WEEKLY + BATCH2 + BATCH3
+WEEKLY = WEEKLY + BATCH2 + BATCH3 + DAILY
 
 html = (ROOT / "index.html").read_text()
 TOPICS = json.loads(re.search(r"const TOPICS = (\[.*?\]);", html).group(1))
@@ -43,9 +44,13 @@ for k, (topic, title, author, ideas) in BUILTIN.items():
     builtin.append({"id": k, "topic": topic, "title": title, "author": author,
                     "ideas": [{"id": iid, "title": t, "body": b, "key": key, "source": s} for iid, (t, b, key, s) in items]})
 
-reads = []
+reads, seen_books = [], {}
 for added, slug, topic, title, author, ideas in WEEKLY:
     rid = f"{added}-{slug}"
+    book = (title.lower(), author.lower())
+    if book in seen_books: errors.append(f"{rid}: same title and author as {seen_books[book]}")
+    seen_books[book] = rid
+    if added > _dt.date.today().isoformat(): errors.append(f"{rid}: dated in the future")
     if rid in ids: errors.append(f"duplicate read id {rid}")
     ids.add(rid)
     items = [(f"{rid}-{n}", i) for n, i in enumerate(ideas, 1)]
