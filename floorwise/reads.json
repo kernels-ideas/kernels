@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-18-lean-thinking",
+   "topic": "Store Ops",
+   "title": "Cut the steps that add nothing",
+   "author": "James P. Womack and Daniel T. Jones",
+   "added": "2026-12-18",
+   "ideas": [
+    {
+     "id": "2026-12-18-lean-thinking-1",
+     "title": "Start from what customers value",
+     "body": "Womack and Jones say lean begins by defining value from the customer's point of view, not the organisation's. Before changing a routine, ask what the shopper actually gets from each step. If nobody would pay for it or notice it gone, question it.",
+     "key": "ask what the shopper actually gets from each step",
+     "source": "James P. Womack and Daniel T. Jones, Lean Thinking (1996)"
+    },
+    {
+     "id": "2026-12-18-lean-thinking-2",
+     "title": "Map the whole journey",
+     "body": "The authors urge mapping every step a product goes through and removing the ones that create no value, which they call waste. Walk one delivery from the back door to the till and note every extra touch, wait and trip to the stockroom.",
+     "key": "note every extra touch, wait and trip to the stockroom",
+     "source": "James P. Womack and Daniel T. Jones, Lean Thinking (1996)"
+    },
+    {
+     "id": "2026-12-18-lean-thinking-3",
+     "title": "Let demand pull stock",
+     "body": "Lean asks work to flow without stopping, and where it cannot, to be pulled by what the customer takes rather than pushed by a plan. Refill shelves based on what has sold, in small, frequent runs, instead of one big push at the start of the day.",
+     "key": "Refill shelves based on what has sold",
+     "source": "James P. Womack and Daniel T. Jones, Lean Thinking (1996)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-what-is-strategy",
+   "topic": "Strategy",
+   "title": "Choose what not to do",
+   "author": "Michael E. Porter",
+   "added": "2026-12-18",
+   "ideas": [
+    {
+     "id": "2026-12-18-what-is-strategy-1",
+     "title": "Doing better isn't a strategy",
+     "body": "Porter separates operational effectiveness, doing the same things as rivals but better, from strategy, which means doing different things or doing them differently. Both matter, but better running alone is easy to copy. Know what makes your store different, not just efficient.",
+     "key": "Know what makes your store different, not just efficient",
+     "source": "Michael E. Porter, \"What Is Strategy?\", Harvard Business Review, 1996"
+    },
+    {
+     "id": "2026-12-18-what-is-strategy-2",
+     "title": "Strategy needs trade-offs",
+     "body": "Porter argues a real position means choosing what not to do, because some activities clash. A store cannot be cheapest, fastest and most luxurious at once. Be clear with the team which customers you serve best and which requests you will politely decline.",
+     "key": "which requests you will politely decline",
+     "source": "Michael E. Porter, \"What Is Strategy?\", Harvard Business Review, 1996"
+    },
+    {
+     "id": "2026-12-18-what-is-strategy-3",
+     "title": "Fit makes it hard to copy",
+     "body": "Porter's Southwest Airlines example shows advantage coming from many activities that reinforce each other; rivals who copied only a few parts failed. Check that your ranges, layout, staffing and service all point the same way.",
+     "key": "all point the same way",
+     "source": "Michael E. Porter, \"What Is Strategy?\", Harvard Business Review, 1996"
+    }
+   ]
+  },
+  {
    "id": "2026-12-17-broken-windows",
    "topic": "Loss Prevention",
    "title": "Fix the broken windows",
