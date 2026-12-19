@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-19-newsvendor-bias",
+   "topic": "Inventory",
+   "title": "Why we order the wrong amount",
+   "author": "Maurice E. Schweitzer and Gérard P. Cachon",
+   "added": "2026-12-19",
+   "ideas": [
+    {
+     "id": "2026-12-19-newsvendor-bias-1",
+     "title": "Orders drift to the middle",
+     "body": "In Schweitzer and Cachon's experiments, people ordered too little of high-margin products and too much of low-margin ones. When running out costs more than leftovers, order more boldly; when leftovers are costly, order leaner.",
+     "key": "order more boldly",
+     "source": "Maurice E. Schweitzer and Gérard P. Cachon, \"Decision Bias in the Newsvendor Problem\", Management Science, 2000"
+    },
+    {
+     "id": "2026-12-19-newsvendor-bias-2",
+     "title": "Beware the anchor",
+     "body": "The authors found people anchor on a starting figure, such as average demand, and then adjust too little. Before placing a seasonal or perishable order, ask what a lost sale costs against an unsold unit, not just what you sold last time.",
+     "key": "ask what a lost sale costs against an unsold unit",
+     "source": "Maurice E. Schweitzer and Gérard P. Cachon, \"Decision Bias in the Newsvendor Problem\", Management Science, 2000"
+    },
+    {
+     "id": "2026-12-19-newsvendor-bias-3",
+     "title": "Experience alone won't fix it",
+     "body": "Feedback and training did not remove the ordering errors in their studies; people seemed to want their order to land close to actual demand. Use a simple ordering rule or the system's suggestion, and review it against results rather than gut feel.",
+     "key": "Use a simple ordering rule",
+     "source": "Maurice E. Schweitzer and Gérard P. Cachon, \"Decision Bias in the Newsvendor Problem\", Management Science, 2000"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-christmas-scent-music",
+   "topic": "Psychology",
+   "title": "Make the senses agree",
+   "author": "Eric R. Spangenberg, Bianca Grohmann and David E. Sprott",
+   "added": "2026-12-19",
+   "ideas": [
+    {
+     "id": "2026-12-19-christmas-scent-music-1",
+     "title": "Cues work as a set",
+     "body": "Spangenberg and colleagues found a Christmas scent lifted shoppers' views of a store and its merchandise only when Christmas music was also playing. Treat music, scent and displays as one scene that should tell the same story.",
+     "key": "one scene that should tell the same story",
+     "source": "Spangenberg, Grohmann and Sprott, \"It's Beginning to Smell (and Sound) a Lot Like Christmas\", Journal of Business Research, 2005"
+    },
+    {
+     "id": "2026-12-19-christmas-scent-music-2",
+     "title": "A mismatch can backfire",
+     "body": "In the same study, the Christmas scent without Christmas music made evaluations worse, not merely no better. Don't add a seasonal scent on its own and hope; if the playlist and the smell don't fit together, leave one out.",
+     "key": "leave one out",
+     "source": "Spangenberg, Grohmann and Sprott, \"It's Beginning to Smell (and Sound) a Lot Like Christmas\", Journal of Business Research, 2005"
+    },
+    {
+     "id": "2026-12-19-christmas-scent-music-3",
+     "title": "Walk the store as a shopper",
+     "body": "Because the effect depends on how cues combine, check them together rather than one at a time. Stand at the entrance at different times of day and ask whether what you hear, smell and see all point to the same season and mood.",
+     "key": "all point to the same season and mood",
+     "source": "Spangenberg, Grohmann and Sprott, \"It's Beginning to Smell (and Sound) a Lot Like Christmas\", Journal of Business Research, 2005"
+    }
+   ]
+  },
+  {
    "id": "2026-12-18-lean-thinking",
    "topic": "Store Ops",
    "title": "Cut the steps that add nothing",
