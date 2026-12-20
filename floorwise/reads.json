@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-20-pocket-price",
+   "topic": "Retail Math",
+   "title": "Protect the price you actually get",
+   "author": "Michael V. Marn and Robert L. Rosiello",
+   "added": "2026-12-20",
+   "ideas": [
+    {
+     "id": "2026-12-20-pocket-price-1",
+     "title": "Price is the biggest lever",
+     "body": "Using the average economics of 2,463 companies, Marn and Rosiello showed a 1% price improvement lifted operating profit by 11.1%, against 3.3% for a 1% rise in volume. Small giveaways at the till cost far more profit than they look.",
+     "key": "Small giveaways at the till cost far more profit than they look",
+     "source": "Michael V. Marn and Robert L. Rosiello, \"Managing Price, Gaining Profit\", Harvard Business Review, 1992"
+    },
+    {
+     "id": "2026-12-20-pocket-price-2",
+     "title": "Follow the price waterfall",
+     "body": "The authors trace how the list price leaks away through discounts and extras before the customer pays, leaving the pocket price. In a shop that means markdowns, price overrides, staff discounts and free add-ons. Add them up for a week to see what you really take.",
+     "key": "Add them up for a week to see what you really take",
+     "source": "Michael V. Marn and Robert L. Rosiello, \"Managing Price, Gaining Profit\", Harvard Business Review, 1992"
+    },
+    {
+     "id": "2026-12-20-pocket-price-3",
+     "title": "Look at the spread",
+     "body": "They found the same product often sold across a wide band of pocket prices from one customer to the next. Compare overrides and discounts by person and by shift, and agree clear rules for when a reduction is allowed.",
+     "key": "agree clear rules for when a reduction is allowed",
+     "source": "Michael V. Marn and Robert L. Rosiello, \"Managing Price, Gaining Profit\", Harvard Business Review, 1992"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-grinding-it-out",
+   "topic": "Stories",
+   "title": "Build a system anyone can repeat",
+   "author": "Ray Kroc",
+   "added": "2026-12-20",
+   "ideas": [
+    {
+     "id": "2026-12-20-grinding-it-out-1",
+     "title": "Spot the system",
+     "body": "In 1954 Kroc, a milkshake-mixer salesman, visited the McDonald brothers in San Bernardino because they were running so many of his machines. What hooked him was a simple, fast, repeatable operation. When one shift runs well, write down exactly how so others can copy it.",
+     "key": "write down exactly how so others can copy it",
+     "source": "Ray Kroc, Grinding It Out (1977)"
+    },
+    {
+     "id": "2026-12-20-grinding-it-out-2",
+     "title": "A few standards, repeated",
+     "body": "Every McDonald's operator had to commit to Kroc's quality, service, cleanliness and value, and he repeated those words endlessly. Choose a handful of standards for your store and mention them in every huddle until the team can say them back.",
+     "key": "until the team can say them back",
+     "source": "Ray Kroc, Grinding It Out (1977)"
+    },
+    {
+     "id": "2026-12-20-grinding-it-out-3",
+     "title": "Basics, over and over",
+     "body": "Kroc believed the basics had to be stressed again and again, because consistency is what lets a customer trust any branch. Don't assume a standard holds once it is taught; check cleanliness and service on every walk of the floor.",
+     "key": "check cleanliness and service on every walk of the floor",
+     "source": "Ray Kroc, Grinding It Out (1977)"
+    }
+   ]
+  },
+  {
    "id": "2026-12-19-newsvendor-bias",
    "topic": "Inventory",
    "title": "Why we order the wrong amount",
