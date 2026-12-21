@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-21-theft-by-employees",
+   "topic": "Loss Prevention",
+   "title": "Make staff theft feel risky",
+   "author": "Richard C. Hollinger and John P. Clark",
+   "added": "2026-12-21",
+   "ideas": [
+    {
+     "id": "2026-12-21-theft-by-employees-1",
+     "title": "Fear of being caught deters",
+     "body": "Surveying over 9,000 employees, Hollinger and Clark found the strongest predictor of theft was whether staff thought they would be caught. Make checks routine and visible, such as till audits, refund reviews and bag checks, so everyone knows they happen.",
+     "key": "Make checks routine and visible",
+     "source": "Richard C. Hollinger and John P. Clark, Theft by Employees (1983)"
+    },
+    {
+     "id": "2026-12-21-theft-by-employees-2",
+     "title": "Unhappy staff take more",
+     "body": "The study linked theft to job dissatisfaction, and found it was lower where staff felt the company had their best interests at heart. Fair rotas, recognition and listening to complaints are part of loss prevention too.",
+     "key": "Fair rotas, recognition and listening to complaints",
+     "source": "Richard C. Hollinger and John P. Clark, Theft by Employees (1983)"
+    },
+    {
+     "id": "2026-12-21-theft-by-employees-3",
+     "title": "Spell out what counts as theft",
+     "body": "Firms that told staff plainly that taking company property is theft, and had procedures to detect it, had less of it. Cover grazing on stock, staff discount for friends and taking damaged goods at induction, and repeat it.",
+     "key": "Cover grazing on stock, staff discount for friends and taking damaged goods",
+     "source": "Richard C. Hollinger and John P. Clark, Theft by Employees (1983)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-agile-supply-chain",
+   "topic": "Supply Chain",
+   "title": "Sell to demand, not to forecast",
+   "author": "Martin Christopher",
+   "added": "2026-12-21",
+   "ideas": [
+    {
+     "id": "2026-12-21-agile-supply-chain-1",
+     "title": "Read real demand",
+     "body": "Christopher argues that most organisations still plan against forecasts rather than actual demand, while agile supply chains respond to what is really selling. Share sell-through daily and flag fast sellers and slow lines early, so orders follow tills, not guesses.",
+     "key": "so orders follow tills, not guesses",
+     "source": "Martin Christopher, \"The Agile Supply Chain: Competing in Volatile Markets\", Industrial Marketing Management, 2000"
+    },
+    {
+     "id": "2026-12-21-agile-supply-chain-2",
+     "title": "Lean and agile both fit",
+     "body": "He says a supply chain need not be wholly lean or agile; it may be lean for part of the time and agile for the rest, as Zara shows. Order steady basics in efficient bulk, but keep fashion and seasonal lines in small, quick top-ups.",
+     "key": "keep fashion and seasonal lines in small, quick top-ups",
+     "source": "Martin Christopher, \"The Agile Supply Chain: Competing in Volatile Markets\", Industrial Marketing Management, 2000"
+    },
+    {
+     "id": "2026-12-21-agile-supply-chain-3",
+     "title": "Networks compete, not firms",
+     "body": "Christopher sees competition shifting from single companies to whole supply networks, so winners manage partners well. Treat the warehouse, drivers and supplier reps as part of your team: share problems quickly and thank them when they help.",
+     "key": "Treat the warehouse, drivers and supplier reps as part of your team",
+     "source": "Martin Christopher, \"The Agile Supply Chain: Competing in Volatile Markets\", Industrial Marketing Management, 2000"
+    }
+   ]
+  },
+  {
    "id": "2026-12-20-pocket-price",
    "topic": "Retail Math",
    "title": "Protect the price you actually get",
