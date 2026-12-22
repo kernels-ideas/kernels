@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-22-queue-length",
+   "topic": "Store Ops",
+   "title": "Shorten the line they see",
+   "author": "Yina Lu, Andrés Musalem, Marcelo Olivares and Ariel Schilkrut",
+   "added": "2026-12-22",
+   "ideas": [
+    {
+     "id": "2026-12-22-queue-length-1",
+     "title": "Shoppers judge by length",
+     "body": "Studying a supermarket deli, the researchers found shoppers react mostly to how many people are in line and don't allow enough for how fast it moves. A long queue loses sales even when service is quick, so call for help when the line grows.",
+     "key": "call for help when the line grows",
+     "source": "Yina Lu, Andrés Musalem, Marcelo Olivares and Ariel Schilkrut, \"Measuring the Effect of Queues on Customer Purchases\", Management Science, 2013"
+    },
+    {
+     "id": "2026-12-22-queue-length-2",
+     "title": "One long line can scare people",
+     "body": "The authors warn that merging several queues into one can make the line look longer and so reduce sales. If you run a single queue, keep it compact, show how many tills are serving and have someone tell shoppers it moves quickly.",
+     "key": "merging several queues into one can make the line look longer",
+     "source": "Yina Lu, Andrés Musalem, Marcelo Olivares and Ariel Schilkrut, \"Measuring the Effect of Queues on Customer Purchases\", Management Science, 2013"
+    },
+    {
+     "id": "2026-12-22-queue-length-3",
+     "title": "Know who walks away first",
+     "body": "They also found that shoppers who care less about price tend to be the ones who mind waiting more. A queue can therefore cost you the people most willing to pay full price. Protect cover at your busiest counters before trimming hours there.",
+     "key": "Protect cover at your busiest counters",
+     "source": "Yina Lu, Andrés Musalem, Marcelo Olivares and Ariel Schilkrut, \"Measuring the Effect of Queues on Customer Purchases\", Management Science, 2013"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-value-disciplines",
+   "topic": "Strategy",
+   "title": "Pick what you'll be best at",
+   "author": "Michael Treacy and Fred Wiersema",
+   "added": "2026-12-22",
+   "ideas": [
+    {
+     "id": "2026-12-22-value-disciplines-1",
+     "title": "Three ways to lead",
+     "body": "Treacy and Wiersema describe three ways to win: operational excellence, customer intimacy and product leadership. In shop terms: easy and well priced, best at knowing the customer, or first with the best product. Ask your team which one shoppers would say you are.",
+     "key": "Ask your team which one shoppers would say you are",
+     "source": "Michael Treacy and Fred Wiersema, \"Customer Intimacy and Other Value Disciplines\", Harvard Business Review, 1993"
+    },
+    {
+     "id": "2026-12-22-value-disciplines-2",
+     "title": "Lead in one, be solid in two",
+     "body": "The authors say market leaders excel at one discipline while meeting industry standards in the other two. Being known for advice doesn't excuse empty shelves or slow tills. Set a minimum standard for each area, then put extra effort into your strength.",
+     "key": "put extra effort into your strength",
+     "source": "Michael Treacy and Fred Wiersema, \"Customer Intimacy and Other Value Disciplines\", Harvard Business Review, 1993"
+    },
+    {
+     "id": "2026-12-22-value-disciplines-3",
+     "title": "Let the choice shape the day",
+     "body": "They use Home Depot as an example of customer intimacy and Wal-Mart of operational excellence: both sell well, but in different ways. If advice is your edge, protect time with customers; if price and ease are, protect speed and availability.",
+     "key": "If advice is your edge, protect time with customers",
+     "source": "Michael Treacy and Fred Wiersema, \"Customer Intimacy and Other Value Disciplines\", Harvard Business Review, 1993"
+    }
+   ]
+  },
+  {
    "id": "2026-12-21-theft-by-employees",
    "topic": "Loss Prevention",
    "title": "Make staff theft feel risky",
