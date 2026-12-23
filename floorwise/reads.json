@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-23-automated-orders",
+   "topic": "Inventory",
+   "title": "Work with the ordering system",
+   "author": "Karel van Donselaar and colleagues",
+   "added": "2026-12-23",
+   "ideas": [
+    {
+     "id": "2026-12-23-automated-orders-1",
+     "title": "Move work off the peak",
+     "body": "Studying five stores of a supermarket chain, the researchers found managers regularly changed the system's suggested orders, bringing them forward from peak days to quieter ones. Look at your week and see which steady lines could arrive before the rush, so the team is serving, not filling.",
+     "key": "see which steady lines could arrive before the rush",
+     "source": "Karel van Donselaar, Vishal Gaur, Tom van Woensel, Rob Broekmeulen and Jan Fransoo, \"Ordering Behavior in Retail Stores and Implications for Automated Replenishment\", Management Science, 2010"
+    },
+    {
+     "id": "2026-12-23-automated-orders-2",
+     "title": "Know what the system misses",
+     "body": "The data suggested managers were weighing things the system ignored: the work of handling stock in store and the sales gained from better availability. When you change a suggested order, note the reason. A clear reason is useful knowledge; a habit is not.",
+     "key": "When you change a suggested order, note the reason",
+     "source": "Karel van Donselaar, Vishal Gaur, Tom van Woensel, Rob Broekmeulen and Jan Fransoo, \"Ordering Behavior in Retail Stores and Implications for Automated Replenishment\", Management Science, 2010"
+    },
+    {
+     "id": "2026-12-23-automated-orders-3",
+     "title": "Turn good overrides into rules",
+     "body": "When the researchers built the managers' logic into the ordering method, it spread the handling work more evenly than the managers did, with similar days of stock. If you make the same change every week, ask for the system settings to be updated instead.",
+     "key": "ask for the system settings to be updated instead",
+     "source": "Karel van Donselaar, Vishal Gaur, Tom van Woensel, Rob Broekmeulen and Jan Fransoo, \"Ordering Behavior in Retail Stores and Implications for Automated Replenishment\", Management Science, 2010"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-goal-gradient",
+   "topic": "Psychology",
+   "title": "Show shoppers the finish line",
+   "author": "Ran Kivetz, Oleg Urminsky and Yuhuang Zheng",
+   "added": "2026-12-23",
+   "ideas": [
+    {
+     "id": "2026-12-23-goal-gradient-1",
+     "title": "Closer means faster",
+     "body": "In a real café reward scheme, customers bought coffee more often the closer they got to a free one. People push harder when the goal is near. At the till, tell loyalty members how little is left to earn their next reward.",
+     "key": "tell loyalty members how little is left",
+     "source": "Ran Kivetz, Oleg Urminsky and Yuhuang Zheng, \"The Goal-Gradient Hypothesis Resurrected\", Journal of Marketing Research, 2006"
+    },
+    {
+     "id": "2026-12-23-goal-gradient-2",
+     "title": "Give a head start",
+     "body": "Customers given a 12-stamp card with two stamps already filled in finished their ten purchases faster than those given a plain 10-stamp card. The effort was the same, but they felt under way. If you run a stamp card, add a couple of extra boxes and stamp them as you hand it over.",
+     "key": "add a couple of extra boxes and stamp them as you hand it over",
+     "source": "Ran Kivetz, Oleg Urminsky and Yuhuang Zheng, \"The Goal-Gradient Hypothesis Resurrected\", Journal of Marketing Research, 2006"
+    },
+    {
+     "id": "2026-12-23-goal-gradient-3",
+     "title": "Restart them after the reward",
+     "body": "Customers slowed down after claiming a reward, then sped up again towards the next one. The moment after a reward is when the pull is weakest. Hand over the next card or explain the next reward while they are still enjoying this one.",
+     "key": "Hand over the next card or explain the next reward",
+     "source": "Ran Kivetz, Oleg Urminsky and Yuhuang Zheng, \"The Goal-Gradient Hypothesis Resurrected\", Journal of Marketing Research, 2006"
+    }
+   ]
+  },
+  {
    "id": "2026-12-22-queue-length",
    "topic": "Store Ops",
    "title": "Shorten the line they see",
