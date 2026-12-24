@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-24-fair-stock-turn",
+   "topic": "Retail Math",
+   "title": "Judge stock turn fairly",
+   "author": "Vishal Gaur, Marshall L. Fisher and Ananth Raman",
+   "added": "2026-12-24",
+   "ideas": [
+    {
+     "id": "2026-12-24-fair-stock-turn-1",
+     "title": "Read turn beside margin",
+     "body": "Studying 311 US retailers, the researchers found that stock turn tends to be lower where gross margin is higher. A slow turn is not always bad, and a fast one not always good. Before you cut a slow line, check what it earns on each sale as well as how often it sells.",
+     "key": "check what it earns on each sale as well as how often it sells",
+     "source": "Vishal Gaur, Marshall L. Fisher and Ananth Raman, \"An Econometric Analysis of Inventory Turnover Performance in Retail Services\", Management Science, 2005"
+    },
+    {
+     "id": "2026-12-24-fair-stock-turn-2",
+     "title": "A sales surprise moves the number",
+     "body": "They found turn rises when sales beat what was expected. So a better turn may reflect a strong season rather than better stock control. When your figure jumps or dips, compare sales with the plan first, then decide whether your ordering really changed.",
+     "key": "compare sales with the plan first",
+     "source": "Vishal Gaur, Marshall L. Fisher and Ananth Raman, \"An Econometric Analysis of Inventory Turnover Performance in Retail Services\", Management Science, 2005"
+    },
+    {
+     "id": "2026-12-24-fair-stock-turn-3",
+     "title": "Compare like with like",
+     "body": "The authors suggest adjusting stock turn for margin, investment in things like buildings and equipment, and sales surprise before ranking anyone. In store, compare a department with its own past or with one of similar margin, not with the fastest seller in the building.",
+     "key": "compare a department with its own past or with one of similar margin",
+     "source": "Vishal Gaur, Marshall L. Fisher and Ananth Raman, \"An Econometric Analysis of Inventory Turnover Performance in Retail Services\", Management Science, 2005"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-shelf-facings",
+   "topic": "Visual Merch",
+   "title": "Win the glance at the shelf",
+   "author": "Pierre Chandon, J. Wesley Hutchinson, Eric T. Bradlow and Scott H. Young",
+   "added": "2026-12-24",
+   "ideas": [
+    {
+     "id": "2026-12-24-shelf-facings-1",
+     "title": "More facings, more looks",
+     "body": "In an eye-tracking experiment, giving a brand more facings won it more attention, and that attention improved how shoppers rated it. If a line you believe in is being missed, try an extra facing before you try a discount.",
+     "key": "try an extra facing before you try a discount",
+     "source": "Pierre Chandon, J. Wesley Hutchinson, Eric T. Bradlow and Scott H. Young, \"Does In-Store Marketing Work?\", Journal of Marketing, 2009"
+    },
+    {
+     "id": "2026-12-24-shelf-facings-2",
+     "title": "Being seen isn't enough",
+     "body": "Top and middle shelves both drew more attention than low ones, but only the top shelf also improved how shoppers rated the brand. Don't judge a position by glances alone. Move a product, then check whether its sales change, not just whether people look.",
+     "key": "check whether its sales change, not just whether people look",
+     "source": "Pierre Chandon, J. Wesley Hutchinson, Eric T. Bradlow and Scott H. Young, \"Does In-Store Marketing Work?\", Journal of Marketing, 2009"
+    },
+    {
+     "id": "2026-12-24-shelf-facings-3",
+     "title": "Give small brands a chance",
+     "body": "Extra facings worked especially well for brands with a low market share, and among people who already used the brand regularly. The biggest name may not need every spare slot. When a gap opens, test it with a smaller brand that has loyal buyers and track the result.",
+     "key": "test it with a smaller brand that has loyal buyers",
+     "source": "Pierre Chandon, J. Wesley Hutchinson, Eric T. Bradlow and Scott H. Young, \"Does In-Store Marketing Work?\", Journal of Marketing, 2009"
+    }
+   ]
+  },
+  {
    "id": "2026-12-23-automated-orders",
    "topic": "Inventory",
    "title": "Work with the ordering system",
