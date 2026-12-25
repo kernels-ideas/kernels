@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-25-expert-novice-shoplifters",
+   "topic": "Loss Prevention",
+   "title": "See the shop as a thief does",
+   "author": "Frances M. Weaver and John S. Carroll",
+   "added": "2026-12-25",
+   "ideas": [
+    {
+     "id": "2026-12-25-expert-novice-shoplifters-1",
+     "title": "One obstacle stops a beginner",
+     "body": "Researchers asked 17 expert and 17 novice shoplifters to walk through real shops, thinking aloud. For novices, a single deterrent was usually enough to put them off. Make sure every area has at least one, such as a clear view from the till or a colleague working nearby.",
+     "key": "Make sure every area has at least one",
+     "source": "Frances M. Weaver and John S. Carroll, \"Crime Perceptions in a Natural Setting by Expert and Novice Shoplifters\", Social Psychology Quarterly, 1985"
+    },
+    {
+     "id": "2026-12-25-expert-novice-shoplifters-2",
+     "title": "Experts plan round you",
+     "body": "Experts weighed up the pros and cons and talked through strategies, treating security as a problem to solve. One measure alone may not stop them. On your most stolen lines, combine two or three, such as a secure display, a spot near staff and regular counts.",
+     "key": "On your most stolen lines, combine two or three",
+     "source": "Frances M. Weaver and John S. Carroll, \"Crime Perceptions in a Natural Setting by Expert and Novice Shoplifters\", Social Psychology Quarterly, 1985"
+    },
+    {
+     "id": "2026-12-25-expert-novice-shoplifters-3",
+     "title": "Walk the floor thinking aloud",
+     "body": "The researchers learned by hearing people describe what they noticed as they moved through a shop. Borrow the method: walk your floor with a colleague and say out loud what looks easy to take and what would put you off. Fix the easiest spot that day.",
+     "key": "say out loud what looks easy to take",
+     "source": "Frances M. Weaver and John S. Carroll, \"Crime Perceptions in a Natural Setting by Expert and Novice Shoplifters\", Social Psychology Quarterly, 1985"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-25-triple-a-supply-chain",
+   "topic": "Supply Chain",
+   "title": "Fast and cheap isn't enough",
+   "author": "Hau L. Lee",
+   "added": "2026-12-25",
+   "ideas": [
+    {
+     "id": "2026-12-25-triple-a-supply-chain-1",
+     "title": "Agile, adaptable, aligned",
+     "body": "Lee argues that speed and low cost alone don't give a lasting edge. The best supply chains also react to sudden changes, adapt as markets shift and align the interests of every partner. When a delivery goes wrong, ask which of the three was missing before you blame the driver.",
+     "key": "ask which of the three was missing",
+     "source": "Hau L. Lee, \"The Triple-A Supply Chain\", Harvard Business Review, 2004"
+    },
+    {
+     "id": "2026-12-25-triple-a-supply-chain-2",
+     "title": "Reset for the time of day",
+     "body": "Lee's star example is Seven-Eleven Japan, which tracked sales at each store and reset its shelves several times a day for different customers. Check what sells in your shop by time of day, then move the right lines to the front before each rush.",
+     "key": "move the right lines to the front before each rush",
+     "source": "Hau L. Lee, \"The Triple-A Supply Chain\", Harvard Business Review, 2004"
+    },
+    {
+     "id": "2026-12-25-triple-a-supply-chain-3",
+     "title": "Make partners want to help",
+     "body": "Lee says a chain works best when each firm gains by doing what is good for the whole. In store, find out what slows your drivers and suppliers down. Have the delivery bay clear and someone ready to receive, so that helping you is easy for them too.",
+     "key": "Have the delivery bay clear and someone ready to receive",
+     "source": "Hau L. Lee, \"The Triple-A Supply Chain\", Harvard Business Review, 2004"
+    }
+   ]
+  },
+  {
    "id": "2026-12-24-fair-stock-turn",
    "topic": "Retail Math",
    "title": "Judge stock turn fairly",
