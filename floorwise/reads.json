@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-26-operational-transparency",
+   "topic": "Store Ops",
+   "title": "Let customers see the work",
+   "author": "Ryan W. Buell, Tami Kim and Chia-Jung Tsay",
+   "added": "2026-12-26",
+   "ideas": [
+    {
+     "id": "2026-12-26-operational-transparency-1",
+     "title": "Show the effort",
+     "body": "In food service experiments, customers who could watch the work being done saw more effort in it, appreciated the staff more and valued the service more. Don't hide all the work in the back room. Gift wrap, prepare or check an order where the customer can see it.",
+     "key": "Gift wrap, prepare or check an order where the customer can see it",
+     "source": "Ryan W. Buell, Tami Kim and Chia-Jung Tsay, \"Creating Reciprocal Value Through Operational Transparency\", Management Science, 2017"
+    },
+    {
+     "id": "2026-12-26-operational-transparency-2",
+     "title": "Let staff see the customer",
+     "body": "It works the other way too. Staff who could see the customers they served felt their work was more appreciated and were more willing to put in effort. If someone spends all week in the stockroom or packing orders, give them regular time on the floor with the people they serve.",
+     "key": "give them regular time on the floor",
+     "source": "Ryan W. Buell, Tami Kim and Chia-Jung Tsay, \"Creating Reciprocal Value Through Operational Transparency\", Management Science, 2017"
+    },
+    {
+     "id": "2026-12-26-operational-transparency-3",
+     "title": "Test it before you roll it out",
+     "body": "Buell urges managers to experiment with showing their work, and warns that in some conditions it can backfire. Start with one task you already do well, such as packing click and collect orders. Tidy the area, let customers watch for a week and ask them what they thought.",
+     "key": "Start with one task you already do well",
+     "source": "Ryan W. Buell, \"Operational Transparency\", Harvard Business Review, 2019"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-good-strategy-bad-strategy",
+   "topic": "Strategy",
+   "title": "Turn goals into a real plan",
+   "author": "Richard Rumelt",
+   "added": "2026-12-26",
+   "ideas": [
+    {
+     "id": "2026-12-26-good-strategy-bad-strategy-1",
+     "title": "A target is not a strategy",
+     "body": "Rumelt says bad strategy is long on goals and short on policy or action. \"Grow sales this quarter\" tells your team what you want, not how to get it. Next to every target on the staff board, write the problem in the way and what you will do about it.",
+     "key": "write the problem in the way and what you will do about it",
+     "source": "Richard Rumelt, Good Strategy Bad Strategy (2011)"
+    },
+    {
+     "id": "2026-12-26-good-strategy-bad-strategy-2",
+     "title": "Diagnose, decide, act",
+     "body": "Rumelt's core of a good strategy has three parts: a diagnosis of the challenge, a guiding policy for dealing with it, and coherent actions that carry it out. Try it on one weak department. Say what is really wrong, choose one approach, then list the few steps that support it.",
+     "key": "Say what is really wrong, choose one approach",
+     "source": "Richard Rumelt, Good Strategy Bad Strategy (2011)"
+    },
+    {
+     "id": "2026-12-26-good-strategy-bad-strategy-3",
+     "title": "Let one choice guide the rest",
+     "body": "Rumelt describes a small grocer up against a large 24-hour supermarket. She chose to serve busy professionals with little time to cook, which pointed to more prepared meals and an extra checkout at 5pm. Pick the customer you serve best, then let that settle your range, rota and layout.",
+     "key": "Pick the customer you serve best",
+     "source": "Richard Rumelt, Good Strategy Bad Strategy (2011)"
+    }
+   ]
+  },
+  {
    "id": "2026-12-25-expert-novice-shoplifters",
    "topic": "Loss Prevention",
    "title": "See the shop as a thief does",
