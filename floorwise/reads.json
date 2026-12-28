@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-28-traffic-and-conversion",
+   "topic": "Retail Math",
+   "title": "Make a busy hour pay",
+   "author": "Olga Perdikaki, Saravanan Kesavan and Jayashankar M. Swaminathan",
+   "added": "2026-12-28",
+   "ideas": [
+    {
+     "id": "2026-12-28-traffic-and-conversion-1",
+     "title": "Each extra visitor adds less",
+     "body": "A study of 41 stores in one clothing chain found that sales rose with visitor numbers, but by less and less, and the share of visitors who bought fell. A full shop can hide lost sales. After your next busy day, compare visitors with transactions, not just with the day before's takings.",
+     "key": "compare visitors with transactions",
+     "source": "Olga Perdikaki, Saravanan Kesavan and Jayashankar M. Swaminathan, \"Effect of Traffic on Sales and Conversion Rates of Retail Stores\", Manufacturing & Service Operations Management, 2012"
+    },
+    {
+     "id": "2026-12-28-traffic-and-conversion-2",
+     "title": "Staff make traffic worth more",
+     "body": "In that chain, one more visitor an hour was worth about $10.00 in sales at average staffing. With a sizeable step up in staff, it was worth about $11.32. Your figures will differ, but the lesson holds: put your extra hours where the visitors are, and move breaks and deliveries out of the peak.",
+     "key": "put your extra hours where the visitors are",
+     "source": "Olga Perdikaki, Saravanan Kesavan and Jayashankar M. Swaminathan, \"Effect of Traffic on Sales and Conversion Rates of Retail Stores\", Manufacturing & Service Operations Management, 2012"
+    },
+    {
+     "id": "2026-12-28-traffic-and-conversion-3",
+     "title": "Today's misses, tomorrow's footfall",
+     "body": "Stores where a smaller share of visitors bought also tended to see weaker growth in visitors later on. That is a link, not proof of cause, but it is a good reason to act early. When conversion slips, ask the team what people left without, and fix the most common answer first.",
+     "key": "ask the team what people left without",
+     "source": "Olga Perdikaki, Saravanan Kesavan and Jayashankar M. Swaminathan, \"Effect of Traffic on Sales and Conversion Rates of Retail Stores\", Manufacturing & Service Operations Management, 2012"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-crowning-the-customer",
+   "topic": "Stories",
+   "title": "Bring the customer back",
+   "author": "Feargal Quinn",
+   "added": "2026-12-28",
+   "ideas": [
+    {
+     "id": "2026-12-28-crowning-the-customer-1",
+     "title": "The boomerang principle",
+     "body": "Feargal Quinn founded the Irish grocer Superquinn in 1960, aged 23. He called his guiding idea the boomerang principle: the job is to get the customer to come back. Use it at the till and the returns desk. Before you say no, ask whether your answer makes a next visit more likely.",
+     "key": "ask whether your answer makes a next visit more likely",
+     "source": "Feargal Quinn, Crowning the Customer (1990)"
+    },
+    {
+     "id": "2026-12-28-crowning-the-customer-2",
+     "title": "Invite customers to talk",
+     "body": "Superquinn ran customer panels, asking shoppers for their opinions on things like store layout and presentation. You can do a small version. Invite a few regulars for a coffee, ask what annoys them about your shop, and listen without defending it. Then tell them what you changed.",
+     "key": "listen without defending it",
+     "source": "Feargal Quinn, Crowning the Customer (1990)"
+    },
+    {
+     "id": "2026-12-28-crowning-the-customer-3",
+     "title": "Ask for more complaints",
+     "body": "Quinn argued that a shop should try to increase the number of complaints it hears. An unhappy customer who says nothing gives you no chance to put things right. Ask \"What could we have done better today?\", write down the answers and thank people for them. Review the list with the team each week.",
+     "key": "write down the answers and thank people for them",
+     "source": "Feargal Quinn, Crowning the Customer (1990)"
+    }
+   ]
+  },
+  {
    "id": "2026-12-27-variety-not-duplicates",
    "topic": "Inventory",
    "title": "Add choice, not copies",
