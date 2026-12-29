@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-29-self-checkout-loss",
+   "topic": "Loss Prevention",
+   "title": "Look after the self-checkout",
+   "author": "Adrian Beck and Matt Hopkins",
+   "added": "2026-12-29",
+   "ideas": [
+    {
+     "id": "2026-12-29-self-checkout-loss-1",
+     "title": "Convenience has a cost",
+     "body": "Adrian Beck studied data from 13 retailers in the US and Europe. Stores putting 55-60% of transactions through fixed self-checkouts could expect losses about 31% higher. That doesn't mean switching them off. Track your self-checkout share next to your stock loss, and look closer if both climb.",
+     "key": "Track your self-checkout share next to your stock loss",
+     "source": "Adrian Beck, Self-Checkout in Retail: Measuring the Loss (2018)"
+    },
+    {
+     "id": "2026-12-29-self-checkout-loss-2",
+     "title": "Take away the easy excuse",
+     "body": "Beck and Hopkins warned that self-scanning gives a dishonest shopper ready excuses: the machine failed, the barcode was bad, I'm no good with technology. Honest shoppers have those problems too. Fix faulty scanners and poor barcodes quickly, and offer help early and politely, without accusing anyone.",
+     "key": "offer help early and politely, without accusing anyone",
+     "source": "Adrian Beck and Matt Hopkins, \"Scan and rob! Convenience shopping, crime opportunity and corporate social responsibility in a mobile world\", Security Journal, 2017"
+    },
+    {
+     "id": "2026-12-29-self-checkout-loss-3",
+     "title": "Give the host a fair chance",
+     "body": "Beck later surveyed thousands of self-checkout supervisors. As machine numbers grew, hosts often felt there weren't enough staff to watch the area properly. Treat hosting as a real job, not a spare pair of hands. At peak times add a second person, or close a few machines so one host can see them all.",
+     "key": "Treat hosting as a real job, not a spare pair of hands",
+     "source": "Adrian Beck, Working on the 'Front Line' of Retail Self-checkout (2022)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-right-supply-chain",
+   "topic": "Supply Chain",
+   "title": "Match supply to the product",
+   "author": "Marshall L. Fisher",
+   "added": "2026-12-29",
+   "ideas": [
+    {
+     "id": "2026-12-29-right-supply-chain-1",
+     "title": "Two kinds of product",
+     "body": "Fisher splits products into functional ones, which meet basic needs with steady demand, and innovative ones, such as fashion, where demand is hard to predict. Each needs a different supply chain. Mark your main lines as steady or unpredictable, and stop ordering them all the same way.",
+     "key": "Mark your main lines as steady or unpredictable",
+     "source": "Marshall L. Fisher, \"What Is the Right Supply Chain for Your Product?\", Harvard Business Review, 1997"
+    },
+    {
+     "id": "2026-12-29-right-supply-chain-2",
+     "title": "Steady lines need efficiency",
+     "body": "For predictable products, Fisher says the supply chain should aim to be efficient. Campbell Soup, where only about 5% of products were new each year, used continuous replenishment to do it. For your everyday basics, keep the routine simple: accurate counts, regular orders and no needless extra stock.",
+     "key": "accurate counts, regular orders and no needless extra stock",
+     "source": "Marshall L. Fisher, \"What Is the Right Supply Chain for Your Product?\", Harvard Business Review, 1997"
+    },
+    {
+     "id": "2026-12-29-right-supply-chain-3",
+     "title": "Get an early read on new lines",
+     "body": "For unpredictable products, speed of response matters more. Skiwear maker Sport Obermeyer invited its 25 largest retailers to see the new range early, and used their orders to improve its forecast. When a new line lands, watch the first days of sales closely and tell your buyer quickly what is moving and what isn't.",
+     "key": "watch the first days of sales closely",
+     "source": "Marshall L. Fisher, \"What Is the Right Supply Chain for Your Product?\", Harvard Business Review, 1997"
+    }
+   ]
+  },
+  {
    "id": "2026-12-28-traffic-and-conversion",
    "topic": "Retail Math",
    "title": "Make a busy hour pay",
