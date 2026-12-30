@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-30-toyota-four-rules",
+   "topic": "Store Ops",
+   "title": "Make routine jobs clear",
+   "author": "Steven Spear and H. Kent Bowen",
+   "added": "2026-12-30",
+   "ideas": [
+    {
+     "id": "2026-12-30-toyota-four-rules-1",
+     "title": "Spell out the job",
+     "body": "Spear and Bowen found that Toyota specifies work by content, sequence, timing and outcome. Fitting a front seat was seven set tasks in 55 seconds, always in the same order. Pick one job your team does differently each time, such as putting away a delivery. Agree the steps, the order, how long it takes and what finished looks like.",
+     "key": "Agree the steps, the order, how long it takes and what finished looks like",
+     "source": "Steven Spear and H. Kent Bowen, \"Decoding the DNA of the Toyota Production System\", Harvard Business Review, 1999"
+    },
+    {
+     "id": "2026-12-30-toyota-four-rules-2",
+     "title": "Make every handover clear",
+     "body": "Their second rule is about connections: whoever needs something and whoever supplies it should be linked directly, with clear yes-or-no signals. Shops lose time when a request goes to nobody in particular. For stockroom requests, name one person per shift, and have them answer plainly: yes, it's coming, or no, we don't have it.",
+     "key": "name one person per shift",
+     "source": "Steven Spear and H. Kent Bowen, \"Decoding the DNA of the Toyota Production System\", Harvard Business Review, 1999"
+    },
+    {
+     "id": "2026-12-30-toyota-four-rules-3",
+     "title": "Improve it where it happens",
+     "body": "At Toyota, improvements follow the scientific method, guided by a teacher, at the lowest possible level of the organisation. So let the people who do the job help fix it. Ask them what they would change and what they expect to happen, try it for a week, then compare the result with the guess.",
+     "key": "let the people who do the job help fix it",
+     "source": "Steven Spear and H. Kent Bowen, \"Decoding the DNA of the Toyota Production System\", Harvard Business Review, 1999"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-say-your-strategy",
+   "topic": "Strategy",
+   "title": "Say your strategy in 35 words",
+   "author": "David J. Collis and Michael G. Rukstad",
+   "added": "2026-12-30",
+   "ideas": [
+    {
+     "id": "2026-12-30-say-your-strategy-1",
+     "title": "Take the 35-word test",
+     "body": "Collis and Rukstad ask leaders two things: can you sum up your strategy in 35 words or fewer, and would your colleagues put it the same way? Very few can say yes. Try it with your store. Ask each supervisor to write down what the shop is trying to achieve, then compare the answers together.",
+     "key": "would your colleagues put it the same way",
+     "source": "David J. Collis and Michael G. Rukstad, \"Can You Say What Your Strategy Is?\", Harvard Business Review, 2008"
+    },
+    {
+     "id": "2026-12-30-say-your-strategy-2",
+     "title": "Set one goal and its limits",
+     "body": "A good strategy statement starts with an objective: one precise goal with a date. Next comes scope: where the business will and won't compete. Do the same for your store's plan. Choose one goal for the season, give it a deadline, and say which jobs or ideas can wait until it is done.",
+     "key": "Choose one goal for the season, give it a deadline",
+     "source": "David J. Collis and Michael G. Rukstad, \"Can You Say What Your Strategy Is?\", Harvard Business Review, 2008"
+    },
+    {
+     "id": "2026-12-30-say-your-strategy-3",
+     "title": "Know why they choose you",
+     "body": "The third part is advantage: what you do differently from or better than others. The authors say a strategy that can't explain why customers should buy from you is bound to fail. Agree one honest sentence with your team that finishes \"People shop here because...\", then check the shop floor proves it.",
+     "key": "check the shop floor proves it",
+     "source": "David J. Collis and Michael G. Rukstad, \"Can You Say What Your Strategy Is?\", Harvard Business Review, 2008"
+    }
+   ]
+  },
+  {
    "id": "2026-12-29-self-checkout-loss",
    "topic": "Loss Prevention",
    "title": "Look after the self-checkout",
