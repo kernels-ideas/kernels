@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2026-12-31-key-sizes",
+   "topic": "Inventory",
+   "title": "Protect your key sizes",
+   "author": "Felipe Caro and Jérémie Gallien",
+   "added": "2026-12-31",
+   "ideas": [
+    {
+     "id": "2026-12-31-key-sizes-1",
+     "title": "Know your major sizes",
+     "body": "Caro and Gallien saw Zara stores treat sizes differently. Major ones, such as S, M and L, decided whether a style stayed on display; minor ones, such as XXS or XXL, did not. Agree the major sizes for each of your main lines, and check those first when you walk the floor or place an order.",
+     "key": "Agree the major sizes for each of your main lines",
+     "source": "Felipe Caro and Jérémie Gallien, \"Inventory Management of a Fast-Fashion Retail Network\", Operations Research, 2010"
+    },
+    {
+     "id": "2026-12-31-key-sizes-2",
+     "title": "Don't display what you can't sell",
+     "body": "When a major size ran out, Zara stores often moved the rest of that style to the back room. It could return if the missing size was restocked, or go to a store with a full set. Try the same: give the space to a complete style, and keep a list of what you pulled so it isn't forgotten.",
+     "key": "keep a list of what you pulled so it isn't forgotten",
+     "source": "Felipe Caro and Jérémie Gallien, \"Inventory Management of a Fast-Fashion Retail Network\", Operations Research, 2010"
+    },
+    {
+     "id": "2026-12-31-key-sizes-3",
+     "title": "Test it, then roll it out",
+     "body": "The authors helped Zara build a new way to share stock between stores, based on forecasts and size sets. A controlled pilot came first, and it raised sales by an estimated 3-4%. Test your own stock ideas too: change a few lines, leave similar ones alone, and compare the two before changing everything.",
+     "key": "change a few lines, leave similar ones alone",
+     "source": "Felipe Caro and Jérémie Gallien, \"Inventory Management of a Fast-Fashion Retail Network\", Operations Research, 2010"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-ikea-effect",
+   "topic": "Psychology",
+   "title": "Let customers build a little",
+   "author": "Michael I. Norton, Daniel Mochon and Dan Ariely",
+   "added": "2026-12-31",
+   "ideas": [
+    {
+     "id": "2026-12-31-ikea-effect-1",
+     "title": "Effort adds value",
+     "body": "In these experiments, people assembled IKEA boxes, folded origami and built Lego sets. They valued what they had made more highly than identical items made by someone else. Look for small ways to let customers take part, such as choosing the colours, building their own gift box or adding a finishing touch.",
+     "key": "Look for small ways to let customers take part",
+     "source": "Michael I. Norton, Daniel Mochon and Dan Ariely, \"The IKEA Effect: When Labor Leads to Love\", Journal of Consumer Psychology, 2012"
+    },
+    {
+     "id": "2026-12-31-ikea-effect-2",
+     "title": "Help them finish",
+     "body": "The effect only held when the job was completed. When people failed to finish, or their creation was taken apart, the extra value faded. So if you sell something to build or make, check the customer has every part, tool and instruction before they leave, and tell them who to ask if they get stuck.",
+     "key": "check the customer has every part, tool and instruction",
+     "source": "Michael I. Norton, Daniel Mochon and Dan Ariely, \"The IKEA Effect: When Labor Leads to Love\", Journal of Consumer Psychology, 2012"
+    },
+    {
+     "id": "2026-12-31-ikea-effect-3",
+     "title": "Not just for DIY fans",
+     "body": "The researchers found that effort raised value for people who saw themselves as do-it-yourselfers and for novices too. Don't assume a customer won't want to have a go. Offer everyone the choice, suggest an easy first project to beginners, and keep a ready-made option for those who would rather not.",
+     "key": "suggest an easy first project to beginners",
+     "source": "Michael I. Norton, Daniel Mochon and Dan Ariely, \"The IKEA Effect: When Labor Leads to Love\", Journal of Consumer Psychology, 2012"
+    }
+   ]
+  },
+  {
    "id": "2026-12-30-toyota-four-rules",
    "topic": "Store Ops",
    "title": "Make routine jobs clear",
