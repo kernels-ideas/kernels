@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2027-01-01-promotion-profit",
+   "topic": "Retail Math",
+   "title": "Find out if the promotion paid",
+   "author": "Kusum L. Ailawadi, Bari A. Harlam, Jacques César and David Trounce",
+   "added": "2027-01-01",
+   "ideas": [
+    {
+     "id": "2027-01-01-promotion-profit-1",
+     "title": "Not every extra sale is extra",
+     "body": "The authors studied every promotion US drugstore chain CVS ran in 2003. Only about 45% of the sales lift was truly extra; the rest came from shoppers switching products or stocking up. When an offer ends, don't just count what it sold. Check whether similar lines dipped, and whether sales slumped the week after.",
+     "key": "Check whether similar lines dipped",
+     "source": "Kusum L. Ailawadi, Bari A. Harlam, Jacques César and David Trounce, \"Promotion Profitability for a Retailer\", Journal of Marketing Research, 2006"
+    },
+    {
+     "id": "2027-01-01-promotion-profit-2",
+     "title": "Count the margin you gave up",
+     "body": "On average, CVS's promotions reduced profit, because the margin on promoted items was often well below the normal one. Work out both sides before you call an offer a success: the profit from the extra units, minus the margin given away on units you would have sold anyway. Include any supplier funding.",
+     "key": "minus the margin given away on units you would have sold anyway",
+     "source": "Kusum L. Ailawadi, Bari A. Harlam, Jacques César and David Trounce, \"Promotion Profitability for a Retailer\", Journal of Marketing Research, 2006"
+    },
+    {
+     "id": "2027-01-01-promotion-profit-3",
+     "title": "Drop the offers that don't work",
+     "body": "The team also ran a field test. It suggested that ending promotions in 15 of the worst categories would cost CVS about $7.8 million in sales but add about $52.6 million in profit. Keep a simple record of each offer's sales and margin, and tell your buyer which ones to drop or rethink.",
+     "key": "tell your buyer which ones to drop or rethink",
+     "source": "Kusum L. Ailawadi, Bari A. Harlam, Jacques César and David Trounce, \"Quantifying and Improving Promotion Effectiveness at CVS\", Marketing Science, 2007"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-space-around-products",
+   "topic": "Visual Merch",
+   "title": "Give products room to breathe",
+   "author": "Julio Sevilla and Claudia Townsend",
+   "added": "2027-01-01",
+   "ideas": [
+    {
+     "id": "2027-01-01-space-around-products-1",
+     "title": "Space makes things look better",
+     "body": "Sevilla and Townsend found that shoppers respond better to products displayed with more empty space around them. The effect showed up in lab and field studies, and in total sales as well as opinions. Pick one crowded display today, take some pieces off, and spread out what is left.",
+     "key": "take some pieces off, and spread out what is left",
+     "source": "Julio Sevilla and Claudia Townsend, \"The Space-to-Product Ratio Effect\", Journal of Marketing Research, 2016"
+    },
+    {
+     "id": "2027-01-01-space-around-products-2",
+     "title": "Space speaks for the store",
+     "body": "Extra space worked in two separate ways: the products looked more attractive, and the store seemed more prestigious. So a packed table says something about your whole shop, not only the items on it. Keep the display nearest the entrance the most open, and move spare stock to a shelf, drawer or the back room.",
+     "key": "a packed table says something about your whole shop",
+     "source": "Julio Sevilla and Claudia Townsend, \"The Space-to-Product Ratio Effect\", Journal of Marketing Research, 2016"
+    },
+    {
+     "id": "2027-01-01-space-around-products-3",
+     "title": "Test it on your own floor",
+     "body": "In one field test, the same number of items was spread over about twice the space, and more shoppers bought. Space is limited, so choose where it counts. Give a hero line double the room for a week, keep the range and price the same, and compare its sales with the week before.",
+     "key": "Give a hero line double the room for a week",
+     "source": "Julio Sevilla and Claudia Townsend, \"The Space-to-Product Ratio Effect\", Journal of Marketing Research, 2016"
+    }
+   ]
+  },
+  {
    "id": "2026-12-31-key-sizes",
    "topic": "Inventory",
    "title": "Protect your key sizes",
