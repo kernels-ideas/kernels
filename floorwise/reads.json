@@ -1,6 +1,66 @@
 {
  "reads": [
   {
+   "id": "2027-01-02-shoplifting-experiment",
+   "topic": "Loss Prevention",
+   "title": "Test what stops shoplifting",
+   "author": "David P. Farrington and colleagues",
+   "added": "2027-01-02",
+   "ideas": [
+    {
+     "id": "2027-01-02-shoplifting-experiment-1",
+     "title": "Tags kept working",
+     "body": "In 1991, researchers tried three anti-theft measures in British electrical shops with high shoplifting. Of the three, only electronic tagging brought a lasting fall over the weeks they measured. If your store uses tags, treat them as a daily job: check at opening that your most stolen lines are tagged.",
+     "key": "check at opening that your most stolen lines are tagged",
+     "source": "David P. Farrington and colleagues, \"An Experiment on the Prevention of Shoplifting\", Crime Prevention Studies, 1993"
+    },
+    {
+     "id": "2027-01-02-shoplifting-experiment-2",
+     "title": "A new layout can wear off",
+     "body": "Redesigning the store cut shoplifting straight away, but the benefit was fading after six weeks. So don't move a display once and call it solved. Put a date in the diary about a month later, count the same lines again, and look for new blind spots or habits that have slipped.",
+     "key": "count the same lines again",
+     "source": "David P. Farrington and colleagues, \"An Experiment on the Prevention of Shoplifting\", Crime Prevention Studies, 1993"
+    },
+    {
+     "id": "2027-01-02-shoplifting-experiment-3",
+     "title": "Count before you judge",
+     "body": "A uniformed guard sounds like a safe bet, yet in this small study it had no effect on shoplifting. The team knew because they counted chosen items daily and compared what was missing with what was sold or used. Do the same with a few lines before and after any change, rather than trusting how it feels.",
+     "key": "Do the same with a few lines before and after any change",
+     "source": "David P. Farrington and colleagues, \"An Experiment on the Prevention of Shoplifting\", Crime Prevention Studies, 1993"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-power-of-trust",
+   "topic": "Supply Chain",
+   "title": "Trust your suppliers, earn theirs",
+   "author": "Nirmalya Kumar",
+   "added": "2027-01-02",
+   "ideas": [
+    {
+     "id": "2027-01-02-power-of-trust-1",
+     "title": "Squeezing suppliers can backfire",
+     "body": "Kumar warns that using your power over a supplier has a cost. They will look for ways to resist, and if the balance shifts, it can come back to hurt you. Before you push for a discount or a rushed delivery, ask what it costs them, and whether you would accept the same treatment.",
+     "key": "ask what it costs them",
+     "source": "Nirmalya Kumar, \"The Power of Trust in Manufacturer-Retailer Relationships\", Harvard Business Review, 1996"
+    },
+    {
+     "id": "2027-01-02-power-of-trust-2",
+     "title": "Explain the decision",
+     "body": "Kumar says trust grows when partners get clear reasons for a policy, can talk back and can appeal a decision. When you reject a delivery or change an order, don't just send it back. Tell the supplier or driver why, show them the problem, and ask for their side before you settle it.",
+     "key": "ask for their side before you settle it",
+     "source": "Nirmalya Kumar, \"The Power of Trust in Manufacturer-Retailer Relationships\", Harvard Business Review, 1996"
+    },
+    {
+     "id": "2027-01-02-power-of-trust-3",
+     "title": "Be fair to big and small",
+     "body": "Treating partners equitably and with respect is part of Kumar's recipe for trust. A shop can show it every day at the back door. Use the same checks for every supplier, greet drivers properly, keep to agreed delivery slots, and report your own mistakes as quickly as you report theirs.",
+     "key": "report your own mistakes as quickly as you report theirs",
+     "source": "Nirmalya Kumar, \"The Power of Trust in Manufacturer-Retailer Relationships\", Harvard Business Review, 1996"
+    }
+   ]
+  },
+  {
    "id": "2027-01-01-promotion-profit",
    "topic": "Retail Math",
    "title": "Find out if the promotion paid",
